@@ -1,2008 +1,1265 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0866ed">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>YERSON PÉREZ</title>
-<link rel="manifest" href="manifest.json">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#007AFF">
+    <meta name="color-scheme" content="light">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>YERSON PÉREZ</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+    <style>
+        :root {
+            --primary: #007AFF;
+            --primary-dark: #0056b3;
+            --primary-light: #EBF5FF;
+            --success: #16A34A;
+            --success-light: #DCFCE7;
+            --danger: #DC2626;
+            --danger-light: #FEE2E2;
+            --warning: #D97706;
+            --warning-light: #FEF3C7;
+            --gray: #6B7280;
+            --dark-gray: #4B5563;
+            --bg: #F4F5F7;
+            --surface: #FFFFFF;
+            --surface-alt: #F8FAFC;
+            --chip-bg: #F1F5F9;
+            --border: #E2E8F0;
+            --text-main: #0F172A;
+            --text-sec: #64748B;
+            --header-bg: rgba(255, 255, 255, 0.94);
+            --nav-bg: rgba(255, 255, 255, 0.96);
+            --radius-l: 20px;
+            --radius-m: 16px;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+            --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+        }
 
-<style>
-:root{
-  --blue:#0866ed;
-  --blue-light:#e8f1ff;
-  --navy:#10213d;
-  --bg:#f3f6fb;
-  --card:#fff;
-  --muted:#738198;
-  --border:#e3eaf3;
-  --green:#119c62;
-  --red:#dd4352;
-  --amber:#d88616;
-  --shadow:0 8px 25px rgba(27,50,90,.065);
-  --radius:19px;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--navy);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  padding-bottom:115px;
-  -webkit-font-smoothing:antialiased;
-}
-button,input,select{font:inherit}
-button{cursor:pointer}
-button:focus-visible,input:focus-visible{
-  outline:3px solid #8bb8ff;
-  outline-offset:2px;
-}
-.shell{max-width:760px;margin:auto;padding:0 16px}
-.top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  padding:22px 0;
-}
-.brand small{
-  display:block;
-  color:var(--blue);
-  font-size:10px;
-  letter-spacing:1.6px;
-  font-weight:800;
-}
-.brand h1{font-size:23px;margin:5px 0;letter-spacing:-.7px}
-.date-pill{
-  display:flex;
-  align-items:center;
-  gap:5px;
-  background:white;
-  border:1px solid var(--border);
-  border-radius:20px;
-  padding:9px;
-  font-size:11px;
-  font-weight:700;
-  color:var(--muted);
-  white-space:nowrap;
-}
-.icon{
-  width:19px;
-  height:19px;
-  flex-shrink:0;
-  stroke:currentColor;
-  stroke-width:1.9;
-  fill:none;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-.icon.sm{width:15px;height:15px}
-.icon.lg{width:26px;height:26px}
-.screen{display:none}
-.screen.active{display:block;animation:fade .2s ease}
-@keyframes fade{
-  from{opacity:.4;transform:translateY(5px)}
-  to{opacity:1;transform:none}
-}
-.eyebrow{
-  display:flex;
-  align-items:center;
-  gap:7px;
-  margin:23px 2px 13px;
-  color:#53647e;
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:.5px;
-  text-transform:uppercase;
-}
-.panel{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  box-shadow:var(--shadow);
-  padding:17px;
-  margin-bottom:13px;
-}
-.hero{
-  background:linear-gradient(125deg,#0866ed,#003fa5);
-  color:white;
-  border-radius:22px;
-  padding:23px;
-  box-shadow:0 12px 28px #0866ed30;
-}
-.hero-label{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  text-transform:uppercase;
-  font-size:11px;
-  letter-spacing:1px;
-  font-weight:800;
-  opacity:.85;
-}
-.hero h2{
-  font-size:25px;
-  margin:17px 0;
-  overflow-wrap:anywhere;
-}
-.hero-bottom{
-  border-top:1px solid #ffffff40;
-  padding-top:15px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  font-size:13px;
-}
-.hero-bottom strong{font-size:21px}
-.row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:11px;
-}
-.stat{
-  background:white;
-  padding:15px;
-  border:1px solid var(--border);
-  border-radius:17px;
-  min-width:0;
-}
-.stat-label{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  color:var(--muted);
-  font-size:11px;
-  font-weight:700;
-}
-.stat strong{
-  display:block;
-  margin-top:11px;
-  font-size:clamp(16px,4vw,23px);
-  letter-spacing:-.5px;
-  overflow-wrap:anywhere;
-}
-.green{color:var(--green)!important}
-.red{color:var(--red)!important}
-.amber{color:var(--amber)!important}
-.muted{color:var(--muted)}
-.month-nav{display:flex;align-items:center;gap:6px}
-.month-title{
-  text-transform:capitalize;
-  font-size:14px;
-  font-weight:800;
-  text-align:center;
-  min-width:115px;
-}
-.icon-btn{
-  border:0;
-  width:35px;
-  height:35px;
-  border-radius:10px;
-  background:#edf3ff;
-  color:var(--blue);
-  display:grid;
-  place-items:center;
-}
-.week-grid,.days-grid{
-  display:grid;
-  grid-template-columns:repeat(7,minmax(0,1fr));
-  gap:5px;
-  text-align:center;
-}
-.week-grid{margin:20px 0 8px}
-.week-grid span{
-  font-size:11px;
-  color:var(--muted);
-  font-weight:800;
-}
-.day{
-  border:0;
-  background:transparent;
-  aspect-ratio:1;
-  display:grid;
-  place-items:center;
-  border-radius:10px;
-  font-size:13px;
-  font-weight:700;
-  color:var(--navy);
-}
-.day.empty{visibility:hidden}
-.day.today{outline:2px solid var(--blue);outline-offset:-2px}
-.day.paid{background:#ddf6e8;color:#087748}
-.day.partial{background:#fff0ce;color:#946000}
-.day.pending{background:#ffe0e4;color:#b42b3d}
-.day.scheduled{background:#e2edff;color:#165ac0}
-.day.unconfirmed{background:#e8eaf0;color:#59617b}
-.day.selected{background:var(--blue);color:white}
-.legend{
-  display:flex;
-  flex-wrap:wrap;
-  gap:13px;
-  margin-top:17px;
-}
-.legend span{
-  display:flex;
-  align-items:center;
-  gap:5px;
-  font-size:10px;
-  color:var(--muted);
-}
-.dot{height:8px;width:8px;border-radius:50%;background:#8aa9d7}
-.dot.paid{background:var(--green)}
-.dot.partial{background:var(--amber)}
-.dot.pending{background:var(--red)}
-.dot.unconfirmed{background:#788394}
-.btn{
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  gap:7px;
-  padding:11px 13px;
-  border:0;
-  border-radius:11px;
-  font-size:12px;
-  font-weight:750;
-  min-height:40px;
-}
-.btn.primary{background:var(--blue);color:white}
-.btn.ghost{background:#edf3fc;color:#1857b0}
-.btn.success{background:#e4f8ec;color:#08794b}
-.btn.warning{background:#fff4da;color:#976008}
-.btn.danger{background:#ffe9ec;color:#b92b3d}
-.btn.outline{background:white;border:1px solid var(--border)}
-.btn.block{width:100%}
-.work-card{border-left:4px solid var(--blue)}
-.work-card.unconfirmed{border-left-color:#98a3b2}
-.work-card.partial{border-left-color:var(--amber)}
-.work-card.paid{border-left-color:var(--green)}
-.work-card.pending{border-left-color:var(--red)}
-.work-card h3{margin:0;font-size:15px;overflow-wrap:anywhere}
-.work-sub{
-  color:var(--muted);
-  font-size:12px;
-  margin:9px 0;
-}
-.chips{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
-.chip{
-  background:#f0f4fa;
-  border:0;
-  padding:5px 8px;
-  border-radius:7px;
-  color:#566989;
-  font-size:11px;
-  font-weight:700;
-}
-.divider{border-top:1px solid var(--border);margin:13px 0}
-.summary-line{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  padding:5px 0;
-  font-size:12px;
-}
-.summary-line strong{font-size:13px}
-.actions{display:flex;flex-wrap:wrap;gap:7px}
-.actions .btn{flex:1;min-width:70px}
-.search{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  padding:0 12px;
-  background:white;
-  border:1px solid var(--border);
-  border-radius:13px;
-  margin-bottom:14px;
-}
-.search input{
-  width:100%;
-  border:0;
-  outline:0;
-  padding:13px 0;
-  min-width:0;
-  background:transparent;
-}
-.filters{
-  display:flex;
-  gap:8px;
-  overflow-x:auto;
-  margin-bottom:16px;
-}
-.filter{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:22px;
-  padding:9px 13px;
-  white-space:nowrap;
-  font-size:12px;
-  font-weight:700;
-  color:var(--muted);
-}
-.filter.active{background:var(--navy);color:white}
-.bottom-nav{
-  position:fixed;
-  z-index:30;
-  left:50%;
-  transform:translateX(-50%);
-  bottom:max(14px,env(safe-area-inset-bottom));
-  width:min(calc(100% - 24px),500px);
-  background:#fffffff0;
-  backdrop-filter:blur(18px);
-  border:1px solid var(--border);
-  border-radius:25px;
-  padding:10px 5px;
-  box-shadow:0 12px 35px #283e6c30;
-  display:flex;
-  align-items:center;
-  justify-content:space-around;
-}
-.nav-link{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:4px;
-  background:none;
-  border:0;
-  color:#7d899b;
-  font-size:10px;
-  font-weight:700;
-  min-width:50px;
-}
-.nav-link.active{color:var(--blue)}
-.fab{
-  width:60px;
-  height:60px;
-  border-radius:50%;
-  border:4px solid white;
-  background:var(--blue);
-  color:white;
-  display:grid;
-  place-items:center;
-  margin-top:-35px;
-  box-shadow:0 6px 16px #0066ee44;
-}
-.fab-menu{
-  position:fixed;
-  z-index:28;
-  width:210px;
-  bottom:98px;
-  left:50%;
-  transform:translateX(-50%);
-  display:none;
-  flex-direction:column;
-  gap:8px;
-}
-.fab-menu.show{display:flex}
-.fab-menu button{
-  background:white;
-  color:var(--navy);
-  box-shadow:0 8px 25px #25395833;
-}
-.overlay{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:60;
-  background:#0a1935a3;
-  padding:18px 12px;
-  overflow:auto;
-  backdrop-filter:blur(4px);
-}
-.overlay.open{display:flex}
-.dialog{
-  width:min(100%,560px);
-  margin:auto;
-  padding:20px;
-  max-height:calc(100dvh - 36px);
-  overflow:auto;
-  border-radius:23px;
-  background:white;
-  box-shadow:0 30px 80px #0003;
-}
-.dialog-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:17px;
-}
-.dialog h2{font-size:20px;margin:0}
-.form-field{
-  display:block;
-  margin-bottom:12px;
-  color:#52627b;
-  font-size:12px;
-  font-weight:800;
-}
-.form-field input{
-  width:100%;
-  margin-top:7px;
-  border:1px solid #dbe4f0;
-  border-radius:11px;
-  background:white;
-  padding:12px;
-  font-size:15px;
-  color:var(--navy);
-}
-.form-box{
-  background:#f7f9fd;
-  border:1px solid var(--border);
-  padding:13px;
-  border-radius:15px;
-  margin-bottom:14px;
-}
-.form-box h3{margin:0;font-size:13px}
-.mini-card{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:12px;
-  margin:10px 0;
-}
-.empty-state{
-  text-align:center;
-  padding:25px 12px;
-  color:var(--muted);
-  font-size:13px;
-}
-.empty-state strong{
-  display:block;
-  font-size:15px;
-  color:var(--navy);
-  margin-bottom:6px;
-}
-.bar-row{
-  display:grid;
-  grid-template-columns:65px 1fr 88px;
-  align-items:center;
-  gap:8px;
-  margin:15px 0;
-  font-size:11px;
-  font-weight:700;
-}
-.bar-track{
-  height:12px;
-  background:#ecf1f8;
-  border-radius:9px;
-  overflow:hidden;
-}
-.bar-fill{height:100%;background:var(--green)}
-.bar-fill.expense{background:var(--amber)}
-.bar-row strong{text-align:right;font-size:11px}
-.toast{
-  display:none;
-  position:fixed;
-  z-index:100;
-  bottom:115px;
-  left:50%;
-  transform:translateX(-50%);
-  background:var(--navy);
-  color:white;
-  border-radius:12px;
-  padding:12px 18px;
-  font-size:13px;
-  text-align:center;
-  max-width:90%;
-  box-shadow:0 8px 25px #0003;
-}
-.toast.show{display:block}
-.tiny{font-size:11px}
-.switch-label{
-  display:flex;
-  gap:10px;
-  align-items:center;
-  padding:12px 0;
-  font-size:13px;
-  font-weight:700;
-}
-.switch-label input{width:19px;height:19px;accent-color:var(--blue)}
-@media(max-width:380px){
-  .shell{padding:0 12px}
-  .brand h1{font-size:19px}
-  .date-pill{font-size:10px}
-  .panel{padding:14px}
-  .stat{padding:11px}
-  .bar-row{grid-template-columns:55px 1fr 75px}
-}
-</style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background: var(--bg);
+            color: var(--text-main);
+            padding-bottom: calc(155px + env(safe-area-inset-bottom));
+            line-height: 1.45;
+            overflow-x: hidden;
+            width: 100%;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 100%; margin: 0 auto; min-height: 100vh; position: relative; padding: 0 16px; }
+
+        header {
+            background: var(--header-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            padding: 15px 20px; position: sticky; top: 0; z-index: 90;
+            border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center;
+            margin: 0 -16px 18px -16px;
+        }
+        h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.4px; color: var(--text-main); }
+        .date-badge { font-size: 11px; color: var(--text-sec); font-weight: 600; background: var(--chip-bg); padding: 6px 10px; border-radius: 12px; white-space: nowrap; }
+
+        .content { display: none; padding: 0 0 20px 0; animation: fadeIn 0.25s ease; }
+        .content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Hero */
+        .hero-card {
+            background: linear-gradient(135deg, #007AFF 0%, #0056b3 100%);
+            border-radius: var(--radius-l); padding: 22px; margin-bottom: 22px;
+            box-shadow: 0 10px 24px rgba(0, 122, 255, 0.24); color: #fff;
+        }
+        .hero-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px; opacity: 0.9; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+        .hero-label svg { width: 14px; height: 14px; }
+        .hero-location { font-size: 23px; font-weight: 800; margin-bottom: 10px; line-height: 1.2; }
+        .hero-details { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.22); }
+        .hero-date { font-size: 13px; font-weight: 700; background: rgba(255,255,255,0.2); padding: 5px 11px; border-radius: 8px; }
+        .hero-amount { font-size: 20px; font-weight: 800; font-feature-settings: "tnum"; }
+        .hero-empty { background: var(--surface); border: 1.5px dashed var(--border); text-align: center; padding: 28px 20px; border-radius: var(--radius-l); margin-bottom: 22px; color: var(--text-sec); }
+
+        /* Selectores de mes */
+        .month-selector { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+        .month-nav-btn { background: var(--surface); border: 1px solid var(--border); min-width: 42px; height: 42px; border-radius: 12px; cursor: pointer; color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .month-select {
+            flex: 1; padding: 10px 36px 10px 14px; border-radius: 12px; border: 1px solid var(--border);
+            background: var(--surface); font-size: 15px; font-weight: 600; color: var(--text-main);
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; cursor: pointer;
+        }
+
+        /* Buscador y filtros */
+        .search-container { position: relative; margin-bottom: 12px; }
+        .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-sec); pointer-events: none; display: flex; }
+        .search-bar { width: 100%; padding: 12px 14px 12px 42px; border: 1px solid var(--border); border-radius: 14px; font-size: 15px; background: var(--surface); color: var(--text-main); box-shadow: var(--shadow-sm); }
+        .search-bar:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.12); }
+
+        .filter-container { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; scrollbar-width: none; }
+        .filter-container::-webkit-scrollbar { display: none; }
+        .filter-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 13px; min-height: 36px; border-radius: 999px;
+            border: 1px solid var(--border); background: var(--surface); color: var(--text-sec);
+            font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+        }
+        .filter-btn.active { background: var(--text-main); color: #fff; border-color: var(--text-main); }
+        .filter-badge {
+            background: var(--chip-bg); color: var(--text-main);
+            font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; min-width: 18px; text-align: center; line-height: 1.2;
+        }
+        .filter-btn.active .filter-badge { background: rgba(255,255,255,0.22); color: #fff; }
+
+        /* Stats y calendario */
+        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 22px; }
+        .stat-card { background: var(--surface); padding: 15px; border-radius: var(--radius-l); box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 12px; border: 1px solid var(--border); }
+        .stat-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .stat-icon svg { width: 20px; height: 20px; }
+        .stat-info { display: flex; flex-direction: column; overflow: hidden; flex: 1; }
+        .stat-label { font-size: 11px; color: var(--text-sec); font-weight: 700; text-transform: uppercase; }
+        .stat-sub { font-size: 10px; color: var(--text-sec); margin-top: 1px; }
+        .stat-value { font-size: 18px; font-weight: 800; color: var(--text-main); white-space: nowrap; font-feature-settings: "tnum"; }
+
+        .calendar-wrapper { background: var(--surface); border-radius: var(--radius-l); padding: 16px; box-shadow: var(--shadow-sm); margin-bottom: 22px; border: 1px solid var(--border); }
+        .calendar-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+        .calendar-nav-group { display: flex; align-items: center; gap: 6px; }
+        .calendar-nav h2 { font-size: 16px; font-weight: 700; }
+        .nav-btn { background: var(--chip-bg); border: none; min-width: 38px; height: 38px; border-radius: 10px; cursor: pointer; color: var(--primary); display: flex; align-items: center; justify-content: center; }
+        .today-btn { background: var(--primary-light); color: var(--primary); border: none; padding: 0 12px; height: 38px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+        .day-name { font-size: 10px; color: var(--text-sec); font-weight: 700; margin-bottom: 8px; text-transform: uppercase; }
+        .day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 14px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+        .day.has-work-paid { background: var(--success); color: #fff; }
+        .day.has-work-partial { background: var(--warning); color: #fff; }
+        .day.has-work-pending { background: var(--danger); color: #fff; }
+        .day.has-work-future { background: var(--primary); color: #fff; }
+        .day.has-work-unconfirmed { background: var(--dark-gray); color: #fff; }
+        .day.today-marker { background: var(--primary-light) !important; color: var(--primary) !important; font-weight: 800 !important; border: 2px solid var(--primary); }
+        .day.selected-day { border: 2px solid var(--text-main); background: var(--surface) !important; color: var(--text-main) !important; font-weight: 800; }
+        .day.past-selectable { color: var(--text-sec); background: var(--surface-alt); border: 1px dashed var(--border); }
+        .calendar-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-sec); }
+        .legend-item { display: flex; align-items: center; gap: 5px; }
+        .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+        .btn-confirm-dates { width: 100%; padding: 12px; background: var(--success); color: #fff; border: none; border-radius: 12px; font-weight: 700; margin-top: 14px; display: none; cursor: pointer; font-size: 14px; }
+
+        .section-title { font-size: 12px; font-weight: 800; color: var(--text-sec); text-transform: uppercase; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; letter-spacing: 0.6px; }
+
+        /* Tarjetas generales */
+        .card {
+            background: var(--surface);
+            padding: 15px 16px;
+            border-radius: var(--radius-m);
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        /* NUEVO DISEÑO COMPACTO DE TARJETAS DE TRABAJO */
+        .work-card {
+            background: var(--surface);
+            border-radius: 18px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .work-card.is-open {
+            border-color: #CBD5E1;
+            box-shadow: var(--shadow-md);
+        }
+        .work-summary {
+            padding: 15px 16px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .work-header-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .work-name-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            flex: 1;
+        }
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .work-name {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.25;
+            word-break: break-word;
+        }
+        .work-price-col {
+            text-align: right;
+            flex-shrink: 0;
+        }
+        .work-price {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-main);
+            font-feature-settings: "tnum";
+            line-height: 1.2;
+        }
+        .work-balance-sub {
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 2px;
+            font-feature-settings: "tnum";
+        }
+        .work-balance-sub.ok { color: var(--success); }
+        .work-balance-sub.warn { color: var(--warning); }
+        .work-balance-sub.bad { color: var(--danger); }
+        .work-balance-sub.muted { color: var(--text-sec); }
+
+        .work-meta-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            padding-left: 17px;
+            font-size: 12px;
+            color: var(--text-sec);
+        }
+        .work-meta-text {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .work-chevron {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+        .work-chevron svg {
+            width: 14px;
+            height: 14px;
+            transition: transform 0.2s ease;
+        }
+        .work-card.is-open .work-chevron svg {
+            transform: rotate(180deg);
+        }
+
+        /* Barra ultrafina para abonos parciales */
+        .work-thin-progress {
+            height: 3px;
+            background: var(--chip-bg);
+            width: 100%;
+        }
+        .work-thin-progress > div {
+            height: 100%;
+            background: var(--warning);
+            transition: width 0.3s ease;
+        }
+
+        /* Barra rápida directa sin abrir cuando falta pago o confirmar */
+        .work-inline-cta {
+            display: flex;
+            gap: 8px;
+            padding: 10px 16px;
+            background: var(--surface-alt);
+            border-top: 1px solid var(--border);
+        }
+
+        /* Cajón desplegable con el detalle completo */
+        .work-drawer {
+            display: none;
+            padding: 14px 16px 16px;
+            background: var(--surface-alt);
+            border-top: 1px solid var(--border);
+        }
+        .work-card.is-open .work-drawer {
+            display: block;
+        }
+        .drawer-label {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-sec);
+            margin-bottom: 6px;
+        }
+        .drawer-activities {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 4px 12px;
+            margin-bottom: 12px;
+        }
+        .drawer-act-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+        .drawer-act-row + .drawer-act-row {
+            border-top: 1px dashed var(--border);
+        }
+        .drawer-act-row strong {
+            font-feature-settings: "tnum";
+            color: var(--text-main);
+        }
+        .dates-compact { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+        .date-mini {
+            font-size: 11px; font-weight: 600; color: var(--text-sec);
+            background: var(--surface); border: 1px solid var(--border);
+            padding: 3px 8px; border-radius: 7px;
+        }
+        .drawer-finance-strip {
+            display: flex;
+            justify-content: space-between;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 12px;
+            margin-bottom: 12px;
+            font-feature-settings: "tnum";
+        }
+        .drawer-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .action-btn {
+            flex: 1; min-height: 38px; padding: 8px 12px;
+            border-radius: 10px; border: none; font-size: 12px; font-weight: 700;
+            cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+        }
+        .action-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+        .btn-pay { background: var(--success-light); color: var(--success); }
+        .btn-abono { background: var(--warning-light); color: var(--warning); }
+        .btn-confirm { background: var(--primary-light); color: var(--primary); }
+        .btn-edit { background: var(--surface); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-delete { background: var(--danger-light); color: var(--danger); flex: 0 0 auto; min-width: 42px; }
+
+        /* Navegación inferior y FAB */
+        .bottom-nav { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: calc(100% - 32px); max-width: 390px; height: 66px; background: var(--nav-bg); backdrop-filter: blur(20px); border-radius: 35px; display: flex; justify-content: space-around; align-items: center; box-shadow: var(--shadow-lg); z-index: 1000; border: 1px solid var(--border); }
+        .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--text-sec); font-size: 10px; font-weight: 700; cursor: pointer; width: 56px; }
+        .nav-item.active { color: var(--primary); }
+        .nav-icon svg { width: 22px; height: 22px; margin-bottom: 2px; }
+
+        .fab-container { position: relative; top: -24px; }
+        .fab-btn { width: 58px; height: 58px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 8px 20px rgba(0,122,255,0.35); cursor: pointer; border: 4px solid var(--bg); }
+        .fab-btn svg { width: 26px; height: 26px; }
+        .fab-menu { position: absolute; bottom: 70px; left: 50%; transform: translateX(-50%); display: none; flex-direction: column; gap: 10px; width: 205px; z-index: 999; }
+        .fab-menu.show { display: flex; }
+        .fab-option { background: var(--surface); padding: 14px; border-radius: 14px; box-shadow: var(--shadow-md); font-weight: 700; font-size: 14px; cursor: pointer; text-align: center; color: var(--text-main); display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--border); }
+        .fab-option svg { width: 18px; height: 18px; color: var(--primary); }
+
+        /* Modales y formularios */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 2000; backdrop-filter: blur(4px); overflow-y: auto; }
+        .modal-content { background: var(--surface); margin: 5% auto; padding: 22px; border-radius: 24px; width: 92%; max-width: 460px; box-shadow: var(--shadow-lg); border: 1px solid var(--border); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+        .modal-title { font-size: 19px; font-weight: 800; }
+        .close-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--chip-bg); border: none; font-size: 20px; cursor: pointer; color: var(--text-sec); display: flex; align-items: center; justify-content: center; }
+
+        .input-field { width: 100%; padding: 13px 14px; border: 1px solid var(--border); border-radius: 12px; font-size: 16px; background: var(--surface); color: var(--text-main); margin-bottom: 12px; }
+        .input-small { padding: 10px 12px; font-size: 14px; margin-bottom: 0; min-height: 42px; }
+        .input-hint { font-size: 12px; color: var(--text-sec); margin: -6px 0 12px 4px; font-weight: 600; }
+
+        .section-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+        .section-box-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .section-box-title { font-size: 12px; font-weight: 800; color: var(--text-main); text-transform: uppercase; }
+        .btn-add-small { background: var(--primary); color: #fff; border: none; min-height: 36px; padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+        .activity-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 8px; }
+        .activity-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+        .btn-remove-activity { background: var(--danger-light); color: var(--danger); border: none; width: 40px; height: 40px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .btn-remove-activity svg { width: 15px; height: 15px; }
+        .inline-add { display: flex; gap: 6px; margin-bottom: 8px; align-items: center; }
+        .inline-add input { flex: 1; }
+        .activity-dates { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+        .activity-date-chip { background: var(--primary-light); color: var(--primary); padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+        .activity-date-chip button { background: none; border: none; color: var(--danger); cursor: pointer; font-size: 15px; font-weight: 700; }
+        .payment-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+        .payment-amount { font-weight: 800; color: var(--success); font-size: 15px; }
+        .payment-date { font-size: 11px; color: var(--text-sec); }
+
+        .summary-box { background: var(--primary-light); border: 1px solid rgba(0,122,255,0.25); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+        .summary-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 14px; }
+        .summary-row.total { border-top: 1.5px solid rgba(0,122,255,0.25); margin-top: 6px; padding-top: 10px; font-weight: 800; font-size: 16px; }
+        .checkbox-wrapper { background: var(--warning-light); border: 1px solid rgba(217,119,6,0.3); padding: 14px; border-radius: 12px; display: flex; align-items: center; gap: 12px; margin-bottom: 14px; cursor: pointer; }
+        .checkbox-wrapper input { width: 20px; height: 20px; accent-color: var(--primary); }
+
+        .detail-item { padding: 14px; background: var(--surface-alt); border-radius: 14px; margin-bottom: 10px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+        .detail-top { display: flex; justify-content: space-between; gap: 10px; }
+        .detail-location { font-weight: 800; font-size: 16px; }
+        .detail-activity { font-size: 12px; color: var(--text-sec); display: flex; align-items: center; gap: 4px; }
+        .detail-activity svg { width: 13px; height: 13px; }
+        .detail-edit-btn { background: var(--primary); color: #fff; border: none; min-height: 40px; padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+        .detail-edit-btn svg { width: 14px; height: 14px; }
+
+        .chart-box { background: var(--surface); padding: 20px; border-radius: var(--radius-l); margin-bottom: 20px; border: 1px solid var(--border); }
+        .backup-card { background: var(--surface); padding: 20px; border-radius: var(--radius-l); text-align: center; border: 1px solid var(--border); }
+        .backup-meta { font-size: 12px; color: var(--text-sec); margin-bottom: 14px; }
+        .backup-alert { background: var(--warning-light); color: var(--warning); padding: 10px 12px; border-radius: 12px; font-size: 12px; font-weight: 700; margin-bottom: 14px; display: none; }
+
+        .toast-container { position: fixed; bottom: 104px; left: 50%; transform: translateX(-50%); z-index: 3000; width: calc(100% - 32px); max-width: 420px; pointer-events: none; }
+        .toast { background: var(--text-main); color: #fff; padding: 12px 16px; border-radius: 14px; box-shadow: var(--shadow-lg); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 10px; pointer-events: auto; }
+        .toast-left { display: flex; align-items: center; gap: 8px; }
+        .toast.success { background: var(--success); }
+        .toast.warning { background: var(--warning); }
+        .toast.error { background: var(--danger); }
+        .toast svg { width: 17px; height: 17px; flex-shrink: 0; }
+        .toast-undo { background: rgba(255,255,255,0.25); color: #fff; border: none; padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+
+        .empty-state { text-align: center; padding: 36px 20px; color: var(--text-sec); }
+        .empty-state-icon { width: 58px; height: 58px; margin: 0 auto 12px; background: var(--chip-bg); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .empty-state-icon svg { width: 26px; height: 26px; color: var(--text-sec); }
+        .empty-state-title { font-size: 15px; font-weight: 700; color: var(--text-main); }
+    </style>
 </head>
-
 <body>
-
-<!-- BIBLIOTECA SVG INTEGRADA -->
-<svg xmlns="http://www.w3.org/2000/svg"
-style="position:absolute;width:0;height:0;overflow:hidden"
-aria-hidden="true">
-<defs>
-
-<symbol id="i-home" viewBox="0 0 24 24">
-<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>
-</symbol>
-
-<symbol id="i-work" viewBox="0 0 24 24">
-<rect x="3" y="7" width="18" height="14" rx="2"/>
-<path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/>
-</symbol>
-
-<symbol id="i-wallet" viewBox="0 0 24 24">
-<rect x="3" y="5" width="18" height="16" rx="2"/>
-<path d="M3 9h18M16 15h5"/>
-</symbol>
-
-<symbol id="i-settings" viewBox="0 0 24 24">
-<circle cx="12" cy="12" r="3"/>
-<path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2.2 2.2M16.8 16.8 19 19M19 5l-2.2 2.2M7.2 16.8 5 19"/>
-</symbol>
-
-<symbol id="i-plus" viewBox="0 0 24 24">
-<path d="M12 5v14M5 12h14"/>
-</symbol>
-
-<symbol id="i-calendar" viewBox="0 0 24 24">
-<rect x="3" y="5" width="18" height="16" rx="2"/>
-<path d="M7 3v4m10-4v4M3 10h18"/>
-</symbol>
-
-<symbol id="i-check" viewBox="0 0 24 24">
-<path d="m5 12 4 4L19 6"/>
-</symbol>
-
-<symbol id="i-edit" viewBox="0 0 24 24">
-<path d="M12 20h9M16 4l4 4-11 11-5 1 1-5L16 4z"/>
-</symbol>
-
-<symbol id="i-trash" viewBox="0 0 24 24">
-<path d="M4 7h16M10 3h4m-8 4 1 14h10l1-14M10 11v6m4-6v6"/>
-</symbol>
-
-<symbol id="i-receipt" viewBox="0 0 24 24">
-<path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6m-6 4h6"/>
-</symbol>
-
-<symbol id="i-download" viewBox="0 0 24 24">
-<path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/>
-</symbol>
-
-<symbol id="i-upload" viewBox="0 0 24 24">
-<path d="M12 16V4m-4 4 4-4 4 4M4 17v4h16v-4"/>
-</symbol>
-
-<symbol id="i-coins" viewBox="0 0 24 24">
-<circle cx="9" cy="9" r="6"/>
-<path d="M15 8a6 6 0 1 1-7 7M9 6v6m-2-4h4"/>
-</symbol>
-
-<symbol id="i-clock" viewBox="0 0 24 24">
-<circle cx="12" cy="12" r="9"/>
-<path d="M12 7v5l3 2"/>
-</symbol>
-
-<symbol id="i-left" viewBox="0 0 24 24">
-<path d="m15 18-6-6 6-6"/>
-</symbol>
-
-<symbol id="i-right" viewBox="0 0 24 24">
-<path d="m9 18 6-6-6-6"/>
-</symbol>
-
-<symbol id="i-search" viewBox="0 0 24 24">
-<circle cx="11" cy="11" r="7"/>
-<path d="m20 20-4-4"/>
-</symbol>
-
-<symbol id="i-chart" viewBox="0 0 24 24">
-<path d="M4 20V4m0 16h16M8 16v-5m5 5V7m5 9v-8"/>
-</symbol>
-
-<symbol id="i-x" viewBox="0 0 24 24">
-<path d="M6 6l12 12M18 6 6 18"/>
-</symbol>
-
-<symbol id="i-map" viewBox="0 0 24 24">
-<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/>
-<circle cx="12" cy="10" r="2.5"/>
-</symbol>
-
-</defs>
-</svg>
-
-<div class="shell">
-
-<header class="top">
-  <div class="brand">
-    <small>GESTIÓN PERSONAL</small>
-    <h1>YERSON PÉREZ</h1>
-  </div>
-  <span class="date-pill" id="dateLabel"></span>
-</header>
-
-<main>
-
-<!-- INICIO -->
-<section id="home" class="screen active">
-
-  <div id="nextJob"></div>
-
-  <div class="eyebrow">
-    <svg class="icon sm"><use href="#i-calendar"/></svg>
-    Calendario
-  </div>
-
-  <div class="panel">
-    <div class="row">
-      <strong>Tu agenda</strong>
-      <div class="month-nav">
-        <button class="icon-btn" data-action="calendar-prev" aria-label="Mes anterior">
-          <svg class="icon"><use href="#i-left"/></svg>
-        </button>
-        <span class="month-title" id="calendarMonth"></span>
-        <button class="icon-btn" data-action="calendar-next" aria-label="Mes siguiente">
-          <svg class="icon"><use href="#i-right"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="week-grid">
-      <span>D</span><span>L</span><span>M</span>
-      <span>M</span><span>J</span><span>V</span><span>S</span>
-    </div>
-
-    <div class="days-grid" id="calendarDays"></div>
-
-    <div class="legend">
-      <span><i class="dot paid"></i>Pagado</span>
-      <span><i class="dot partial"></i>Abono</span>
-      <span><i class="dot pending"></i>Pendiente</span>
-      <span><i class="dot unconfirmed"></i>Sin confirmar</span>
-    </div>
-
-    <button id="selectedDatesButton"
-      class="btn primary block"
-      style="display:none;margin-top:15px"
-      data-action="create-selected">
-      <svg class="icon"><use href="#i-plus"/></svg>
-      Crear trabajo con fechas seleccionadas
-    </button>
-  </div>
-
-  <div class="eyebrow">
-    <svg class="icon sm"><use href="#i-clock"/></svg>
-    Esta semana
-  </div>
-
-  <div id="weekJobs"></div>
-
-  <div class="row">
-    <div class="eyebrow">
-      <svg class="icon sm"><use href="#i-chart"/></svg>
-      Resumen mensual
-    </div>
-
-    <div class="month-nav">
-      <button class="icon-btn" data-action="summary-prev">
-        <svg class="icon sm"><use href="#i-left"/></svg>
-      </button>
-      <span class="month-title" id="summaryMonth"></span>
-      <button class="icon-btn" data-action="summary-next">
-        <svg class="icon sm"><use href="#i-right"/></svg>
-      </button>
-    </div>
-  </div>
-
-  <div class="stats" id="homeStats"></div>
-
-</section>
-
-<!-- TRABAJOS -->
-<section id="works" class="screen">
-
-  <div class="eyebrow">
-    <svg class="icon sm"><use href="#i-work"/></svg>
-    Mis trabajos
-  </div>
-
-  <label class="search">
-    <svg class="icon"><use href="#i-search"/></svg>
-    <input id="workSearch" placeholder="Buscar lugar o actividad...">
-  </label>
-
-  <div class="filters">
-    <button class="filter active" data-filter="all">Todos</button>
-    <button class="filter" data-filter="upcoming">Próximos</button>
-    <button class="filter" data-filter="unconfirmed">Sin confirmar</button>
-    <button class="filter" data-filter="partial">Abonos</button>
-    <button class="filter" data-filter="pending">Por cobrar</button>
-  </div>
-
-  <div id="worksList"></div>
-
-</section>
-
-<!-- FINANZAS -->
-<section id="finances" class="screen">
-
-  <div class="row">
-    <div class="eyebrow">
-      <svg class="icon sm"><use href="#i-wallet"/></svg>
-      Reporte financiero
-    </div>
-
-    <div class="month-nav">
-      <button class="icon-btn" data-action="finance-prev">
-        <svg class="icon sm"><use href="#i-left"/></svg>
-      </button>
-      <span class="month-title" id="financeMonth"></span>
-      <button class="icon-btn" data-action="finance-next">
-        <svg class="icon sm"><use href="#i-right"/></svg>
-      </button>
-    </div>
-  </div>
-
-  <div class="stats" id="financeStats"></div>
-
-  <div class="eyebrow">
-    <svg class="icon sm"><use href="#i-chart"/></svg>
-    Balance del mes
-  </div>
-
-  <div class="panel" id="balanceBars"></div>
-
-  <div class="eyebrow">
-    <svg class="icon sm"><use href="#i-receipt"/></svg>
-    Desglose de gastos
-  </div>
-
-  <div id="expensesList"></div>
-
-</section>
-
-<!-- AJUSTES -->
-<section id="settings" class="screen">
-
-  <div class="eyebrow">
-    <svg class="icon sm"><use href="#i-settings"/></svg>
-    Administración
-  </div>
-
-  <div class="panel">
-    <p class="muted" style="font-size:13px">
-      Tus datos se guardan en este navegador.
-      Descarga respaldos periódicamente para evitar
-      pérdidas al cambiar de celular.
-    </p>
-
-    <button class="btn primary block" data-action="backup">
-      <svg class="icon"><use href="#i-download"/></svg>
-      Descargar respaldo JSON
-    </button>
-
-    <label class="btn outline block"
-      style="margin-top:12px;cursor:pointer">
-      <svg class="icon"><use href="#i-upload"/></svg>
-      Restaurar respaldo
-      <input type="file" id="restoreInput" accept=".json" hidden>
-    </label>
-  </div>
-
-  <div class="panel">
-    <strong>YERSON PÉREZ</strong>
-    <p class="muted tiny">
-      Gestión de trabajos, pagos y finanzas.
-      Datos almacenados localmente.
-    </p>
-  </div>
-</section>
-
-</main>
-</div>
-
-<!-- NAVEGACIÓN INFERIOR -->
-<nav class="bottom-nav">
-
-  <button class="nav-link active" data-tab="home">
-    <svg class="icon lg"><use href="#i-home"/></svg>
-    Inicio
-  </button>
-
-  <button class="nav-link" data-tab="works">
-    <svg class="icon lg"><use href="#i-work"/></svg>
-    Trabajos
-  </button>
-
-  <button class="fab" data-action="fab" aria-label="Agregar">
-    <svg class="icon lg"><use href="#i-plus"/></svg>
-  </button>
-
-  <button class="nav-link" data-tab="finances">
-    <svg class="icon lg"><use href="#i-wallet"/></svg>
-    Finanzas
-  </button>
-
-  <button class="nav-link" data-tab="settings">
-    <svg class="icon lg"><use href="#i-settings"/></svg>
-    Ajustes
-  </button>
-
-</nav>
-
-<div class="fab-menu" id="fabMenu">
-  <button class="btn" data-action="new-work">
-    <svg class="icon"><use href="#i-work"/></svg>
-    Nuevo trabajo
-  </button>
-
-  <button class="btn" data-action="new-expense">
-    <svg class="icon"><use href="#i-receipt"/></svg>
-    Registrar gasto
-  </button>
-</div>
-
-<!-- MODAL TRABAJO -->
-<div class="overlay" id="workOverlay">
-<div class="dialog">
-
-  <div class="dialog-header">
-    <h2 id="workModalTitle">Nuevo trabajo</h2>
-    <button class="icon-btn" data-action="close-work">
-      <svg class="icon"><use href="#i-x"/></svg>
-    </button>
-  </div>
-
-  <form id="workForm">
-
-    <label class="form-field">
-      Lugar / finca
-      <input id="wLocation" required maxlength="180"
-        placeholder="Nombre del lugar">
-    </label>
-
-    <div class="form-box">
-      <div class="row">
-        <h3>Actividades y fechas</h3>
-        <button type="button" class="btn ghost"
-          data-action="add-activity">
-          <svg class="icon sm"><use href="#i-plus"/></svg>
-          Actividad
-        </button>
-      </div>
-
-      <div id="formActivities"></div>
-    </div>
-
-    <div class="form-box">
-      <div class="row">
-        <h3>Pagos y abonos</h3>
-        <button type="button" class="btn ghost"
-          data-action="add-payment">
-          <svg class="icon sm"><use href="#i-plus"/></svg>
-          Abono
-        </button>
-      </div>
-
-      <div id="formPayments"></div>
-    </div>
-
-    <div class="form-box" id="workTotals"></div>
-
-    <label class="switch-label">
-      <input type="checkbox" id="wConfirmed" checked>
-      Trabajo confirmado por el cliente
-    </label>
-
-    <button type="submit" class="btn primary block">
-      <svg class="icon"><use href="#i-check"/></svg>
-      Guardar trabajo
-    </button>
-
-  </form>
-</div>
-</div>
-
-<!-- MODAL GASTO -->
-<div class="overlay" id="expenseOverlay">
-<div class="dialog">
-
-  <div class="dialog-header">
-    <h2 id="expenseTitle">Registrar gasto</h2>
-    <button class="icon-btn" data-action="close-expense">
-      <svg class="icon"><use href="#i-x"/></svg>
-    </button>
-  </div>
-
-  <form id="expenseForm">
-    <input id="eId" type="hidden">
-
-    <label class="form-field">
-      Fecha
-      <input type="date" id="eDate" required>
-    </label>
-
-    <label class="form-field">
-      Descripción
-      <input id="eDesc" required
-        placeholder="Ej: Transporte">
-    </label>
-
-    <label class="form-field">
-      Monto (COP)
-      <input type="number" id="eAmount"
-        min="0" step="1" required>
-    </label>
-
-    <button type="submit" class="btn primary block">
-      <svg class="icon"><use href="#i-check"/></svg>
-      Guardar gasto
-    </button>
-  </form>
-
-</div>
-</div>
-
-<!-- DETALLES DE UN DÍA -->
-<div class="overlay" id="dayOverlay">
-<div class="dialog">
-
-  <div class="dialog-header">
-    <h2 id="dayTitle"></h2>
-    <button class="icon-btn" data-action="close-day">
-      <svg class="icon"><use href="#i-x"/></svg>
-    </button>
-  </div>
-
-  <div id="dayContent"></div>
-
-</div>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-"use strict";
-
-/* UTILIDADES */
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
-
-const uid = p =>
-  `${p}_${Date.now()}_${Math.random().toString(36).slice(2,9)}`;
-
-const esc = v => String(v ?? "").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
-}[c]));
-
-const ic = (name,cls="") =>
-  `<svg class="icon ${cls}" aria-hidden="true">
-    <use href="#i-${name}"/>
-  </svg>`;
-
-function colombiaToday(){
-  return new Intl.DateTimeFormat("en-CA",{
-    timeZone:"America/Bogota",
-    year:"numeric",
-    month:"2-digit",
-    day:"2-digit"
-  }).format(new Date());
-}
-
-const today=colombiaToday();
-
-const dateObj=s=>new Date(`${s}T12:00:00`);
-
-const iso=(y,m,d)=>
-  `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
-
-const formatDate=s=>{
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(s||""))return "Fecha inválida";
-  return dateObj(s).toLocaleDateString("es-CO",{
-    day:"numeric",month:"short",year:"numeric"
-  });
-};
-
-const monthName=s=>
-  new Date(+s.slice(0,4),+s.slice(5,7)-1,1)
-  .toLocaleDateString("es-CO",{month:"long",year:"numeric"});
-
-function moveMonth(s,n){
-  const d=new Date(+s.slice(0,4),+s.slice(5,7)-1+n,1);
-  return iso(d.getFullYear(),d.getMonth(),1).slice(0,7);
-}
-
-const money=n=>
-  new Intl.NumberFormat("es-CO",{
-    style:"currency",
-    currency:"COP",
-    maximumFractionDigits:0
-  }).format(Number(n)||0);
-
-const num=n=>Number.isFinite(Number(n))?Number(n):0;
-
-/* ALMACENAMIENTO */
-function getDB(key){
-  try{
-    const data=JSON.parse(localStorage.getItem(key)||"[]");
-    return Array.isArray(data)?data:[];
-  }catch{return [];}
-}
-
-function setDB(key,data){
-  try{
-    localStorage.setItem(key,JSON.stringify(data));
-    return true;
-  }catch{
-    toast("No se pudieron guardar los datos");
-    return false;
-  }
-}
-
-const allDates=w=>
-  (w.activities||[]).flatMap(a=>
-    Array.isArray(a.dates)?a.dates:[]
-  );
-
-const uniqueDates=w=>[...new Set(allDates(w))].sort();
-
-const workTotal=w=>
-  (w.activities||[]).reduce((s,a)=>
-    s+Math.max(0,num(a.rate))*(a.dates?.length||0),0
-  );
-
-const workPaid=w=>
-  (w.payments||[]).reduce((s,p)=>
-    s+Math.max(0,num(p.amount)),0
-  );
-
-const workPending=w=>
-  Math.max(0,workTotal(w)-workPaid(w));
-
-function migrateOld(){
-  const works=getDB("works");
-  let changed=false;
-
-  works.forEach(w=>{
-    if(!Array.isArray(w.activities) &&
-       Array.isArray(w.dates) && w.dates.length){
-      const amount=num(w.amount);
-
-      w.activities=[{
-        id:uid("act"),
-        description:"Actividad",
-        rate:amount/w.dates.length,
-        dates:[...w.dates]
-      }];
-
-      w.payments=w.paid?[{
-        id:uid("pay"),
-        date:w.dates[w.dates.length-1],
-        amount,
-        note:"Migración"
-      }]:[];
-
-      delete w.amount;
-      delete w.dates;
-      delete w.paid;
-      changed=true;
-    }
-  });
-
-  if(changed)setDB("works",works);
-}
-
-/* ESTADO */
-let calendarMonth=today.slice(0,7);
-let summaryMonth=today.slice(0,7);
-let financeMonth=today.slice(0,7);
-let filter="all";
-let selectedDates=new Set();
-let editingId=null;
-let activities=[];
-let payments=[];
-
-function toast(message){
-  const el=$("#toast");
-  el.textContent=message;
-  el.classList.add("show");
-  clearTimeout(toast.timer);
-  toast.timer=setTimeout(()=>el.classList.remove("show"),3000);
-}
-function empty(title,text=""){
-  return `<div class="panel empty-state">
-    ${ic("calendar")}
-    <strong>${esc(title)}</strong>
-    ${esc(text)}
-  </div>`;
-}
-function stat(label,value,icon,color=""){
-  return `<div class="stat">
-    <div class="stat-label">${ic(icon,"sm")}${esc(label)}</div>
-    <strong class="${color}">${esc(value)}</strong>
-  </div>`;
-}
-
-/* NAVEGACIÓN */
-function showTab(name){
-  $$(".screen").forEach(x=>
-    x.classList.toggle("active",x.id===name)
-  );
-  $$(".nav-link").forEach(x=>
-    x.classList.toggle("active",x.dataset.tab===name)
-  );
-  $("#fabMenu").classList.remove("show");
-  window.scrollTo(0,0);
-  refresh();
-}
-
-/* FINANZAS MENSUALES */
-function monthData(month){
-  const works=getDB("works").filter(w=>w.confirmed);
-  const days=new Set();
-  let income=0,pending=0;
-
-  works.forEach(w=>{
-    (w.activities||[]).forEach(a=>{
-      const ds=(a.dates||[]).filter(d=>d.startsWith(month));
-      income+=num(a.rate)*ds.length;
-      ds.forEach(d=>days.add(d));
-    });
-
-    const ds=allDates(w);
-    const count=ds.filter(d=>d.startsWith(month)).length;
-    if(ds.length)pending+=workPending(w)*count/ds.length;
-  });
-
-  const expenses=getDB("expenses").filter(e=>
-    typeof e.date==="string"&&e.date.startsWith(month)
-  );
-
-  const spent=expenses.reduce((s,e)=>s+num(e.amount),0);
-
-  return {income,pending,days:days.size,spent,expenses};
-}
-
-/* CALENDARIO */
-function renderCalendar(){
-  $("#calendarMonth").textContent=monthName(calendarMonth);
-  const [year,month]=calendarMonth.split("-").map(Number);
-  const first=new Date(year,month-1,1).getDay();
-  const length=new Date(year,month,0).getDate();
-  const works=getDB("works");
-  let html="";
-
-  for(let i=0;i<first;i++)
-    html+='<div class="day empty"></div>';
-
-  for(let i=1;i<=length;i++){
-    const d=iso(year,month-1,i);
-    const list=works.filter(w=>allDates(w).includes(d));
-    let status="";
-
-    if(list.length){
-      if(list.some(w=>!w.confirmed))status="unconfirmed";
-      else if(list.every(w=>workTotal(w)>0&&workPaid(w)>=workTotal(w)))
-        status="paid";
-      else if(list.some(w=>workPaid(w)>0))status="partial";
-      else status=d<today?"pending":"scheduled";
-    }
-
-    html+=`<button class="day ${status}
-      ${d===today?"today":""}
-      ${selectedDates.has(d)?"selected":""}"
-      data-day="${d}">${i}</button>`;
-  }
-
-  $("#calendarDays").innerHTML=html;
-  $("#selectedDatesButton").style.display=
-    selectedDates.size?"inline-flex":"none";
-}
-
-/* INICIO */
-function renderHome(){
-  const works=getDB("works").filter(w=>w.confirmed);
-  const upcoming=works.flatMap(w=>
-    uniqueDates(w).filter(d=>d>=today).map(d=>({w,d}))
-  ).sort((a,b)=>a.d.localeCompare(b.d));
-
-  const next=upcoming[0];
-
-  $("#nextJob").innerHTML=next?`
-    <div class="hero">
-      <div class="hero-label">${ic("map")} Próximo trabajo</div>
-      <h2>${esc(next.w.location)}</h2>
-      <div class="hero-bottom">
-        <span>${formatDate(next.d)}</span>
-        <strong>${money(workTotal(next.w))}</strong>
-      </div>
-    </div>`:`
-    <div class="hero">
-      <div class="hero-label">${ic("calendar")} Próximos trabajos</div>
-      <h2>Agenda disponible</h2>
-      <p style="font-size:13px;opacity:.85">
-        No tienes trabajos confirmados próximos.
-      </p>
-    </div>`;
-
-  const limit=dateObj(today);
-  limit.setDate(limit.getDate()+7);
-  const end=iso(limit.getFullYear(),limit.getMonth(),limit.getDate());
-  const week=upcoming.filter(x=>x.d<=end);
-
-  $("#weekJobs").innerHTML=week.length?week.map(x=>`
-    <div class="panel row">
-      <div>
-        <strong>${esc(x.w.location)}</strong>
-        <div class="muted tiny">${formatDate(x.d)}</div>
-      </div>
-      <strong>${money(workTotal(x.w))}</strong>
-    </div>`).join(""):empty("Sin actividades esta semana");
-
-  $("#summaryMonth").textContent=monthName(summaryMonth);
-  const d=monthData(summaryMonth);
-
-  $("#homeStats").innerHTML=
-    stat("Ganancia",money(d.income),"coins","green")+
-    stat("Por cobrar",money(d.pending),"clock","red")+
-    stat("Días",d.days,"calendar")+
-    stat("Gastos",money(d.spent),"receipt","amber");
-}
-
-/* TARJETAS DE TRABAJOS */
-function workStatus(w){
-  if(!w.confirmed)return ["Sin confirmar","unconfirmed"];
-  if(workTotal(w)>0&&workPaid(w)>=workTotal(w))
-    return ["Pagado","paid"];
-  if(workPaid(w)>0)return ["Abono parcial","partial"];
-  return ["Por cobrar","pending"];
-}
-
-function workCard(w){
-  const [label,status]=workStatus(w);
-  const dates=uniqueDates(w);
-
-  return `<article class="panel work-card ${status}">
-    <div class="row">
-      <h3>${esc(w.location)}</h3>
-      <strong>${money(workTotal(w))}</strong>
-    </div>
-
-    <div class="work-sub">
-      ${label} · ${dates.length} fechas
-    </div>
-
-    ${(w.activities||[]).map(a=>`
-      <div class="summary-line">
-        <span>${esc(a.description||"Actividad")}
-          (${(a.dates||[]).length} días)</span>
-        <strong>${money(num(a.rate)*(a.dates||[]).length)}</strong>
-      </div>
-    `).join("")}
-
-    <div class="chips">
-      ${dates.map(d=>`<span class="chip">${formatDate(d)}</span>`).join("")}
-    </div>
-
-    <div class="divider"></div>
-
-    <div class="summary-line">
-      <span>Abonado</span>
-      <strong class="green">${money(workPaid(w))}</strong>
-    </div>
-    <div class="summary-line">
-      <span>Pendiente</span>
-      <strong class="red">${money(workPending(w))}</strong>
-    </div>
-
-    <div class="divider"></div>
-
-    <div class="actions">
-      ${!w.confirmed?`
-        <button class="btn success" data-action="confirm"
-          data-id="${esc(w.id)}">
-          ${ic("check","sm")} Confirmar
-        </button>`:""}
-
-      ${workPending(w)>0?`
-        <button class="btn warning" data-action="quick-pay"
-          data-id="${esc(w.id)}">
-          ${ic("coins","sm")} Abonar
-        </button>
-        <button class="btn success" data-action="full-pay"
-          data-id="${esc(w.id)}">
-          ${ic("check","sm")} Pagado
-        </button>`:""}
-
-      <button class="btn ghost" data-action="edit-work"
-        data-id="${esc(w.id)}">
-        ${ic("edit","sm")} Editar
-      </button>
-
-      <button class="btn danger" data-action="remove-work"
-        data-id="${esc(w.id)}" aria-label="Eliminar">
-        ${ic("trash","sm")}
-      </button>
-    </div>
-  </article>`;
-}
-
-function renderWorks(){
-  let works=getDB("works");
-  const search=$("#workSearch").value.trim().toLowerCase();
-
-  if(search)works=works.filter(w=>
-    `${w.location||""} ${(w.activities||[]).map(a=>a.description).join(" ")}`
-    .toLowerCase().includes(search)
-  );
-
-  if(filter==="upcoming")
-    works=works.filter(w=>allDates(w).some(d=>d>=today));
-
-  if(filter==="unconfirmed")
-    works=works.filter(w=>!w.confirmed);
-
-  if(filter==="partial")
-    works=works.filter(w=>workPaid(w)>0&&workPending(w)>0);
-
-  if(filter==="pending")
-    works=works.filter(w=>workPending(w)>0);
-
-  works.sort((a,b)=>
-    (uniqueDates(b).at(-1)||"").localeCompare(
-      uniqueDates(a).at(-1)||""
-    )
-  );
-
-  $("#worksList").innerHTML=works.length?
-    works.map(workCard).join(""):
-    empty("Sin resultados","Registra un trabajo o cambia el filtro.");
-
-  $$(".filter").forEach(x=>
-    x.classList.toggle("active",x.dataset.filter===filter)
-  );
-}
-
-/* REPORTE FINANCIERO */
-function renderFinance(){
-  $("#financeMonth").textContent=monthName(financeMonth);
-  const d=monthData(financeMonth);
-
-  $("#financeStats").innerHTML=
-    stat("Ingresos",money(d.income),"coins","green")+
-    stat("Gastos",money(d.spent),"receipt","red")+
-    stat("Días",d.days,"calendar")+
-    stat("Neto estimado",money(d.income-d.spent),"chart")+
-    `<div style="grid-column:span 2">
-      ${stat("Pendiente por cobrar",money(d.pending),"clock","red")}
-    </div>`;
-
-  const max=Math.max(d.income,d.spent,1);
-
-  $("#balanceBars").innerHTML=`
-    <div class="bar-row">
-      <span>Ingresos</span>
-      <div class="bar-track">
-        <div class="bar-fill"
-          style="width:${100*d.income/max}%"></div>
-      </div>
-      <strong>${money(d.income)}</strong>
-    </div>
-    <div class="bar-row">
-      <span>Gastos</span>
-      <div class="bar-track">
-        <div class="bar-fill expense"
-          style="width:${100*d.spent/max}%"></div>
-      </div>
-      <strong>${money(d.spent)}</strong>
-    </div>
-    <p class="muted tiny">
-      Los ingresos se calculan por actividad y fecha trabajada.
-      No representan necesariamente dinero recibido ese mes.
-    </p>`;
-
-  $("#expensesList").innerHTML=d.expenses.length?
-    d.expenses.slice().sort((a,b)=>b.date.localeCompare(a.date))
-    .map(e=>`
-      <div class="panel">
-        <div class="row">
-          <div>
-            <strong>${esc(e.description)}</strong>
-            <div class="muted tiny">${formatDate(e.date)}</div>
-          </div>
-          <strong class="red">-${money(e.amount)}</strong>
-        </div>
-        <div class="actions" style="margin-top:13px">
-          <button class="btn ghost" data-action="edit-expense"
-            data-id="${esc(e.id)}">${ic("edit","sm")} Editar</button>
-          <button class="btn danger" data-action="remove-expense"
-            data-id="${esc(e.id)}">${ic("trash","sm")} Eliminar</button>
-        </div>
-      </div>`).join(""):
-    empty("Sin gastos este mes");
-}
-
-/* FORMULARIO DE TRABAJOS */
-function newActivity(dates=[]){
-  return {
-    id:uid("act"),
-    description:"",
-    rate:0,
-    dates:[...dates]
-  };
-}
-
-function openWork(id=null,preDates=[]){
-  const work=getDB("works").find(w=>String(w.id)===String(id));
-  editingId=work?String(work.id):null;
-
-  activities=work?
-    structuredClone(work.activities||[]):[newActivity(preDates)];
-
-  payments=work?
-    structuredClone(work.payments||[]):[];
-
-  $("#wLocation").value=work?.location||"";
-  $("#wConfirmed").checked=work?work.confirmed!==false:true;
-  $("#workModalTitle").textContent=work?"Editar trabajo":"Nuevo trabajo";
-
-  renderWorkForm();
-  openOverlay("work");
-}
-
-function renderWorkForm(){
-  $("#formActivities").innerHTML=activities.length?
-    activities.map(a=>`
-      <div class="mini-card" data-act="${esc(a.id)}">
-
-        <div class="row">
-          <strong>Actividad</strong>
-          <button type="button" class="btn danger"
-            data-action="drop-activity" data-id="${esc(a.id)}">
-            ${ic("trash","sm")}
-          </button>
+    <div class="container">
+        <header>
+            <h1>YERSON PÉREZ</h1>
+            <div class="date-badge" id="currentDateDisplay"></div>
+        </header>
+
+        <div id="home" class="content active">
+            <div class="section-title">Calendario</div>
+            <div class="calendar-wrapper">
+                <div class="calendar-nav">
+                    <div class="calendar-nav-group">
+                        <button class="nav-btn" aria-label="Mes anterior" onclick="changeMonth(-1)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                        </button>
+                        <button class="today-btn" onclick="goToTodayMonth()">Hoy</button>
+                    </div>
+                    <h2 id="monthYear"></h2>
+                    <button class="nav-btn" aria-label="Mes siguiente" onclick="changeMonth(1)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
+                <div class="calendar-grid" id="calGrid"></div>
+                <div class="calendar-legend">
+                    <span class="legend-item"><span class="legend-dot" style="background:var(--success)"></span>Pagado</span>
+                    <span class="legend-item"><span class="legend-dot" style="background:var(--warning)"></span>Abono</span>
+                    <span class="legend-item"><span class="legend-dot" style="background:var(--danger)"></span>Pendiente</span>
+                    <span class="legend-item"><span class="legend-dot" style="background:var(--primary)"></span>Futuro</span>
+                    <span class="legend-item"><span class="legend-dot" style="background:var(--dark-gray)"></span>Sin confirmar</span>
+                </div>
+                <button id="confirmRangeBtn" class="btn-confirm-dates" onclick="confirmSelectedDates()">Confirmar Días</button>
+            </div>
+
+            <div id="nextJobContainer"></div>
+
+            <div class="section-title">Esta Semana</div>
+            <div id="upcomingList" style="margin-bottom: 22px;"></div>
+
+            <div class="section-title">Resumen del Mes</div>
+            <div class="month-selector">
+                <button class="month-nav-btn" aria-label="Mes anterior" onclick="changeHomeMonth(-1)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <select id="homeMonthSelect" class="month-select" onchange="updateHome()"></select>
+                <button class="month-nav-btn" aria-label="Mes siguiente" onclick="changeHomeMonth(1)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:var(--success)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                    <div class="stat-info"><div class="stat-label">Ganancia</div><div class="stat-value" style="color:var(--success)" id="earnings">$0</div><div class="stat-sub">Estimado por días</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:var(--danger)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+                    <div class="stat-info"><div class="stat-label">Por Cobrar</div><div class="stat-value" style="color:var(--danger)" id="totalPending">$0</div><div class="stat-sub">Saldo pendiente</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                    <div class="stat-info"><div class="stat-label">Días</div><div class="stat-value" id="days">0</div><div class="stat-sub">Confirmados</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:var(--warning)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
+                    <div class="stat-info"><div class="stat-label">Gastos</div><div class="stat-value" style="color:var(--warning)" id="expensesTotal">$0</div><div class="stat-sub">Del mes</div></div>
+                </div>
+            </div>
         </div>
 
-        <label class="form-field">
-          Descripción
-          <input data-afield="description"
-            value="${esc(a.description)}"
-            placeholder="Ej: Poda">
-        </label>
-
-        <label class="form-field">
-          Tarifa por día (COP)
-          <input type="number" min="0" step="1"
-            data-afield="rate" value="${num(a.rate)}">
-        </label>
-
-        <div class="row">
-          <label class="form-field" style="flex:1">
-            Agregar fecha
-            <input type="date" data-afield="newdate">
-          </label>
-          <button type="button" class="btn ghost"
-            data-action="add-date" data-id="${esc(a.id)}">
-            ${ic("plus","sm")} Fecha
-          </button>
+        <div id="works" class="content">
+            <div class="search-container">
+                <span class="search-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </span>
+                <input type="text" id="searchInput" class="search-bar" placeholder="Buscar lugar o finca..." oninput="applyFilters()">
+            </div>
+            <div class="filter-container" id="filterContainer">
+                <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">Todos</button>
+                <button class="filter-btn" data-filter="upcoming" onclick="setFilter('upcoming', this)">Próximos</button>
+                <button class="filter-btn" data-filter="unconfirmed" onclick="setFilter('unconfirmed', this)">Sin confirmar</button>
+                <button class="filter-btn" data-filter="partial" onclick="setFilter('partial', this)">Abonos</button>
+            </div>
+            <div class="section-title">Trabajos</div>
+            <div id="allWorksList"></div>
         </div>
 
-        <div class="chips">
-          ${(a.dates||[]).map(d=>`
-            <button type="button" class="chip"
-              data-action="drop-date"
-              data-id="${esc(a.id)}" data-date="${esc(d)}">
-              ${formatDate(d)} ×
-            </button>`).join("")}
+        <div id="finances" class="content">
+            <div class="section-title">Reporte Mensual</div>
+            <div class="month-selector">
+                <button class="month-nav-btn" aria-label="Mes anterior" onclick="changeFinanceMonth(-1)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <select id="financeMonthSelect" class="month-select" onchange="updateFinances()"></select>
+                <button class="month-nav-btn" aria-label="Mes siguiente" onclick="changeFinanceMonth(1)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:var(--success)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                    <div class="stat-info"><div class="stat-label">Ingresos</div><div class="stat-value" style="color:var(--success)" id="finIncome">$0</div><div class="stat-sub">Estimado por días</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:var(--danger)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
+                    <div class="stat-info"><div class="stat-label">Gastos</div><div class="stat-value" style="color:var(--danger)" id="finExpense">$0</div><div class="stat-sub">Registrados</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                    <div class="stat-info"><div class="stat-label">Días Trab.</div><div class="stat-value" id="finDays">0</div><div class="stat-sub">En el mes</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:var(--warning)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                    <div class="stat-info"><div class="stat-label">Neto Real</div><div class="stat-value" id="finNet">$0</div><div class="stat-sub">Ingresos - gastos</div></div>
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card" style="grid-column: span 2; border-left: 4px solid var(--danger);">
+                    <div class="stat-icon" style="background:var(--danger)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+                    <div class="stat-info"><div class="stat-label">Total por cobrar</div><div class="stat-value" style="color:var(--danger); font-size:22px;" id="finPending">$0</div></div>
+                </div>
+            </div>
+            <div class="chart-box">
+                <h3 style="font-size:15px; text-align:center; margin-bottom:12px; font-weight:700;">Balance del Mes</h3>
+                <canvas id="financeChart"></canvas>
+            </div>
+            <div class="section-title">Desglose de Gastos</div>
+            <div id="expensesList"></div>
         </div>
 
-      </div>`).join(""):
-    '<div class="empty-state">Agrega una actividad</div>';
-
-  $("#formPayments").innerHTML=payments.length?
-    payments.map(p=>`
-      <div class="mini-card row">
-        <div>
-          <strong>${money(p.amount)}</strong>
-          <div class="muted tiny">
-            ${formatDate(p.date)} · ${esc(p.note||"Abono")}
-          </div>
+        <div id="settings" class="content">
+            <div class="section-title">Administración</div>
+            <div class="backup-card">
+                <div id="backupStatusAlert" class="backup-alert"></div>
+                <div class="backup-meta" id="lastBackupText">Último respaldo: nunca</div>
+                <button onclick="exportBackup()" style="width:100%; margin-bottom:12px; padding:14px; background:var(--primary); color:#fff; border:none; border-radius:12px; font-weight:700; cursor:pointer; font-size:15px;">Descargar Respaldo</button>
+                <label style="width:100%; display:block; background:var(--chip-bg); padding:14px; border-radius:12px; font-weight:700; color:var(--text-main); cursor:pointer; font-size:15px;">
+                    Restaurar Datos
+                    <input type="file" id="restoreFile" onchange="importBackup(this)" style="display:none;" accept=".json">
+                </label>
+            </div>
         </div>
-        <button type="button" class="btn danger"
-          data-action="drop-payment" data-id="${esc(p.id)}">
-          ${ic("trash","sm")}
-        </button>
-      </div>`).join(""):
-    '<div class="empty-state">Sin abonos registrados</div>';
-
-  renderTotals();
-}
-
-function renderTotals(){
-  const w={activities,payments};
-
-  $("#workTotals").innerHTML=`
-    <div class="summary-line">
-      <span>Total del trabajo</span>
-      <strong>${money(workTotal(w))}</strong>
     </div>
-    <div class="summary-line">
-      <span>Abonado</span>
-      <strong class="green">${money(workPaid(w))}</strong>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="showTab('settings', this)">
+            <div class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+            <span>Ajustes</span>
+        </div>
+        <div class="nav-item" onclick="showTab('finances', this)">
+            <div class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <span>Finanzas</span>
+        </div>
+        <div class="fab-container">
+            <div class="fab-btn" aria-label="Acciones rápidas" onclick="toggleFabMenu()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+            <div class="fab-menu" id="fabMenu">
+                <div class="fab-option" onclick="openWorkModal(); closeFabMenu()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                    Nuevo Trabajo
+                </div>
+                <div class="fab-option" onclick="openModal('expense'); closeFabMenu()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                    Registrar Gasto
+                </div>
+            </div>
+        </div>
+        <div class="nav-item" onclick="showTab('works', this)">
+            <div class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+            <span>Trabajos</span>
+        </div>
+        <div class="nav-item active" onclick="showTab('home', this)">
+            <div class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+            <span>Inicio</span>
+        </div>
     </div>
-    <div class="divider"></div>
-    <div class="summary-line">
-      <span>Saldo pendiente</span>
-      <strong class="red">${money(workPending(w))}</strong>
-    </div>`;
-}
 
-function saveWork(e){
-  e.preventDefault();
-  const location=$("#wLocation").value.trim();
+    <div id="dayDetailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><h2 class="modal-title" id="detailDateTitle">Detalles</h2><button class="close-btn" aria-label="Cerrar" onclick="closeModal('dayDetailsModal')">&times;</button></div>
+            <div id="dayDetailsContent"></div>
+        </div>
+    </div>
 
-  if(!location||!activities.length||
-     activities.some(a=>!a.description?.trim()||
-       !a.dates?.length||num(a.rate)<0)){
-    toast("Completa las actividades, tarifas y fechas");
-    return;
-  }
+    <div id="workModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><h2 class="modal-title" id="workModalTitle">Nuevo Trabajo</h2><button class="close-btn" aria-label="Cerrar" onclick="closeModal('workModal')">&times;</button></div>
+            <form onsubmit="saveWork(event)">
+                <input type="hidden" id="wId">
+                <input type="text" id="wLocation" class="input-field" placeholder="Lugar / Finca" required>
+                <div class="section-box">
+                    <div class="section-box-header"><span class="section-box-title">Actividades</span><button type="button" class="btn-add-small" onclick="addActivity()">+ Agregar</button></div>
+                    <div id="activitiesList"></div>
+                </div>
+                <div class="section-box">
+                    <div class="section-box-header"><span class="section-box-title">Abonos</span><button type="button" class="btn-add-small" onclick="openPaymentModal()" style="background:var(--warning);">+ Abono</button></div>
+                    <div id="paymentsList"></div>
+                </div>
+                <div class="summary-box">
+                    <div class="summary-row"><span>Total trabajo:</span><strong id="summaryTotal">$0</strong></div>
+                    <div class="summary-row"><span>Total abonado:</span><strong style="color:var(--success)" id="summaryPaid">$0</strong></div>
+                    <div class="summary-row total"><span>Saldo pendiente:</span><strong style="color:var(--danger)" id="summaryPending">$0</strong></div>
+                </div>
+                <div class="checkbox-wrapper" onclick="document.getElementById('wConfirmed').click()">
+                    <input type="checkbox" id="wConfirmed" style="pointer-events:none;" checked>
+                    <label style="pointer-events:none; color:var(--warning); font-weight:700;">¿Confirmado por el cliente?</label>
+                </div>
+                <button type="submit" style="width:100%; padding:14px; background:var(--primary); color:#fff; border:none; border-radius:12px; font-weight:700; font-size:16px; cursor:pointer;">Guardar Trabajo</button>
+            </form>
+        </div>
+    </div>
 
-  const works=getDB("works");
-  const data={
-    id:editingId||uid("work"),
-    location,
-    confirmed:$("#wConfirmed").checked,
-    activities:structuredClone(activities),
-    payments:structuredClone(payments)
-  };
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><h2 class="modal-title">Registrar Abono</h2><button class="close-btn" aria-label="Cerrar" onclick="closeModal('paymentModal')">&times;</button></div>
+            <form onsubmit="submitPaymentModal(event)">
+                <input type="hidden" id="pWorkId">
+                <input type="date" id="pDate" class="input-field" required>
+                <input type="number" id="pAmount" class="input-field" placeholder="Monto ($)" step="100" min="100" required oninput="updateHint('pAmount', 'pAmountHint')">
+                <div class="input-hint" id="pAmountHint">$ 0</div>
+                <input type="text" id="pNote" class="input-field" placeholder="Nota (opcional, ej: Transferencia)">
+                <button type="submit" style="width:100%; padding:14px; background:var(--warning); color:#fff; border:none; border-radius:12px; font-weight:700; font-size:16px; cursor:pointer;">Guardar Abono</button>
+            </form>
+        </div>
+    </div>
 
-  const i=works.findIndex(w=>String(w.id)===editingId);
-  if(i>=0)works[i]=data;
-  else works.push(data);
+    <div id="expenseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><h2 class="modal-title">Nuevo Gasto</h2><button class="close-btn" aria-label="Cerrar" onclick="closeModal('expenseModal')">&times;</button></div>
+            <form onsubmit="saveExpense(event)">
+                <input type="date" id="eDate" class="input-field" required>
+                <input type="text" id="eDesc" class="input-field" placeholder="Descripción" required>
+                <input type="number" id="eAmount" class="input-field" placeholder="Monto ($)" step="100" min="0" required oninput="updateHint('eAmount', 'eAmountHint')">
+                <div class="input-hint" id="eAmountHint">$ 0</div>
+                <button type="submit" style="width:100%; padding:14px; background:var(--warning); color:#fff; border:none; border-radius:12px; font-weight:700; font-size:16px; cursor:pointer;">Guardar Gasto</button>
+            </form>
+        </div>
+    </div>
 
-  if(setDB("works",works)){
-    closeOverlay("work");
-    selectedDates.clear();
-    refresh();
-    toast("Trabajo guardado correctamente");
-  }
-}
-
-/* GASTOS */
-function openExpense(id=null){
-  const e=getDB("expenses").find(x=>String(x.id)===String(id));
-  $("#eId").value=e?.id||"";
-  $("#eDate").value=e?.date||today;
-  $("#eDesc").value=e?.description||"";
-  $("#eAmount").value=e?.amount??"";
-  $("#expenseTitle").textContent=e?"Editar gasto":"Registrar gasto";
-  openOverlay("expense");
-}
-
-function saveExpense(e){
-  e.preventDefault();
-  const amount=Number($("#eAmount").value);
-
-  if(!Number.isFinite(amount)||amount<0){
-    toast("Monto inválido");
-    return;
-  }
-
-  const list=getDB("expenses");
-  const id=$("#eId").value;
-  const data={
-    id:id||uid("expense"),
-    date:$("#eDate").value,
-    description:$("#eDesc").value.trim(),
-    amount
-  };
-
-  const i=list.findIndex(x=>String(x.id)===id);
-  if(i>=0)list[i]=data;
-  else list.push(data);
-
-  if(setDB("expenses",list)){
-    closeOverlay("expense");
-    refresh();
-    toast("Gasto guardado");
-  }
-}
-
-/* PAGOS */
-function registerPayment(id,amount,note){
-  const works=getDB("works");
-  const i=works.findIndex(w=>String(w.id)===String(id));
-  if(i<0||!Number.isFinite(amount)||amount<=0)return;
-
-  works[i].payments=[
-    ...(works[i].payments||[]),
-    {id:uid("pay"),date:today,amount,note}
-  ];
-
-  if(setDB("works",works)){
-    refresh();
-    toast("Pago registrado");
-  }
-}
-
-/* DETALLES DEL DÍA */
-function openDay(date){
-  const works=getDB("works").filter(w=>allDates(w).includes(date));
-  $("#dayTitle").textContent=formatDate(date);
-
-  $("#dayContent").innerHTML=works.map(w=>`
-    <div class="mini-card">
-      <div class="row">
-        <strong>${esc(w.location)}</strong>
-        <strong>${money(workTotal(w))}</strong>
-      </div>
-      <p class="muted tiny">${workStatus(w)[0]}</p>
-      <div class="chips">
-        ${(w.activities||[]).filter(a=>a.dates?.includes(date))
-          .map(a=>`<span class="chip">${esc(a.description)}</span>`)
-          .join("")}
-      </div>
-      <button class="btn ghost" data-action="edit-from-day"
-        data-id="${esc(w.id)}">
-        ${ic("edit","sm")} Editar trabajo
-      </button>
-    </div>`).join("");
-
-  openOverlay("day");
-}
-
-function openOverlay(name){
-  $(`#${name}Overlay`).classList.add("open");
-  document.body.style.overflow="hidden";
-}
-
-function closeOverlay(name){
-  $(`#${name}Overlay`).classList.remove("open");
-  if(!$(".overlay.open"))document.body.style.overflow="";
-}
-
-/* RESPALDOS */
-function backup(){
-  const data={
-    works:getDB("works"),
-    expenses:getDB("expenses")
-  };
-
-  const blob=new Blob([JSON.stringify(data,null,2)],{
-    type:"application/json"
-  });
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download=`respaldo_yerson_${today}.json`;
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-async function restore(file){
-  if(!file)return;
-
-  try{
-    if(file.size>10000000)throw Error("Archivo demasiado grande");
-
-    const data=JSON.parse(await file.text());
-
-    if(!Array.isArray(data.works)||
-       !Array.isArray(data.expenses))
-      throw Error("Formato inválido");
-
-    if(!data.works.every(w=>w&&typeof w.location==="string"&&
-       (!w.activities||Array.isArray(w.activities))))
-      throw Error("Trabajos inválidos");
-
-    if(!data.expenses.every(e=>e&&typeof e.date==="string"&&
-       typeof e.description==="string"))
-      throw Error("Gastos inválidos");
-
-    if(!confirm("¿Reemplazar todos los datos actuales?"))return;
-
-    const oldWorks=getDB("works");
-    const oldExpenses=getDB("expenses");
-
-    if(!setDB("works",data.works)||
-       !setDB("expenses",data.expenses)){
-      setDB("works",oldWorks);
-      setDB("expenses",oldExpenses);
-      return;
-    }
-
-    migrateOld();
-    refresh();
-    toast("Respaldo restaurado");
-  }catch(e){
-    toast("Error: "+e.message);
-  }finally{
-    $("#restoreInput").value="";
-  }
-}
-
-/* ACCIONES */
-function handleAction(button){
-  const action=button.dataset.action;
-  const id=button.dataset.id;
-  const work=getDB("works").find(w=>String(w.id)===String(id));
-
-  switch(action){
-    case "fab":
-      $("#fabMenu").classList.toggle("show");
-      break;
-
-    case "new-work":
-      $("#fabMenu").classList.remove("show");
-      openWork();
-      break;
-
-    case "new-expense":
-      $("#fabMenu").classList.remove("show");
-      openExpense();
-      break;
-
-    case "close-work":closeOverlay("work");break;
-    case "close-expense":closeOverlay("expense");break;
-    case "close-day":closeOverlay("day");break;
-
-    case "calendar-prev":
-      calendarMonth=moveMonth(calendarMonth,-1);
-      selectedDates.clear();
-      renderCalendar();
-      break;
-
-    case "calendar-next":
-      calendarMonth=moveMonth(calendarMonth,1);
-      selectedDates.clear();
-      renderCalendar();
-      break;
-
-    case "summary-prev":
-      summaryMonth=moveMonth(summaryMonth,-1);
-      renderHome();
-      break;
-
-    case "summary-next":
-      summaryMonth=moveMonth(summaryMonth,1);
-      renderHome();
-      break;
-
-    case "finance-prev":
-      financeMonth=moveMonth(financeMonth,-1);
-      renderFinance();
-      break;
-
-    case "finance-next":
-      financeMonth=moveMonth(financeMonth,1);
-      renderFinance();
-      break;
-
-    case "create-selected":
-      openWork(null,[...selectedDates].sort());
-      break;
-
-    case "edit-work":openWork(id);break;
-
-    case "edit-from-day":
-      closeOverlay("day");
-      openWork(id);
-      break;
-
-    case "edit-expense":openExpense(id);break;
-
-    case "confirm":
-      if(work){
-        const works=getDB("works");
-        const w=works.find(x=>String(x.id)===String(id));
-        w.confirmed=true;
-        if(setDB("works",works)){
-          refresh();
-          toast("Trabajo confirmado");
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
         }
-      }
-      break;
 
-    case "quick-pay":
-      if(work){
-        const value=prompt(
-          `Monto del abono (máximo ${money(workPending(work))}):`
-        );
-        if(value===null)break;
-        const amount=Number(value);
-        if(!Number.isFinite(amount)||amount<=0||
-           amount>workPending(work)){
-          toast("Monto inválido");
-          break;
+        const uid = (prefix) => `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        const escapeHTML = (str = '') => String(str)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        const parseLocalDate = (dateStr) => {
+            if (!dateStr || typeof dateStr !== 'string') return new Date(NaN);
+            const [y, m, d] = dateStr.split('-').map(Number);
+            return new Date(y, (m || 1) - 1, d || 1);
+        };
+        const toDateStr = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+        const ICONS = {
+            check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+            alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+            clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+            doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+            edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+            trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+            money: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+            calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+            search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+            chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>'
+        };
+
+        const DB = {
+            get(key) { try { const r = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(r) ? r : []; } catch { return []; } },
+            set(key, d) { localStorage.setItem(key, JSON.stringify(d)); },
+            add(key, item) { item.id = item.id || uid('id'); const d = DB.get(key); d.push(item); DB.set(key, d); markDirty(); },
+            update(key, id, patch) { DB.set(key, DB.get(key).map(i => String(i.id) === String(id) ? { ...i, ...patch } : i)); markDirty(); },
+            remove(key, id) { DB.set(key, DB.get(key).filter(i => String(i.id) !== String(id))); markDirty(); }
+        };
+
+        function markDirty() {
+            localStorage.setItem('dirtyChanges', String(Number(localStorage.getItem('dirtyChanges') || '0') + 1));
+            renderBackupMeta();
         }
-        registerPayment(id,amount,"Abono rápido");
-      }
-      break;
 
-    case "full-pay":
-      if(work&&workPending(work)>0&&
-         confirm(`¿Registrar pago de ${money(workPending(work))}?`)){
-        registerPayment(id,workPending(work),"Pago completo");
-      }
-      break;
-
-    case "remove-work":
-      if(work&&confirm("¿Eliminar este trabajo?")){
-        if(setDB("works",getDB("works").filter(
-          x=>String(x.id)!==String(id)
-        ))){
-          refresh();
-          toast("Trabajo eliminado");
+        function getColombiaDate() {
+            return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
         }
-      }
-      break;
 
-    case "remove-expense":
-      if(confirm("¿Eliminar este gasto?")){
-        if(setDB("expenses",getDB("expenses").filter(
-          x=>String(x.id)!==String(id)
-        ))){
-          refresh();
-          toast("Gasto eliminado");
+        const todayStr = getColombiaDate();
+        const today = parseLocalDate(todayStr);
+
+        let lastDeleted = null, undoTimer = null;
+        function showToast(message, type = 'success', undoCallback = null) {
+            const c = document.getElementById('toastContainer');
+            c.innerHTML = '';
+            const t = document.createElement('div');
+            t.className = `toast ${type}`;
+            t.innerHTML = `<div class="toast-left">${type === 'warning' ? ICONS.alert : ICONS.check}<span>${escapeHTML(message)}</span></div>`;
+            if (undoCallback) {
+                const b = document.createElement('button'); b.className = 'toast-undo'; b.textContent = 'Deshacer';
+                b.onclick = () => { undoCallback(); t.remove(); };
+                t.appendChild(b);
+            }
+            c.appendChild(t);
+            clearTimeout(undoTimer);
+            undoTimer = setTimeout(() => t.remove(), undoCallback ? 5500 : 3000);
         }
-      }
-      break;
 
-    case "add-activity":
-      activities.push(newActivity());
-      renderWorkForm();
-      break;
+        function migrateOldData() {
+            const works = DB.get('works');
+            let changed = false;
+            works.forEach(w => {
+                if (!w.activities && w.amount && Array.isArray(w.dates) && w.dates.length) {
+                    w.activities = [{ id: uid('act'), description: 'Actividad', rate: parseFloat(w.amount) / w.dates.length, dates: [...w.dates] }];
+                    w.payments = w.paid ? [{ id: uid('pay'), date: w.dates[w.dates.length - 1], amount: parseFloat(w.amount), note: 'Migración' }] : [];
+                    delete w.amount; delete w.dates; delete w.paid;
+                    changed = true;
+                }
+            });
+            if (changed) DB.set('works', works);
+        }
 
-    case "drop-activity":
-      activities=activities.filter(a=>String(a.id)!==String(id));
-      renderWorkForm();
-      break;
+        let currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+        let financeChart, currentFilter = 'all', selectedRangeDates = [];
+        let tempActivities = [], tempPayments = [], tempActivityDates = {};
+        const openWorkCards = new Set();
 
-    case "add-date":{
-      const box=button.closest("[data-act]");
-      const a=activities.find(x=>String(x.id)===String(id));
-      const d=box.querySelector('[data-afield="newdate"]').value;
+        const formatMoney = (n) => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(Number(n) || 0);
+        const formatDate = (s) => parseLocalDate(s).toLocaleDateString('es-CO', { day: 'numeric', month: 'short' });
+        const updateHint = (iId, hId) => { document.getElementById(hId).textContent = formatMoney(document.getElementById(iId).value || 0); };
 
-      if(!a||!d)break;
-      if(a.dates.includes(d)){
-        toast("Fecha ya agregada");
-        break;
-      }
-      a.dates.push(d);
-      a.dates.sort();
-      renderWorkForm();
-      break;
-    }
+        const getWorkTotal = (w) => Array.isArray(w.activities) ? w.activities.reduce((s, a) => s + (parseFloat(a.rate) || 0) * (a.dates?.length || 0), 0) : 0;
+        const getWorkPaid = (w) => Array.isArray(w.payments) ? w.payments.reduce((s, p) => s + (parseFloat(p.amount) || 0), 0) : 0;
+        const getWorkPending = (w) => getWorkTotal(w) - getWorkPaid(w);
+        const getAllWorkDates = (w) => Array.isArray(w.activities) ? w.activities.flatMap(a => Array.isArray(a.dates) ? a.dates : []) : [];
 
-    case "drop-date":{
-      const a=activities.find(x=>String(x.id)===String(id));
-      if(a)a.dates=a.dates.filter(d=>d!==button.dataset.date);
-      renderWorkForm();
-      break;
-    }
+        document.addEventListener('DOMContentLoaded', () => {
+            migrateOldData();
+            document.getElementById('eDate').value = todayStr;
+            document.getElementById('currentDateDisplay').textContent = new Date().toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Bogota' });
+            initMonthSelect('homeMonthSelect');
+            initMonthSelect('financeMonthSelect');
+            renderBackupMeta();
+            refreshAll();
+        });
 
-    case "add-payment":{
-      const value=prompt("Monto del abono (COP):");
-      if(value===null)break;
-      const amount=Number(value);
+        function syncBodyScrollLock() {
+            document.body.style.overflow = [...document.querySelectorAll('.modal')].some(m => m.style.display === 'block') ? 'hidden' : '';
+        }
 
-      if(!Number.isFinite(amount)||amount<=0){
-        toast("Monto inválido");
-        break;
-      }
+        function showTab(name, el) {
+            document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById(name).classList.add('active');
+            if (el) el.classList.add('active');
+            if (name === 'home') { renderCalendar(); updateHome(); }
+            if (name === 'works') applyFilters();
+            if (name === 'finances') updateFinances();
+            if (name === 'settings') renderBackupMeta();
+        }
 
-      const note=prompt("Nota del abono:")||"Abono";
-      payments.push({id:uid("pay"),date:today,amount,note});
-      renderWorkForm();
-      break;
-    }
+        function toggleFabMenu() { document.getElementById('fabMenu').classList.toggle('show'); }
+        function closeFabMenu() { document.getElementById('fabMenu').classList.remove('show'); }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; syncBodyScrollLock(); }
 
-    case "drop-payment":
-      payments=payments.filter(p=>String(p.id)!==String(id));
-      renderWorkForm();
-      break;
+        function renderCalendar() {
+            const y = currentMonth.getFullYear(), m = currentMonth.getMonth();
+            const months = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+            document.getElementById('monthYear').textContent = `${months[m]} ${y}`;
+            const firstDay = new Date(y, m, 1).getDay(), daysInMonth = new Date(y, m + 1, 0).getDate();
+            const dayMap = {};
+            DB.get('works').forEach(w => getAllWorkDates(w).forEach(d => (dayMap[d] = dayMap[d] || []).push(w)));
 
-    case "backup":
-      backup();
-      break;
-  }
-}
+            let html = ['D','L','M','M','J','V','S'].map(d => `<div class="day-name">${d}</div>`).join('');
+            for (let i = 0; i < firstDay; i++) html += '<div></div>';
+            for (let day = 1; day <= daysInMonth; day++) {
+                const ds = `${y}-${String(m + 1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+                const dObj = parseLocalDate(ds), works = dayMap[ds], isPast = dObj < today;
+                let cls = 'day';
+                if (ds === todayStr) cls += ' today-marker';
+                if (works) {
+                    if (works.some(w => !w.confirmed)) cls += ' has-work-unconfirmed';
+                    else {
+                        const t = getWorkTotal(works[0]), p = getWorkPaid(works[0]);
+                        if (p >= t && t > 0) cls += ' has-work-paid';
+                        else if (p > 0 && p < t) cls += ' has-work-partial';
+                        else if (isPast) cls += ' has-work-pending';
+                        else cls += ' has-work-future';
+                    }
+                    html += `<div class="${cls}" onclick="showDayDetails('${ds}')">${day}</div>`;
+                } else {
+                    if (selectedRangeDates.includes(ds)) cls += ' selected-day';
+                    else if (isPast) cls += ' past-selectable';
+                    html += `<div class="${cls}" onclick="toggleDateSelection('${ds}')">${day}</div>`;
+                }
+            }
+            document.getElementById('calGrid').innerHTML = html;
+        }
 
-/* EVENTOS */
-document.addEventListener("click",e=>{
-  const tab=e.target.closest("[data-tab]");
-  if(tab){showTab(tab.dataset.tab);return;}
+        function changeMonth(delta) { currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + delta, 1); selectedRangeDates = []; renderCalendar(); }
+        function goToTodayMonth() { currentMonth = new Date(today.getFullYear(), today.getMonth(), 1); selectedRangeDates = []; renderCalendar(); document.getElementById('confirmRangeBtn').style.display = 'none'; }
 
-  const f=e.target.closest("[data-filter]");
-  if(f){filter=f.dataset.filter;renderWorks();return;}
+        function toggleDateSelection(ds) {
+            selectedRangeDates = selectedRangeDates.includes(ds) ? selectedRangeDates.filter(d => d !== ds) : [...selectedRangeDates, ds];
+            renderCalendar();
+            document.getElementById('confirmRangeBtn').style.display = selectedRangeDates.length ? 'block' : 'none';
+        }
 
-  const day=e.target.closest("[data-day]");
-  if(day){
-    const d=day.dataset.day;
-    if(getDB("works").some(w=>allDates(w).includes(d))){
-      openDay(d);
-    }else{
-      selectedDates.has(d)?
-        selectedDates.delete(d):selectedDates.add(d);
-      renderCalendar();
-    }
-    return;
-  }
+        function confirmSelectedDates() {
+            openWorkModal();
+            if (selectedRangeDates.length && !tempActivities.length) {
+                addActivity();
+                tempActivityDates[tempActivities[0].id] = [...selectedRangeDates].sort();
+                renderActivitiesList(); updateSummary();
+            }
+            selectedRangeDates = [];
+            renderCalendar();
+            document.getElementById('confirmRangeBtn').style.display = 'none';
+        }
 
-  const b=e.target.closest("[data-action]");
-  if(b)handleAction(b);
+        function showDayDetails(ds) {
+            const works = DB.get('works').filter(w => getAllWorkDates(w).includes(ds));
+            document.getElementById('detailDateTitle').textContent = formatDate(ds);
+            document.getElementById('dayDetailsContent').innerHTML = works.length ? works.map(w => {
+                const act = (w.activities || []).find(a => (a.dates || []).includes(ds));
+                const t = getWorkTotal(w), p = getWorkPaid(w);
+                let txt = 'Sin confirmar', color = 'var(--text-sec)';
+                if (w.confirmed) {
+                    if (p >= t && t > 0) { txt = 'Pagado'; color = 'var(--success)'; }
+                    else if (p > 0) { txt = `Abono ${Math.round((p/t)*100)}%`; color = 'var(--warning)'; }
+                    else { txt = 'Pendiente'; color = 'var(--danger)'; }
+                }
+                return `<div class="detail-item"><div class="detail-top"><div><div class="detail-location">${escapeHTML(w.location)}</div><div class="detail-activity">${ICONS.doc}${escapeHTML(act?.description || 'Actividad')}</div><div style="font-size:12px;font-weight:700;color:${color};margin-top:4px;">${txt}</div></div><strong style="font-size:16px;">${formatMoney(t)}</strong></div><button class="detail-edit-btn" onclick="editWork('${w.id}'); closeModal('dayDetailsModal');">${ICONS.edit}Editar Trabajo</button></div>`;
+            }).join('') : `<div class="empty-state"><div class="empty-state-icon">${ICONS.calendar}</div><div class="empty-state-title">Sin trabajos este día</div></div>`;
+            document.getElementById('dayDetailsModal').style.display = 'block';
+            syncBodyScrollLock();
+        }
 
-  if(!e.target.closest(".fab-menu,.fab"))
-    $("#fabMenu").classList.remove("show");
-});
+        function initMonthSelect(id) {
+            const s = document.getElementById(id);
+            const months = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+            for (let i = 0; i < 12; i++) {
+                const d = new Date(today.getFullYear(), today.getMonth() - i, 1);
+                const o = document.createElement('option');
+                o.value = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+                o.textContent = `${months[d.getMonth()]} ${d.getFullYear()}`;
+                if (i === 0) o.selected = true;
+                s.appendChild(o);
+            }
+        }
+        function changeHomeMonth(d) { const s = document.getElementById('homeMonthSelect'); const i = s.selectedIndex + d; if (i >= 0 && i < s.options.length) { s.selectedIndex = i; updateHome(); } }
+        function changeFinanceMonth(d) { const s = document.getElementById('financeMonthSelect'); const i = s.selectedIndex + d; if (i >= 0 && i < s.options.length) { s.selectedIndex = i; updateFinances(); } }
 
-document.addEventListener("input",e=>{
-  if(e.target.id==="workSearch"){
-    renderWorks();
-    return;
-  }
+        function setFilter(type, el) {
+            currentFilter = type;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+            applyFilters();
+        }
 
-  const field=e.target.dataset.afield;
-  if(!field||field==="newdate")return;
+        function updateFilterBadges() {
+            const works = DB.get('works');
+            const counts = {
+                all: works.length,
+                upcoming: works.filter(w => getAllWorkDates(w).some(d => parseLocalDate(d) >= today)).length,
+                unconfirmed: works.filter(w => !w.confirmed).length,
+                partial: works.filter(w => { const t = getWorkTotal(w), p = getWorkPaid(w); return p > 0 && p < t; }).length
+            };
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                let badge = b.querySelector('.filter-badge');
+                if (!badge) { badge = document.createElement('span'); badge.className = 'filter-badge'; b.appendChild(badge); }
+                badge.textContent = counts[b.dataset.filter] ?? 0;
+            });
+        }
 
-  const box=e.target.closest("[data-act]");
-  const a=activities.find(x=>String(x.id)===box?.dataset.act);
+        function toggleWorkCard(id) {
+            const key = String(id);
+            if (openWorkCards.has(key)) openWorkCards.delete(key);
+            else openWorkCards.add(key);
+            applyFilters();
+        }
 
-  if(a){
-    a[field]=field==="rate"?
-      Math.max(0,Number(e.target.value)||0):e.target.value;
-    renderTotals();
-  }
-});
+        function applyFilters() {
+            let works = DB.get('works').slice().sort((a, b) => {
+                const da = getAllWorkDates(a).sort(), db = getAllWorkDates(b).sort();
+                return (db[db.length - 1] || '').localeCompare(da[da.length - 1] || '');
+            });
+            if (currentFilter === 'unconfirmed') works = works.filter(w => !w.confirmed);
+            else if (currentFilter === 'upcoming') works = works.filter(w => getAllWorkDates(w).some(d => parseLocalDate(d) >= today));
+            else if (currentFilter === 'partial') works = works.filter(w => { const t = getWorkTotal(w), p = getWorkPaid(w); return p > 0 && p < t; });
 
-$("#workForm").addEventListener("submit",saveWork);
-$("#expenseForm").addEventListener("submit",saveExpense);
-$("#restoreInput").addEventListener("change",e=>
-  restore(e.target.files[0])
-);
+            const term = document.getElementById('searchInput').value.trim().toLowerCase();
+            if (term) works = works.filter(w => (w.location || '').toLowerCase().includes(term));
 
-$$(".overlay").forEach(el=>el.addEventListener("click",e=>{
-  if(e.target===el)
-    closeOverlay(el.id.replace("Overlay",""));
-}));
+            const container = document.getElementById('allWorksList');
+            if (!works.length) {
+                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">${ICONS.search}</div><div class="empty-state-title">Sin resultados</div></div>`;
+            } else {
+                container.innerHTML = works.map(w => {
+                    const dates = getAllWorkDates(w).sort();
+                    const total = getWorkTotal(w), paid = getWorkPaid(w), pending = total - paid;
+                    const pct = total > 0 ? Math.min(100, Math.round((paid / total) * 100)) : 0;
+                    const isUnconfirmed = !w.confirmed, isPaid = paid >= total && total > 0, isPartial = paid > 0 && paid < total;
+                    const isOpen = openWorkCards.has(String(w.id));
 
-document.addEventListener("keydown",e=>{
-  if(e.key==="Escape")
-    $$(".overlay.open").forEach(el=>
-      closeOverlay(el.id.replace("Overlay",""))
-    );
-});
+                    const dotColor = isUnconfirmed ? 'var(--gray)' : (isPaid ? 'var(--success)' : (isPartial ? 'var(--warning)' : 'var(--danger)'));
+                    const subClass = isUnconfirmed ? 'muted' : (isPaid ? 'ok' : (isPartial ? 'warn' : 'bad'));
+                    const subText = isUnconfirmed
+                        ? 'Sin confirmar'
+                        : isPaid
+                            ? 'Pagado'
+                            : isPartial
+                                ? `Abono ${pct}% · Falta ${formatMoney(pending)}`
+                                : 'Pendiente de pago';
 
-/* INICIO */
-function refresh(){
-  renderCalendar();
-  renderHome();
-  renderWorks();
-  renderFinance();
-}
+                    const rangeText = dates.length === 1
+                        ? formatDate(dates[0])
+                        : dates.length > 1
+                            ? `${formatDate(dates[0])} – ${formatDate(dates[dates.length - 1])}`
+                            : 'Sin fechas';
+                    const actCount = (w.activities || []).length;
+                    const metaSummary = `${dates.length} ${dates.length === 1 ? 'día' : 'días'} · ${rangeText} · ${actCount} ${actCount === 1 ? 'actividad' : 'actividades'}`;
 
-$("#dateLabel").textContent=formatDate(today);
+                    const inlineCta = isUnconfirmed
+                        ? `<div class="work-inline-cta"><button class="action-btn btn-confirm" onclick="confirmWork('${w.id}')">${ICONS.check}Confirmar trabajo</button></div>`
+                        : !isPaid
+                            ? `<div class="work-inline-cta"><button class="action-btn btn-abono" onclick="openPaymentModal('${w.id}')">${ICONS.money}Abonar</button><button class="action-btn btn-pay" onclick="markAsPaid('${w.id}')">${ICONS.check}Marcar pagado</button></div>`
+                            : '';
 
-migrateOld();
-refresh();
+                    const activitiesRows = (w.activities || []).map(a => `
+                        <div class="drawer-act-row">
+                            <span>${escapeHTML(a.description || 'Actividad')} <span style="color:var(--text-sec)">(${a.dates.length}d)</span></span>
+                            <strong>${formatMoney((parseFloat(a.rate) || 0) * a.dates.length)}</strong>
+                        </div>`).join('');
 
-/* SERVICE WORKER EXISTENTE */
-if("serviceWorker" in navigator){
-  window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("./sw.js").catch(()=>{});
-  });
-}
-</script>
+                    return `
+                    <div class="work-card ${isOpen ? 'is-open' : ''}">
+                        <div class="work-summary" onclick="toggleWorkCard('${w.id}')">
+                            <div class="work-header-line">
+                                <div class="work-name-wrap">
+                                    <span class="status-dot" style="background:${dotColor}"></span>
+                                    <div class="work-name">${escapeHTML(w.location)}</div>
+                                </div>
+                                <div class="work-price-col">
+                                    <div class="work-price">${formatMoney(total)}</div>
+                                    <div class="work-balance-sub ${subClass}">${subText}</div>
+                                </div>
+                            </div>
+                            <div class="work-meta-line">
+                                <span class="work-meta-text">${metaSummary}</span>
+                                <span class="work-chevron">${isOpen ? 'Cerrar' : 'Detalle'}${ICONS.chevron}</span>
+                            </div>
+                        </div>
+                        ${isPartial ? `<div class="work-thin-progress"><div style="width:${pct}%"></div></div>` : ''}
+                        ${!isOpen ? inlineCta : ''}
+                        <div class="work-drawer">
+                            <div class="drawer-label">Actividades</div>
+                            <div class="drawer-activities">${activitiesRows}</div>
+                            <div class="drawer-label">Días trabajados (${dates.length})</div>
+                            <div class="dates-compact">${dates.map(d => `<span class="date-mini">${formatDate(d)}</span>`).join('')}</div>
+                            ${!isUnconfirmed ? `
+                            <div class="drawer-finance-strip">
+                                <span>Abonado: <strong style="color:var(--success)">${formatMoney(paid)}</strong></span>
+                                <span>Saldo: <strong style="color:${pending > 0 ? 'var(--danger)' : 'var(--success)'}">${formatMoney(pending)}</strong></span>
+                            </div>` : ''}
+                            <div class="drawer-actions">
+                                ${isUnconfirmed ? `<button class="action-btn btn-confirm" onclick="confirmWork('${w.id}')">${ICONS.check}Confirmar</button>` : ''}
+                                ${!isUnconfirmed && !isPaid ? `<button class="action-btn btn-abono" onclick="openPaymentModal('${w.id}')">${ICONS.money}Abonar</button><button class="action-btn btn-pay" onclick="markAsPaid('${w.id}')">${ICONS.check}Pagado</button>` : ''}
+                                <button class="action-btn btn-edit" onclick="editWork('${w.id}')">${ICONS.edit}Editar</button>
+                                <button class="action-btn btn-delete" aria-label="Borrar" onclick="deleteItem('works', '${w.id}')">${ICONS.trash}</button>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+            updateFilterBadges();
+        }
 
+        function confirmWork(id) { DB.update('works', id, { confirmed: true }); refreshAll(); showToast('Trabajo confirmado', 'success'); }
+        function markAsPaid(id) {
+            const w = DB.get('works').find(x => String(x.id) === String(id));
+            if (!w) return;
+            const pending = getWorkPending(w);
+            if (pending <= 0) { showToast('Este trabajo ya está pagado', 'warning'); return; }
+            if (!confirm(`¿Marcar como PAGADO?\nSe registrará un abono de ${formatMoney(pending)}.`)) return;
+            DB.update('works', id, { payments: [...(w.payments || []), { id: uid('pay'), date: todayStr, amount: pending, note: 'Pago completo' }] });
+            refreshAll(); showToast('Trabajo marcado como pagado', 'success');
+        }
+
+        function openPaymentModal(workId = '') {
+            document.getElementById('pWorkId').value = workId;
+            document.getElementById('pDate').value = todayStr;
+            document.getElementById('pAmount').value = '';
+            document.getElementById('pNote').value = '';
+            updateHint('pAmount', 'pAmountHint');
+            document.getElementById('paymentModal').style.display = 'block';
+            syncBodyScrollLock();
+        }
+
+        function submitPaymentModal(e) {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('pAmount').value);
+            if (!amount || amount <= 0) return;
+            const payment = { id: uid('pay'), date: document.getElementById('pDate').value, amount, note: document.getElementById('pNote').value.trim() || 'Abono' };
+            const workId = document.getElementById('pWorkId').value;
+            if (workId) {
+                const w = DB.get('works').find(x => String(x.id) === String(workId));
+                if (w) DB.update('works', workId, { payments: [...(w.payments || []), payment] });
+                refreshAll(); showToast(`Abono de ${formatMoney(amount)} registrado`, 'success');
+            } else { tempPayments.push(payment); renderPaymentsList(); updateSummary(); }
+            closeModal('paymentModal');
+        }
+
+        function updateHome() {
+            const [y, m] = document.getElementById('homeMonthSelect').value.split('-').map(Number);
+            const works = DB.get('works').filter(w => w.confirmed);
+            let earnings = 0, pending = 0, days = new Set();
+            const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+            let nextJob = null, minDiff = Infinity;
+
+            works.forEach(w => {
+                const all = getAllWorkDates(w);
+                if (!all.length) return;
+                const fut = all.filter(d => parseLocalDate(d) >= tomorrow).sort();
+                if (fut.length) {
+                    const diff = parseLocalDate(fut[0]) - tomorrow;
+                    if (diff < minDiff) { minDiff = diff; nextJob = { location: w.location, date: fut[0], total: getWorkTotal(w), paid: getWorkPaid(w) }; }
+                }
+                const inM = all.filter(d => { const dt = parseLocalDate(d); return dt.getMonth() === m - 1 && dt.getFullYear() === y; });
+                if (inM.length) {
+                    const ratio = inM.length / all.length;
+                    earnings += getWorkTotal(w) * ratio;
+                    inM.forEach(d => days.add(d));
+                    const wp = getWorkPending(w);
+                    if (wp > 0) pending += wp * ratio;
+                }
+            });
+
+            const nc = document.getElementById('nextJobContainer');
+            if (nextJob) {
+                const status = nextJob.paid >= nextJob.total ? 'Pagado' : (nextJob.paid > 0 ? `Abono: ${formatMoney(nextJob.paid)}` : 'Pendiente');
+                const lbl = parseLocalDate(nextJob.date).getTime() === tomorrow.getTime() ? 'Mañana' : formatDate(nextJob.date);
+                nc.innerHTML = `<div class="hero-card"><div class="hero-label">${ICONS.clock}Próximo Trabajo</div><div class="hero-location">${escapeHTML(nextJob.location)}</div><div class="hero-details"><div class="hero-date">${lbl}</div><div class="hero-amount">${formatMoney(nextJob.total)}</div></div><div style="margin-top:8px;font-size:12px;opacity:.92;">${status}</div></div>`;
+            } else {
+                nc.innerHTML = `<div class="hero-empty"><div class="empty-state-icon">${ICONS.calendar}</div><div class="empty-state-title">Sin trabajos próximos</div></div>`;
+            }
+
+            const nextWeek = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7);
+            const weekly = works.map(w => {
+                const ds = getAllWorkDates(w).filter(d => { const dt = parseLocalDate(d); return dt >= today && dt <= nextWeek; }).sort();
+                return ds.length ? { location: w.location, dates: ds } : null;
+            }).filter(Boolean).sort((a, b) => a.dates[0].localeCompare(b.dates[0]));
+
+            document.getElementById('upcomingList').innerHTML = weekly.length
+                ? weekly.map(j => `<div class="card"><div style="font-weight:700;font-size:15px;margin-bottom:8px;">${escapeHTML(j.location)}</div><div class="dates-compact" style="margin:0;">${j.dates.map(d => `<span class="date-mini">${formatDate(d)}</span>`).join('')}</div></div>`).join('')
+                : `<div class="empty-state"><div class="empty-state-icon">${ICONS.calendar}</div><div class="empty-state-title">Sin actividades esta semana</div></div>`;
+
+            const exp = DB.get('expenses').filter(e => { const ed = parseLocalDate(e.date); return ed.getMonth() === m - 1 && ed.getFullYear() === y; }).reduce((s, e) => s + (parseFloat(e.amount) || 0), 0);
+            document.getElementById('earnings').textContent = formatMoney(earnings);
+            document.getElementById('totalPending').textContent = formatMoney(pending);
+            document.getElementById('days').textContent = days.size;
+            document.getElementById('expensesTotal').textContent = formatMoney(exp);
+        }
+
+        function updateFinances() {
+            const [y, m] = document.getElementById('financeMonthSelect').value.split('-').map(Number);
+            const works = DB.get('works').filter(w => w.confirmed);
+            let inc = 0, pend = 0, days = new Set();
+            works.forEach(w => {
+                const all = getAllWorkDates(w);
+                if (!all.length) return;
+                const inM = all.filter(d => { const dt = parseLocalDate(d); return dt.getMonth() === m - 1 && dt.getFullYear() === y; });
+                if (inM.length) {
+                    const ratio = inM.length / all.length;
+                    inc += getWorkTotal(w) * ratio;
+                    inM.forEach(d => days.add(d));
+                    const wp = getWorkPending(w);
+                    if (wp > 0) pend += wp * ratio;
+                }
+            });
+            const expList = DB.get('expenses').filter(e => { const ed = parseLocalDate(e.date); return ed.getMonth() === m - 1 && ed.getFullYear() === y; });
+            const exp = expList.reduce((s, e) => s + (parseFloat(e.amount) || 0), 0);
+
+            document.getElementById('finIncome').textContent = formatMoney(inc);
+            document.getElementById('finExpense').textContent = formatMoney(exp);
+            document.getElementById('finDays').textContent = days.size;
+            document.getElementById('finNet').textContent = formatMoney(inc - exp);
+            document.getElementById('finPending').textContent = formatMoney(pend);
+
+            document.getElementById('expensesList').innerHTML = expList.length
+                ? expList.slice().reverse().map(e => `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:15px;">${escapeHTML(e.description)}</strong><strong style="color:var(--danger)">-${formatMoney(e.amount)}</strong></div><div style="font-size:12px;color:var(--text-sec);margin-top:4px;">${formatDate(e.date)}</div></div>`).join('')
+                : `<div class="empty-state"><div class="empty-state-title">Sin gastos este mes</div></div>`;
+
+            if (financeChart) financeChart.destroy();
+            financeChart = new Chart(document.getElementById('financeChart'), {
+                type: 'bar',
+                data: { labels: ['Balance'], datasets: [{ label: 'Ingresos', data: [inc], backgroundColor: '#007AFF', borderRadius: 8, barPercentage: 0.45 }, { label: 'Gastos', data: [exp], backgroundColor: '#D97706', borderRadius: 8, barPercentage: 0.45 }] },
+                options: { responsive: true, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true } } }
+            });
+        }
+
+        function openWorkModal() {
+            tempActivities = []; tempPayments = []; tempActivityDates = {};
+            document.getElementById('wId').value = ''; document.getElementById('wLocation').value = ''; document.getElementById('wConfirmed').checked = true;
+            document.getElementById('workModalTitle').textContent = 'Nuevo Trabajo';
+            renderActivitiesList(); renderPaymentsList(); updateSummary();
+            document.getElementById('workModal').style.display = 'block'; syncBodyScrollLock();
+        }
+        function addActivity() {
+            const last = DB.get('works').slice(-1)[0];
+            const id = uid('act');
+            tempActivities.push({ id, description: '', rate: last?.activities?.[0]?.rate || 0 });
+            tempActivityDates[id] = [];
+            renderActivitiesList(); updateSummary();
+        }
+        function removeActivity(id) { tempActivities = tempActivities.filter(a => a.id !== id); delete tempActivityDates[id]; renderActivitiesList(); updateSummary(); }
+        function updateActivityField(id, k, v) { const a = tempActivities.find(x => x.id === id); if (a) { a[k] = k === 'rate' ? (parseFloat(v) || 0) : v; updateSummary(); } }
+        function addNextDayToActivity(id) {
+            const ds = (tempActivityDates[id] || []).slice().sort();
+            const base = ds.length ? parseLocalDate(ds[ds.length - 1]) : today;
+            const nextStr = toDateStr(new Date(base.getFullYear(), base.getMonth(), base.getDate() + 1));
+            if (!ds.includes(nextStr)) { tempActivityDates[id] = [...ds, nextStr].sort(); renderActivitiesList(); updateSummary(); }
+            else showToast('El día siguiente ya está agregado', 'warning');
+        }
+        function addDateToActivity(id) {
+            const inp = document.getElementById('dateInput_' + id);
+            if (!inp?.value) return;
+            const d = inp.value;
+            tempActivityDates[id] = tempActivityDates[id] || [];
+            if (tempActivityDates[id].includes(d)) { showToast('Fecha duplicada', 'warning'); return; }
+            if (d < todayStr && !confirm(`Fecha pasada (${formatDate(d)}). ¿Continuar?`)) { inp.value = ''; return; }
+            tempActivityDates[id] = [...tempActivityDates[id], d].sort(); inp.value = '';
+            renderActivitiesList(); updateSummary();
+        }
+        function removeDateFromActivity(id, d) { tempActivityDates[id] = (tempActivityDates[id] || []).filter(x => x !== d); renderActivitiesList(); updateSummary(); }
+
+        function renderActivitiesList() {
+            const c = document.getElementById('activitiesList');
+            if (!tempActivities.length) { c.innerHTML = `<div class="empty-state" style="padding:14px;">Agrega una actividad</div>`; return; }
+            c.innerHTML = tempActivities.map(a => {
+                const ds = tempActivityDates[a.id] || [];
+                return `<div class="activity-card"><div class="activity-card-header"><input class="input-field input-small" style="flex:1;" placeholder="Descripción (ej: Guadaña)" value="${escapeHTML(a.description)}" onchange="updateActivityField('${a.id}','description',this.value)"><button type="button" class="btn-remove-activity" onclick="removeActivity('${a.id}')">${ICONS.trash}</button></div><div class="inline-add"><input type="number" class="input-field input-small" placeholder="Tarifa/día ($)" value="${a.rate || ''}" step="100" min="0" onchange="updateActivityField('${a.id}','rate',this.value)"></div><div class="inline-add"><input type="date" id="dateInput_${a.id}" class="input-field input-small"><button type="button" class="btn-add-small" onclick="addDateToActivity('${a.id}')">+</button><button type="button" class="btn-add-small" style="background:var(--success)" onclick="addNextDayToActivity('${a.id}')">+1d</button></div>${ds.length ? `<div class="activity-dates">${ds.map(d => `<span class="activity-date-chip">${formatDate(d)}<button type="button" onclick="removeDateFromActivity('${a.id}','${d}')">×</button></span>`).join('')}</div><div style="text-align:right;font-size:12px;color:var(--primary);font-weight:700;margin-top:6px;">Subtotal: ${formatMoney((a.rate||0)*ds.length)}</div>` : ''}</div>`;
+            }).join('');
+        }
+        function removePayment(id) { tempPayments = tempPayments.filter(p => p.id !== id); renderPaymentsList(); updateSummary(); }
+        function renderPaymentsList() {
+            const c = document.getElementById('paymentsList');
+            if (!tempPayments.length) { c.innerHTML = `<div class="empty-state" style="padding:14px;">Sin abonos</div>`; return; }
+            c.innerHTML = tempPayments.map(p => `<div class="payment-card"><div><div class="payment-amount">${formatMoney(p.amount)}</div><div class="payment-date">${formatDate(p.date)} • ${escapeHTML(p.note)}</div></div><button type="button" class="btn-remove-activity" onclick="removePayment('${p.id}')">${ICONS.trash}</button></div>`).join('');
+        }
+        function updateSummary() {
+            const t = tempActivities.reduce((s, a) => s + (parseFloat(a.rate) || 0) * (tempActivityDates[a.id]?.length || 0), 0);
+            const p = tempPayments.reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
+            document.getElementById('summaryTotal').textContent = formatMoney(t);
+            document.getElementById('summaryPaid').textContent = formatMoney(p);
+            document.getElementById('summaryPending').textContent = formatMoney(t - p);
+        }
+        function editWork(id) {
+            const w = DB.get('works').find(x => String(x.id) === String(id));
+            if (!w) return;
+            document.getElementById('workModalTitle').textContent = 'Editar Trabajo';
+            document.getElementById('wId').value = w.id; document.getElementById('wLocation').value = w.location; document.getElementById('wConfirmed').checked = !!w.confirmed;
+            tempActivities = JSON.parse(JSON.stringify(w.activities || []));
+            tempPayments = JSON.parse(JSON.stringify(w.payments || []));
+            tempActivityDates = {};
+            tempActivities.forEach(a => tempActivityDates[a.id] = [...(a.dates || [])]);
+            renderActivitiesList(); renderPaymentsList(); updateSummary();
+            document.getElementById('workModal').style.display = 'block'; syncBodyScrollLock();
+        }
+        function saveWork(e) {
+            e.preventDefault();
+            if (!tempActivities.length) { showToast('Agrega una actividad', 'error'); return; }
+            if (tempActivities.some(a => !(tempActivityDates[a.id]?.length))) { showToast('Cada actividad necesita al menos una fecha', 'error'); return; }
+            const id = document.getElementById('wId').value;
+            const data = { location: document.getElementById('wLocation').value.trim(), confirmed: document.getElementById('wConfirmed').checked, activities: tempActivities.map(a => ({ ...a, dates: tempActivityDates[a.id] || [] })), payments: tempPayments };
+            id ? DB.update('works', id, data) : DB.add('works', data);
+            closeModal('workModal'); refreshAll(); showToast(id ? 'Trabajo actualizado' : 'Trabajo creado', 'success');
+        }
+        function saveExpense(e) {
+            e.preventDefault();
+            DB.add('expenses', { date: document.getElementById('eDate').value, description: document.getElementById('eDesc').value.trim(), amount: parseFloat(document.getElementById('eAmount').value) || 0 });
+            document.getElementById('eDesc').value = ''; document.getElementById('eAmount').value = ''; updateHint('eAmount', 'eAmountHint');
+            closeModal('expenseModal'); refreshAll(); showToast('Gasto registrado', 'success');
+        }
+        function openModal(type) { if (type === 'expense') { document.getElementById('eDate').value = todayStr; updateHint('eAmount', 'eAmountHint'); } document.getElementById(type + 'Modal').style.display = 'block'; syncBodyScrollLock(); }
+
+        function deleteItem(type, id) {
+            const item = DB.get(type).find(i => String(i.id) === String(id));
+            if (!item) return;
+            lastDeleted = { type, item };
+            DB.remove(type, id); refreshAll();
+            showToast('Eliminado', 'warning', () => {
+                if (!lastDeleted) return;
+                const cur = DB.get(lastDeleted.type); cur.push(lastDeleted.item); DB.set(lastDeleted.type, cur);
+                lastDeleted = null; refreshAll(); showToast('Registro restaurado', 'success');
+            });
+        }
+
+        function renderBackupMeta() {
+            const last = localStorage.getItem('lastBackupAt');
+            const dirty = Number(localStorage.getItem('dirtyChanges') || '0');
+            document.getElementById('lastBackupText').textContent = last ? `Último respaldo: ${new Date(last).toLocaleString('es-CO')}` : 'Último respaldo: nunca';
+            const al = document.getElementById('backupStatusAlert');
+            al.style.display = dirty >= 5 ? 'block' : 'none';
+            al.textContent = `Tienes ${dirty} cambios recientes sin respaldar.`;
+        }
+        function exportBackup() {
+            const blob = new Blob([JSON.stringify({ works: DB.get('works'), expenses: DB.get('expenses') }, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = `respaldo_${todayStr}.json`; a.click();
+            URL.revokeObjectURL(url);
+            localStorage.setItem('lastBackupAt', new Date().toISOString()); localStorage.setItem('dirtyChanges', '0');
+            renderBackupMeta(); showToast('Respaldo descargado', 'success');
+        }
+        function importBackup(input) {
+            const file = input.files[0]; if (!file) return;
+            const r = new FileReader();
+            r.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (!Array.isArray(data.works) || !Array.isArray(data.expenses)) throw new Error();
+                    if (confirm('¿Reemplazar datos actuales?')) {
+                        DB.set('works', data.works); DB.set('expenses', data.expenses);
+                        localStorage.setItem('dirtyChanges', '0');
+                        migrateOldData(); renderBackupMeta(); refreshAll(); showToast('Datos restaurados', 'success');
+                    }
+                } catch { showToast('Archivo de respaldo inválido', 'error'); }
+                input.value = '';
+            };
+            r.readAsText(file);
+        }
+
+        function refreshAll() { renderCalendar(); updateHome(); applyFilters(); updateFinances(); }
+        window.onclick = (e) => { if (e.target.classList.contains('modal')) { e.target.style.display = 'none'; syncBodyScrollLock(); } if (!e.target.closest('.fab-container')) closeFabMenu(); };
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { document.querySelectorAll('.modal').forEach(m => m.style.display = 'none'); closeFabMenu(); syncBodyScrollLock(); } });
+    </script>
 </body>
 </html>

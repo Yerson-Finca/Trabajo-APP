@@ -469,7 +469,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 }
 .empty-cta{display:flex;gap:8px;justify-content:center;margin-top:12px}
 
-/* NAV INFERIOR CON ORDEN INVERTIDO */
+/* NAV INFERIOR */
 .bottom-nav{
   position:fixed;
   z-index:30;
@@ -482,22 +482,19 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   -webkit-backdrop-filter:blur(18px);
   border:1px solid var(--border);
   border-radius:25px;
-  padding:10px 8px;
+  padding:10px 10px;
   box-shadow:0 12px 35px #283e6c30;
   display:grid;
-  grid-template-columns:1fr 1fr auto 1fr 1fr;
+  grid-template-columns:1fr auto 1fr;
   align-items:center;
-  justify-items:center;
 }
 .nav-side{
   display:flex;
   align-items:center;
-  justify-content:center;
-  gap:8px;
   width:100%;
 }
-.nav-side.left{grid-column:1 / span 2}
-.nav-side.right{grid-column:4 / span 2}
+.nav-side.left{justify-content:flex-start;gap:10px}
+.nav-side.right{justify-content:flex-end;gap:10px}
 .nav-link{
   display:flex;
   flex-direction:column;
@@ -508,11 +505,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   color:#7d899b;
   font-size:10px;
   font-weight:700;
-  min-width:50px;
+  min-width:52px;
 }
 .nav-link.active{color:var(--blue)}
 .fab{
-  grid-column:3;
   width:58px;
   height:58px;
   border-radius:50%;
@@ -621,25 +617,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   color:var(--navy);
   margin-bottom:6px;
 }
-.bar-row{
-  display:grid;
-  grid-template-columns:65px 1fr 88px;
-  align-items:center;
-  gap:8px;
-  margin:15px 0;
-  font-size:11px;
-  font-weight:700;
-}
-.bar-track{
-  height:12px;
-  background:#ecf1f8;
-  border-radius:9px;
-  overflow:hidden;
-}
-.bar-fill{height:100%;background:var(--green);border-radius:9px}
-.bar-fill.expense{background:var(--amber)}
-.bar-fill.collected{background:#0866ed}
-.bar-row strong{text-align:right;font-size:11px}
 .toast{
   display:none;
   position:fixed;
@@ -677,6 +654,201 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   font-size:11px;
   font-weight:700;
 }
+
+/* ===== FINANZAS v2 ===== */
+.fin-hero{
+  background:linear-gradient(125deg,#0866ed,#003fa5);
+  color:white;
+  border-radius:22px;
+  padding:20px;
+  box-shadow:0 12px 28px #0866ed30;
+  margin-bottom:13px;
+}
+.fin-hero.negative{
+  background:linear-gradient(125deg,#dd4352,#9e1f2e);
+  box-shadow:0 12px 28px #dd435230;
+}
+.fin-hero-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.fin-hero-label{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  text-transform:uppercase;
+  font-size:11px;
+  letter-spacing:1px;
+  font-weight:800;
+  opacity:.85;
+}
+.fin-hero-amount{
+  font-size:32px;
+  font-weight:800;
+  letter-spacing:-1px;
+  margin-top:10px;
+  font-variant-numeric:tabular-nums;
+}
+.fin-hero-delta{
+  margin-top:6px;
+  font-size:12px;
+  font-weight:700;
+  opacity:.9;
+}
+.fin-hero-footer{
+  border-top:1px solid #ffffff40;
+  margin-top:15px;
+  padding-top:13px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:12px;
+}
+.fin-hero-footer strong{font-size:15px;font-variant-numeric:tabular-nums}
+.fin-alert{
+  background:#ffe9ec;
+  color:#b92b3d;
+  border:1px solid #ffd2d8;
+  border-radius:12px;
+  padding:10px 12px;
+  font-size:12px;
+  font-weight:700;
+  display:flex;
+  gap:8px;
+  align-items:center;
+  margin-bottom:13px;
+}
+
+/* Mini gráfico 6 meses */
+.months-chart{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:8px;
+  align-items:end;
+  height:140px;
+  padding:10px 4px 0;
+}
+.month-col{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  height:100%;
+  justify-content:flex-end;
+}
+.month-bars{
+  display:flex;
+  align-items:flex-end;
+  gap:3px;
+  height:100px;
+}
+.month-bar{
+  width:12px;
+  border-radius:5px 5px 0 0;
+  min-height:3px;
+  transition:height .3s ease;
+}
+.month-bar.income{background:var(--green)}
+.month-bar.expense{background:var(--amber)}
+.month-bar.empty{background:#eef2f7}
+.month-label{
+  font-size:9px;
+  color:var(--muted);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.3px;
+}
+.month-current .month-label{color:var(--blue)}
+.chart-legend{
+  display:flex;
+  gap:14px;
+  justify-content:center;
+  margin-top:10px;
+  font-size:10px;
+  color:var(--muted);
+  font-weight:700;
+}
+.chart-legend span{display:flex;align-items:center;gap:5px}
+.chart-legend i{
+  width:10px;height:10px;border-radius:3px;display:inline-block;
+}
+.chart-legend .income{background:var(--green)}
+.chart-legend .expense{background:var(--amber)}
+
+/* Categorías */
+.cat-row{
+  display:grid;
+  grid-template-columns:88px 1fr 92px;
+  align-items:center;
+  gap:8px;
+  margin:11px 0;
+  font-size:11.5px;
+  font-weight:700;
+}
+.cat-name{
+  color:var(--navy);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.cat-track{
+  height:10px;
+  background:#ecf1f8;
+  border-radius:9px;
+  overflow:hidden;
+}
+.cat-fill{height:100%;background:var(--amber);border-radius:9px}
+.cat-value{
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+  color:var(--muted);
+}
+.cat-value strong{color:var(--navy)}
+
+/* Lugares */
+.place-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:11px 0;
+  border-bottom:1px solid var(--border);
+}
+.place-row:last-child{border-bottom:0}
+.place-name{font-weight:800;font-size:13px;overflow-wrap:anywhere}
+.place-meta{color:var(--muted);font-size:11px;margin-top:2px}
+.place-amount{
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+  text-align:right;
+  font-size:13px;
+}
+.place-pending{
+  color:var(--red);
+  font-size:10px;
+  font-weight:700;
+  margin-top:2px;
+}
+
+/* Selector de categoría en gasto */
+.cat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.cat-chip{
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--muted);
+  border-radius:999px;
+  padding:6px 11px;
+  font-size:11px;
+  font-weight:700;
+}
+.cat-chip.active{
+  background:var(--blue);
+  color:white;
+  border-color:var(--blue);
+}
+
 @media(max-width:380px){
   .shell{padding:0 12px}
   .brand h1{font-size:19px}
@@ -684,11 +856,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   .panel{padding:14px}
   .work-summary{padding:14px}
   .stat{padding:11px}
-  .bar-row{grid-template-columns:55px 1fr 75px}
   .bottom-nav{padding:9px 6px}
   .nav-side{gap:4px}
   .nav-link{min-width:44px;font-size:9px}
   .fab{width:54px;height:54px;margin-top:-30px}
+  .fin-hero-amount{font-size:26px}
+  .cat-row{grid-template-columns:72px 1fr 80px}
+  .month-bar{width:9px}
 }
 </style>
 </head>
@@ -720,6 +894,8 @@ aria-hidden="true">
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4m0 16h16M8 16v-5m5 5V7m5 9v-8"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="i-map" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></symbol>
 </defs>
 </svg>
 
@@ -855,21 +1031,45 @@ aria-hidden="true">
     </div>
   </div>
 
-  <div class="stats" id="financeStats"></div>
+  <div id="financeHero"></div>
+  <div id="financeAlerts"></div>
+  <div class="stats" id="financeStats" style="margin-bottom:13px"></div>
 
   <div class="eyebrow">
     <svg class="icon sm"><use href="#i-chart"/></svg>
-    Balance del mes
+    Últimos 6 meses
   </div>
-
-  <div class="panel" id="balanceBars"></div>
+  <div class="panel" id="monthsChart"></div>
 
   <div class="eyebrow">
     <svg class="icon sm"><use href="#i-receipt"/></svg>
-    Desglose de gastos
+    Gastos por categoría
+  </div>
+  <div class="panel" id="catBreakdown"></div>
+
+  <div class="eyebrow">
+    <svg class="icon sm"><use href="#i-map"/></svg>
+    Resumen por lugar
+  </div>
+  <div class="panel" id="placesSummary"></div>
+
+  <div class="row" style="margin-top:13px">
+    <div class="eyebrow" style="margin-bottom:0">
+      <svg class="icon sm"><use href="#i-receipt"/></svg>
+      Desglose de gastos
+    </div>
+    <button class="btn ghost" data-action="share-month">
+      <svg class="icon sm"><use href="#i-share"/></svg>
+      Compartir mes
+    </button>
   </div>
 
-  <div id="expensesList"></div>
+  <div id="expensesList" style="margin-top:12px"></div>
+
+  <button class="btn outline block" style="margin-top:6px" data-action="export-csv">
+    <svg class="icon"><use href="#i-download"/></svg>
+    Exportar CSV del mes
+  </button>
 </section>
 
 <section id="settings" class="screen">
@@ -913,16 +1113,16 @@ aria-hidden="true">
 </main>
 </div>
 
-<!-- NAV INFERIOR: Izquierda Finanzas/Ajustes | Centro + | Derecha Inicio/Trabajos -->
+<!-- NAV INFERIOR: Ajustes extremo izq | Finanzas | + | Trabajos | Inicio extremo der -->
 <nav class="bottom-nav">
   <div class="nav-side left">
-    <button class="nav-link" data-tab="finances">
-      <svg class="icon lg"><use href="#i-wallet"/></svg>
-      Finanzas
-    </button>
     <button class="nav-link" data-tab="settings">
       <svg class="icon lg"><use href="#i-settings"/></svg>
       Ajustes
+    </button>
+    <button class="nav-link" data-tab="finances">
+      <svg class="icon lg"><use href="#i-wallet"/></svg>
+      Finanzas
     </button>
   </div>
 
@@ -931,13 +1131,13 @@ aria-hidden="true">
   </button>
 
   <div class="nav-side right">
-    <button class="nav-link active" data-tab="home">
-      <svg class="icon lg"><use href="#i-home"/></svg>
-      Inicio
-    </button>
     <button class="nav-link" data-tab="works">
       <svg class="icon lg"><use href="#i-work"/></svg>
       Trabajos
+    </button>
+    <button class="nav-link active" data-tab="home">
+      <svg class="icon lg"><use href="#i-home"/></svg>
+      Inicio
     </button>
   </div>
 </nav>
@@ -1030,7 +1230,12 @@ aria-hidden="true">
       Monto (COP)
       <input type="number" id="eAmount" min="0" step="1" required>
     </label>
-    <button type="submit" class="btn primary block">
+
+    <div class="form-field" style="margin-bottom:6px">Categoría</div>
+    <div class="cat-chips" id="eCatChips"></div>
+    <input type="hidden" id="eCat" value="Otros">
+
+    <button type="submit" class="btn primary block" style="margin-top:16px">
       <svg class="icon"><use href="#i-check"/></svg>
       Guardar gasto
     </button>
@@ -1038,7 +1243,7 @@ aria-hidden="true">
 </div>
 </div>
 
-<!-- MODAL INPUT GENÉRICO (pago con fecha y nota) -->
+<!-- MODAL INPUT GENÉRICO -->
 <div class="overlay" id="inputOverlay">
 <div class="dialog">
   <div class="dialog-header">
@@ -1146,6 +1351,10 @@ const monthName = s =>
   new Date(+s.slice(0,4),+s.slice(5,7)-1,1)
   .toLocaleDateString("es-CO",{month:"long",year:"numeric"});
 
+const monthShort = s =>
+  new Date(+s.slice(0,4),+s.slice(5,7)-1,1)
+  .toLocaleDateString("es-CO",{month:"short"}).replace(".","");
+
 function moveMonth(s,n){
   const d = new Date(+s.slice(0,4),+s.slice(5,7)-1+n,1);
   return iso(d.getFullYear(),d.getMonth(),1).slice(0,7);
@@ -1214,6 +1423,11 @@ function migrateOld(){
   });
   if(changed) setDB("works", works);
 }
+
+/* Categorías de gastos */
+const EXPENSE_CATS = [
+  "Transporte","Comida","Insumos","Herramientas","Otros"
+];
 
 let calendarMonth = today.slice(0,7);
 let summaryMonth = today.slice(0,7);
@@ -1288,7 +1502,16 @@ function monthData(month){
     typeof e.date === "string" && e.date.startsWith(month));
   const spent = expenses.reduce((s,e)=>s+num(e.amount),0);
 
-  return {income,pending,collected,days:days.size,spent,expenses};
+  const totalPendingAll = getDB("works").filter(w=>w.confirmed)
+    .reduce((s,w)=>s+workPending(w),0);
+
+  const [y,m] = month.split("-").map(Number);
+  const daysInMonth = new Date(y,m,0).getDate();
+
+  return {
+    income,pending,collected,days:days.size,spent,expenses,
+    totalPendingAll, daysInMonth
+  };
 }
 
 function renderCalendar(){
@@ -1545,44 +1768,168 @@ function renderWorks(){
   );
 }
 
+/* ========== FINANZAS v2 ========== */
 function renderFinance(){
   $("#financeMonth").textContent = monthName(financeMonth);
   const d = monthData(financeMonth);
-  const net = d.collected - d.spent;
+  const prevMonth = moveMonth(financeMonth,-1);
+  const prev = monthData(prevMonth);
 
-  $("#financeStats").innerHTML =
-    stat("Neto real del mes", money(net), "chart", net<0?"red":"green", "hero-stat") +
-    stat("Devengado", money(d.income), "coins", "green") +
-    stat("Cobrado", money(d.collected), "wallet", "green") +
-    stat("Gastos", money(d.spent), "receipt", "red") +
-    stat("Días trabajados", d.days, "calendar") +
-    `<div style="grid-column:span 2">
-      ${stat("Pendiente por cobrar", money(d.pending), "clock", "red")}
+  const net = d.collected - d.spent;
+  const prevNet = prev.collected - prev.spent;
+
+  let deltaText = "Sin datos del mes anterior";
+  let deltaPct = 0;
+  if(prevNet !== 0){
+    deltaPct = Math.round((net - prevNet) / Math.abs(prevNet) * 100);
+    deltaText = `${deltaPct >= 0 ? "▲" : "▼"} ${Math.abs(deltaPct)}% vs mes anterior`;
+  }else if(net !== 0){
+    deltaText = "Mes anterior sin movimiento";
+  }
+
+  $("#financeHero").innerHTML = `
+    <div class="fin-hero ${net<0?"negative":""}">
+      <div class="fin-hero-top">
+        <div class="fin-hero-label">${ic("wallet","sm")} En mano este mes</div>
+        <span class="muted tiny" style="color:#ffffffcc">${esc(monthName(financeMonth))}</span>
+      </div>
+      <div class="fin-hero-amount">${money(net)}</div>
+      <div class="fin-hero-delta">${esc(deltaText)}</div>
+      <div class="fin-hero-footer">
+        <span>Cobrado <strong>${money(d.collected)}</strong></span>
+        <span>Te deben <strong>${money(d.totalPendingAll)}</strong></span>
+      </div>
     </div>`;
 
-  const max = Math.max(d.income, d.collected, d.spent, 1);
+  const deltaCollected = prev.collected > 0
+    ? Math.round((d.collected - prev.collected) / prev.collected * 100)
+    : null;
+  const deltaSpent = prev.spent > 0
+    ? Math.round((d.spent - prev.spent) / prev.spent * 100)
+    : null;
 
-  $("#balanceBars").innerHTML = `
-    <div class="bar-row">
-      <span>Devengado</span>
-      <div class="bar-track"><div class="bar-fill" style="width:${100*d.income/max}%"></div></div>
-      <strong>${money(d.income)}</strong>
-    </div>
-    <div class="bar-row">
-      <span>Cobrado</span>
-      <div class="bar-track"><div class="bar-fill collected" style="width:${100*d.collected/max}%"></div></div>
-      <strong>${money(d.collected)}</strong>
-    </div>
-    <div class="bar-row">
-      <span>Gastos</span>
-      <div class="bar-track"><div class="bar-fill expense" style="width:${100*d.spent/max}%"></div></div>
-      <strong>${money(d.spent)}</strong>
-    </div>
-    <p class="muted tiny">
-      "Devengado" se calcula por actividad y fecha trabajada.
-      "Cobrado" suma los abonos registrados con fecha en el mes.
-    </p>`;
+  const collectedDeltaHtml = deltaCollected !== null
+    ? `<div class="muted tiny">${deltaCollected>=0?"▲":"▼"} ${Math.abs(deltaCollected)}% vs mes ant.</div>`
+    : "";
+  const spentDeltaHtml = deltaSpent !== null
+    ? `<div class="muted tiny">${deltaSpent>=0?"▲":"▼"} ${Math.abs(deltaSpent)}% vs mes ant.</div>`
+    : "";
 
+  $("#financeAlerts").innerHTML = net < 0 ? `
+    <div class="fin-alert">
+      ${ic("alert","sm")}
+      Este mes has gastado más de lo que cobraste.
+    </div>` : "";
+
+  $("#financeStats").innerHTML = `
+    <div class="stat">
+      <div class="stat-label">${ic("coins","sm")} Cobrado</div>
+      <strong class="green">${money(d.collected)}</strong>
+      ${collectedDeltaHtml}
+    </div>
+    <div class="stat">
+      <div class="stat-label">${ic("receipt","sm")} Gastos</div>
+      <strong class="red">${money(d.spent)}</strong>
+      ${spentDeltaHtml}
+    </div>
+    <div class="stat">
+      <div class="stat-label">${ic("calendar","sm")} Días trabajados</div>
+      <strong>${d.days} <span class="muted" style="font-size:13px">de ${d.daysInMonth}</span></strong>
+    </div>
+    <div class="stat">
+      <div class="stat-label">${ic("clock","sm")} Pendiente del mes</div>
+      <strong class="red">${money(d.pending)}</strong>
+    </div>
+  `;
+
+  /* Gráfico últimos 6 meses */
+  const months = [];
+  for(let i=5;i>=0;i--){
+    const m = moveMonth(financeMonth,-i);
+    const md = monthData(m);
+    months.push({m, income: md.collected, expense: md.spent});
+  }
+  const maxVal = Math.max(...months.flatMap(x=>[x.income,x.expense]), 1);
+
+  $("#monthsChart").innerHTML = `
+    <div class="months-chart">
+      ${months.map(x=>{
+        const ih = Math.round(x.income / maxVal * 100);
+        const eh = Math.round(x.expense / maxVal * 100);
+        const isCurrent = x.m === financeMonth;
+        return `
+          <div class="month-col ${isCurrent?"month-current":""}">
+            <div class="month-bars">
+              <div class="month-bar income ${x.income===0?"empty":""}" style="height:${Math.max(3,ih)}%" title="Cobrado ${money(x.income)}"></div>
+              <div class="month-bar expense ${x.expense===0?"empty":""}" style="height:${Math.max(3,eh)}%" title="Gastos ${money(x.expense)}"></div>
+            </div>
+            <span class="month-label">${monthShort(x.m)}</span>
+          </div>`;
+      }).join("")}
+    </div>
+    <div class="chart-legend">
+      <span><i class="income"></i>Cobrado</span>
+      <span><i class="expense"></i>Gastos</span>
+    </div>
+  `;
+
+  /* Gastos por categoría */
+  const catTotals = {};
+  d.expenses.forEach(e=>{
+    const c = e.category || "Otros";
+    catTotals[c] = (catTotals[c]||0) + num(e.amount);
+  });
+  const catList = Object.entries(catTotals)
+    .sort((a,b)=>b[1]-a[1]);
+  const totalCat = catList.reduce((s,x)=>s+x[1],0) || 1;
+
+  $("#catBreakdown").innerHTML = catList.length ? catList.map(([name,val])=>{
+    const pct = Math.round(val / totalCat * 100);
+    return `
+      <div class="cat-row">
+        <span class="cat-name">${esc(name)}</span>
+        <div class="cat-track">
+          <div class="cat-fill" style="width:${pct}%"></div>
+        </div>
+        <span class="cat-value"><strong>${money(val)}</strong> · ${pct}%</span>
+      </div>`;
+  }).join("") : '<div class="empty-state">Sin gastos este mes</div>';
+
+  /* Resumen por lugar */
+  const places = {};
+  getDB("works").filter(w=>w.confirmed).forEach(w=>{
+    const name = w.location || "Sin nombre";
+    const total = workTotal(w);
+    const paid = workPaid(w);
+    const pending = workPending(w);
+    const dates = uniqueDates(w);
+    const daysInMonth = dates.filter(d=>d.startsWith(financeMonth)).length;
+    if(!places[name]) places[name] = {total:0, paid:0, pending:0, days:0, daysInMonth:0};
+    places[name].total += total;
+    places[name].paid += paid;
+    places[name].pending += pending;
+    places[name].days += dates.length;
+    places[name].daysInMonth += daysInMonth;
+  });
+  const placeList = Object.entries(places)
+    .sort((a,b)=>b[1].total - a[1].total)
+    .slice(0,8);
+
+  $("#placesSummary").innerHTML = placeList.length ? placeList.map(([name,v])=>{
+    return `
+      <div class="place-row">
+        <div>
+          <div class="place-name">${esc(name)}</div>
+          <div class="place-meta">${v.days} ${v.days===1?"día":"días"} en total${v.daysInMonth?` · ${v.daysInMonth} este mes`:""}</div>
+        </div>
+        <div class="place-amount">
+          ${money(v.total)}
+          ${v.pending>0 ? `<div class="place-pending">Falta ${money(v.pending)}</div>` : ""}
+        </div>
+      </div>`;
+  }).join("") : '<div class="empty-state">Sin trabajos registrados</div>';
+
+  /* Lista de gastos */
   $("#expensesList").innerHTML = d.expenses.length
     ? d.expenses.slice().sort((a,b)=>b.date.localeCompare(a.date))
       .map(e=>`
@@ -1590,7 +1937,9 @@ function renderFinance(){
           <div class="row">
             <div>
               <strong>${esc(e.description)}</strong>
-              <div class="muted tiny">${formatDate(e.date)}</div>
+              <div class="muted tiny">
+                ${formatDate(e.date)} · ${esc(e.category || "Otros")}
+              </div>
             </div>
             <strong class="red">-${money(e.amount)}</strong>
           </div>
@@ -1760,12 +2109,23 @@ function saveWork(e){
   }
 }
 
+function renderExpenseCats(active){
+  const selected = active || "Otros";
+  $("#eCat").value = selected;
+  $("#eCatChips").innerHTML = EXPENSE_CATS.map(c=>`
+    <button type="button" class="cat-chip ${c===selected?"active":""}"
+      data-action="pick-cat" data-cat="${esc(c)}">
+      ${esc(c)}
+    </button>`).join("");
+}
+
 function openExpense(id=null){
   const e = getDB("expenses").find(x=>String(x.id)===String(id));
   $("#eId").value = e?.id || "";
   $("#eDate").value = e?.date || today;
   $("#eDesc").value = e?.description || "";
   $("#eAmount").value = e?.amount ?? "";
+  renderExpenseCats(e?.category || "Otros");
   $("#expenseTitle").textContent = e ? "Editar gasto" : "Registrar gasto";
   openOverlay("expense");
 }
@@ -1784,7 +2144,8 @@ function saveExpense(e){
     id: id || uid("expense"),
     date: $("#eDate").value,
     description: $("#eDesc").value.trim(),
-    amount
+    amount,
+    category: $("#eCat").value || "Otros"
   };
 
   const i = list.findIndex(x=>String(x.id)===id);
@@ -1989,6 +2350,64 @@ function renderSettingsInfo(){
   }
 }
 
+/* Exportar CSV del mes */
+function exportCSV(){
+  const d = monthData(financeMonth);
+  const works = getDB("works").filter(w=>{
+    const dates = uniqueDates(w);
+    return dates.some(x=>x.startsWith(financeMonth));
+  });
+
+  const rows = [];
+  rows.push(["Tipo","Fecha","Lugar/Categoría","Descripción","Monto"]);
+  works.forEach(w=>{
+    rows.push(["Trabajo",w.location,"","",workTotal(w)]);
+  });
+  d.expenses.forEach(e=>{
+    rows.push(["Gasto",e.date,e.category||"Otros",e.description,-num(e.amount)]);
+  });
+
+  const csv = rows.map(r=>r.map(v=>{
+    const s = String(v ?? "");
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s;
+  }).join(",")).join("\n");
+
+  const blob = new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `finanzas_yerson_${financeMonth}.csv`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast("CSV exportado");
+}
+
+/* Compartir resumen del mes */
+async function shareMonth(){
+  const d = monthData(financeMonth);
+  const net = d.collected - d.spent;
+  const text =
+    `*${monthName(financeMonth)}*\n` +
+    `Cobrado: ${money(d.collected)}\n` +
+    `Gastos: ${money(d.spent)}\n` +
+    `Neto: ${money(net)}\n` +
+    `Pendiente por cobrar: ${money(d.totalPendingAll)}\n` +
+    `Días trabajados: ${d.days}`;
+
+  if(navigator.share){
+    try{
+      await navigator.share({title:"Resumen financiero", text});
+    }catch{}
+  }else if(navigator.clipboard){
+    await navigator.clipboard.writeText(text);
+    toast("Resumen copiado al portapapeles");
+  }else{
+    toast("No se pudo compartir");
+  }
+}
+
 async function handleAction(button){
   const action = button.dataset.action;
   const id = button.dataset.id;
@@ -2017,6 +2436,12 @@ async function handleAction(button){
     case "close-expense":closeOverlay("expense");break;
     case "close-day":closeOverlay("day");break;
     case "close-input":closeOverlay("input");break;
+
+    case "pick-cat":{
+      const cat = button.dataset.cat;
+      renderExpenseCats(cat);
+      break;
+    }
 
     case "calendar-prev":
       calendarMonth = moveMonth(calendarMonth,-1);
@@ -2263,6 +2688,14 @@ async function handleAction(button){
 
     case "backup":
       backup();
+      break;
+
+    case "export-csv":
+      exportCSV();
+      break;
+
+    case "share-month":
+      shareMonth();
       break;
 
     case "wipe":

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0866ed">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>YERSON PÉREZ</title>
@@ -28,28 +28,6 @@
   --shadow:0 8px 25px rgba(27,50,90,.065);
   --radius:19px;
   --nav-bg:#fffffff0;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0d1424;
-    --card:#151f33;
-    --navy:#e9eef7;
-    --muted:#93a3ba;
-    --border:#22304a;
-    --blue-light:#16294b;
-    --shadow:0 8px 25px rgba(0,0,0,.35);
-    --nav-bg:#121c2df2;
-  }
-  body{background:var(--bg);color:var(--navy)}
-  .panel,.stat,.search,.filter,.dialog,.mini-card,.form-box,.fab-menu button{
-    background:var(--card);
-    color:var(--navy);
-  }
-  .search input,.form-field input{color:var(--navy)}
-  .filters{-webkit-mask-image:linear-gradient(to right,#000 88%,transparent)}
-  .work-quick-bar,.work-drawer{background:#101a2b}
-  .chip{background:#1b2942;color:#a9bad6}
-  .icon-btn{background:#1a2a47}
 }
 *{box-sizing:border-box}
 html{scroll-padding-bottom:140px}
@@ -82,9 +60,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   gap:10px;
   padding:16px 0;
   margin-bottom:6px;
-}
-@media (prefers-color-scheme: dark){
-  .top{background:rgba(13,20,36,.85)}
 }
 .brand small{
   display:block;
@@ -375,20 +350,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 }
 .work-card.open .work-toggle .chev{transform:rotate(180deg)}
 .chev{transition:transform .2s ease}
-.work-progress{
-  height:8px;
-  background:#eef2f7;
-  width:calc(100% - 34px);
-  margin:0 17px 10px;
-  border-radius:999px;
-  overflow:hidden;
-}
-.work-progress > i{
-  display:block;
-  height:100%;
-  background:linear-gradient(90deg,#f0a23a,#d88616);
-  border-radius:999px;
-}
 .work-quick-bar{
   display:flex;
   gap:6px;
@@ -639,9 +600,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   padding:13px;
   border-radius:15px;
   margin-bottom:14px;
-}
-@media (prefers-color-scheme: dark){
-  .form-box{background:#101a2b}
 }
 .form-box h3{margin:0;font-size:13px}
 .mini-card{
@@ -1434,7 +1392,6 @@ function workCard(w){
   const total = workTotal(w);
   const paid = workPaid(w);
   const pending = workPending(w);
-  const pct = total>0 ? Math.min(100,Math.round(paid*100/total)) : 0;
   const isOpen = openWorks.has(String(w.id));
 
   const range = dates.length===1
@@ -1454,7 +1411,7 @@ function workCard(w){
     badgeText = "Pagado";
     noteExtra = payCount ? ` · ${payCount} ${payCount===1?"abono":"abonos"}` : "";
   }else if(status === "partial"){
-    badgeText = `Abono ${pct}%`;
+    badgeText = "Abono parcial";
     noteExtra = ` · Falta ${money(pending)}`;
   }
 
@@ -1490,7 +1447,6 @@ function workCard(w){
       </div>
     </div>
 
-    ${status==="partial" ? `<div class="work-progress"><i style="width:${pct}%"></i></div>` : ""}
     ${quickBar}
 
     <div class="work-drawer">

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0866ed">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>YERSON PÉREZ</title>
@@ -17,7 +17,7 @@
   --navy:#10213d;
   --bg:#f3f6fb;
   --card:#fff;
-  --muted:#738198;
+  --muted:#5b6b82;
   --border:#e3eaf3;
   --green:#119c62;
   --green-dark:#087748;
@@ -27,11 +27,32 @@
   --amber-dark:#a05a00;
   --shadow:0 8px 25px rgba(27,50,90,.065);
   --radius:19px;
+  --nav-bg:#fffffff0;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d1424;
+    --card:#151f33;
+    --navy:#e9eef7;
+    --muted:#93a3ba;
+    --border:#22304a;
+    --blue-light:#16294b;
+    --shadow:0 8px 25px rgba(0,0,0,.35);
+    --nav-bg:#121c2df2;
+  }
+  body{background:var(--bg);color:var(--navy)}
+  .panel,.stat,.search,.filter,.dialog,.mini-card,.form-box,.fab-menu button{
+    background:var(--card);
+    color:var(--navy);
+  }
+  .search input,.form-field input{color:var(--navy)}
+  .filters{-webkit-mask-image:linear-gradient(to right,#000 88%,transparent)}
+  .work-quick-bar,.work-drawer{background:#101a2b}
+  .chip{background:#1b2942;color:#a9bad6}
+  .icon-btn{background:#1a2a47}
 }
 *{box-sizing:border-box}
-html{
-  scroll-padding-bottom:140px;
-}
+html{scroll-padding-bottom:140px}
 body{
   margin:0;
   background:var(--bg);
@@ -39,10 +60,11 @@ body{
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   padding-bottom:145px;
   -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:contain;
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
-button:focus-visible,input:focus-visible{
+button:focus-visible,input:focus-visible,select:focus-visible{
   outline:3px solid #8bb8ff;
   outline-offset:2px;
 }
@@ -61,6 +83,9 @@ button:focus-visible,input:focus-visible{
   padding:16px 0;
   margin-bottom:6px;
 }
+@media (prefers-color-scheme: dark){
+  .top{background:rgba(13,20,36,.85)}
+}
 .brand small{
   display:block;
   color:var(--blue);
@@ -73,7 +98,7 @@ button:focus-visible,input:focus-visible{
   display:flex;
   align-items:center;
   gap:5px;
-  background:white;
+  background:var(--card);
   border:1px solid var(--border);
   border-radius:20px;
   padding:9px;
@@ -105,7 +130,7 @@ button:focus-visible,input:focus-visible{
   align-items:center;
   gap:7px;
   margin:23px 2px 13px;
-  color:#53647e;
+  color:var(--muted);
   font-size:12px;
   font-weight:800;
   letter-spacing:.5px;
@@ -136,11 +161,7 @@ button:focus-visible,input:focus-visible{
   font-weight:800;
   opacity:.85;
 }
-.hero h2{
-  font-size:25px;
-  margin:17px 0;
-  overflow-wrap:anywhere;
-}
+.hero h2{font-size:25px;margin:17px 0;overflow-wrap:anywhere}
 .hero-bottom{
   border-top:1px solid #ffffff40;
   padding-top:15px;
@@ -151,19 +172,14 @@ button:focus-visible,input:focus-visible{
   font-size:13px;
 }
 .hero-bottom strong{font-size:21px}
-.row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .stats{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:11px;
 }
 .stat{
-  background:white;
+  background:var(--card);
   padding:15px;
   border:1px solid var(--border);
   border-radius:17px;
@@ -184,6 +200,13 @@ button:focus-visible,input:focus-visible{
   letter-spacing:-.5px;
   overflow-wrap:anywhere;
 }
+.stat.hero-stat{
+  grid-column:span 2;
+  background:linear-gradient(125deg,#0866ed,#003fa5);
+  color:white;
+  border:0;
+}
+.stat.hero-stat .stat-label{color:#ffffffcc}
 .green{color:var(--green)!important}
 .red{color:var(--red)!important}
 .amber{color:var(--amber)!important}
@@ -213,12 +236,9 @@ button:focus-visible,input:focus-visible{
   text-align:center;
 }
 .week-grid{margin:20px 0 8px}
-.week-grid span{
-  font-size:11px;
-  color:var(--muted);
-  font-weight:800;
-}
+.week-grid span{font-size:11px;color:var(--muted);font-weight:800}
 .day{
+  position:relative;
   border:0;
   background:transparent;
   aspect-ratio:1;
@@ -239,6 +259,18 @@ button:focus-visible,input:focus-visible{
 .day.scheduled{background:#e2edff;color:#165ac0}
 .day.unconfirmed{background:#e8eaf0;color:#59617b}
 .day.selected{background:var(--blue);color:white}
+.day-count{
+  position:absolute;
+  top:2px;
+  right:3px;
+  font-size:9px;
+  font-weight:800;
+  background:#ffffffcc;
+  color:#10213d;
+  border-radius:6px;
+  padding:0 3px;
+  line-height:1.3;
+}
 .legend{
   display:flex;
   flex-wrap:wrap;
@@ -257,6 +289,7 @@ button:focus-visible,input:focus-visible{
 .dot.partial{background:var(--amber)}
 .dot.pending{background:var(--red)}
 .dot.unconfirmed{background:#788394}
+.dot.scheduled{background:#165ac0}
 .btn{
   display:inline-flex;
   justify-content:center;
@@ -276,10 +309,10 @@ button:focus-visible,input:focus-visible{
 .btn.success{background:#e4f8ec;color:#08794b}
 .btn.warning{background:#fff4da;color:#976008}
 .btn.danger{background:#ffe9ec;color:#b92b3d}
-.btn.outline{background:white;border:1px solid var(--border)}
+.btn.outline{background:var(--card);border:1px solid var(--border)}
 .btn.block{width:100%}
 
-/* TARJETAS COMPACTAS DESPLEGABLES DE TRABAJO */
+/* TARJETAS DESPLEGABLES */
 .work-card{
   padding:0;
   overflow:hidden;
@@ -308,6 +341,17 @@ button:focus-visible,input:focus-visible{
 .work-price-col{text-align:right;flex-shrink:0}
 .work-price-col strong{display:block;font-size:16px;font-variant-numeric:tabular-nums}
 .work-status-note{font-size:11px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.badge{
+  display:inline-block;
+  padding:2px 6px;
+  border-radius:6px;
+  font-size:10px;
+  font-weight:800;
+}
+.badge.paid{background:#ddf6e8;color:#087748}
+.badge.partial{background:#fff0ce;color:#946000}
+.badge.pending{background:#ffe0e4;color:#b42b3d}
+.badge.unconfirmed{background:#e8eaf0;color:#59617b}
 .work-summary-meta{
   display:flex;
   justify-content:space-between;
@@ -326,11 +370,13 @@ button:focus-visible,input:focus-visible{
   font-size:11px;
   font-weight:800;
   flex-shrink:0;
+  min-height:40px;
+  padding-left:8px;
 }
 .work-card.open .work-toggle .chev{transform:rotate(180deg)}
 .chev{transition:transform .2s ease}
 .work-progress{
-  height:6px;
+  height:8px;
   background:#eef2f7;
   width:calc(100% - 34px);
   margin:0 17px 10px;
@@ -352,7 +398,7 @@ button:focus-visible,input:focus-visible{
 }
 .work-quick-bar .btn{
   flex:1;
-  min-height:36px;
+  min-height:34px;
   padding:7px 10px;
   font-size:11.5px;
 }
@@ -399,7 +445,7 @@ button:focus-visible,input:focus-visible{
   align-items:center;
   gap:10px;
   padding:0 14px;
-  background:white;
+  background:var(--card);
   border:1px solid var(--border);
   border-radius:14px;
   margin-bottom:14px;
@@ -412,12 +458,19 @@ button:focus-visible,input:focus-visible{
   padding:14px 0;
   min-width:0;
   background:transparent;
+  color:var(--navy);
+}
+.tools-row{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  margin-bottom:14px;
 }
 .filters{
+  flex:1;
   display:flex;
   gap:7px;
   overflow-x:auto;
-  margin-bottom:14px;
   padding-right:18px;
   scroll-snap-type:x proximity;
   -webkit-overflow-scrolling:touch;
@@ -427,7 +480,7 @@ button:focus-visible,input:focus-visible{
 }
 .filters::-webkit-scrollbar{display:none}
 .filter{
-  background:white;
+  background:var(--card);
   border:1px solid var(--border);
   border-radius:22px;
   padding:8px 12px;
@@ -437,13 +490,25 @@ button:focus-visible,input:focus-visible{
   color:var(--muted);
   scroll-snap-align:start;
 }
-.filter.active{background:var(--navy);color:white;border-color:var(--navy)}
+.filter.active{background:var(--navy);color:var(--card);border-color:var(--navy)}
+.sort-select{
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--navy);
+  border-radius:12px;
+  padding:9px 10px;
+  font-size:11px;
+  font-weight:700;
+}
 .result-count{
   font-size:11px;
   color:var(--muted);
   font-weight:700;
   margin:0 4px 10px;
 }
+.empty-cta{display:flex;gap:8px;justify-content:center;margin-top:12px}
+
+/* NAV INFERIOR CON ORDEN INVERTIDO */
 .bottom-nav{
   position:fixed;
   z-index:30;
@@ -451,17 +516,27 @@ button:focus-visible,input:focus-visible{
   transform:translateX(-50%);
   bottom:max(14px,env(safe-area-inset-bottom));
   width:min(calc(100% - 24px),500px);
-  background:#fffffff0;
+  background:var(--nav-bg);
   backdrop-filter:blur(18px);
   -webkit-backdrop-filter:blur(18px);
   border:1px solid var(--border);
   border-radius:25px;
-  padding:10px 5px;
+  padding:10px 8px;
   box-shadow:0 12px 35px #283e6c30;
+  display:grid;
+  grid-template-columns:1fr 1fr auto 1fr 1fr;
+  align-items:center;
+  justify-items:center;
+}
+.nav-side{
   display:flex;
   align-items:center;
-  justify-content:space-around;
+  justify-content:center;
+  gap:8px;
+  width:100%;
 }
+.nav-side.left{grid-column:1 / span 2}
+.nav-side.right{grid-column:4 / span 2}
 .nav-link{
   display:flex;
   flex-direction:column;
@@ -476,6 +551,7 @@ button:focus-visible,input:focus-visible{
 }
 .nav-link.active{color:var(--blue)}
 .fab{
+  grid-column:3;
   width:58px;
   height:58px;
   border-radius:50%;
@@ -502,7 +578,7 @@ button:focus-visible,input:focus-visible{
 }
 .fab-menu.show{display:flex}
 .fab-menu button{
-  background:white;
+  background:var(--card);
   color:var(--navy);
   box-shadow:0 8px 25px #25395833;
 }
@@ -525,7 +601,7 @@ button:focus-visible,input:focus-visible{
   max-height:calc(100dvh - 36px);
   overflow:auto;
   border-radius:23px;
-  background:white;
+  background:var(--card);
   box-shadow:0 30px 80px #0003;
   animation:dialogIn .18s ease;
 }
@@ -543,16 +619,16 @@ button:focus-visible,input:focus-visible{
 .form-field{
   display:block;
   margin-bottom:12px;
-  color:#52627b;
+  color:var(--muted);
   font-size:12px;
   font-weight:800;
 }
-.form-field input{
+.form-field input,.form-field select{
   width:100%;
   margin-top:7px;
   border:1px solid #dbe4f0;
   border-radius:11px;
-  background:white;
+  background:var(--card);
   padding:12px;
   font-size:15px;
   color:var(--navy);
@@ -564,9 +640,12 @@ button:focus-visible,input:focus-visible{
   border-radius:15px;
   margin-bottom:14px;
 }
+@media (prefers-color-scheme: dark){
+  .form-box{background:#101a2b}
+}
 .form-box h3{margin:0;font-size:13px}
 .mini-card{
-  background:white;
+  background:var(--card);
   border:1px solid var(--border);
   border-radius:12px;
   padding:12px;
@@ -611,7 +690,7 @@ button:focus-visible,input:focus-visible{
   left:50%;
   transform:translateX(-50%);
   background:var(--navy);
-  color:white;
+  color:var(--card);
   border-radius:12px;
   padding:12px 18px;
   font-size:13px;
@@ -630,6 +709,16 @@ button:focus-visible,input:focus-visible{
   font-weight:700;
 }
 .switch-label input{width:19px;height:19px;accent-color:var(--blue)}
+.date-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.date-chip{
+  background:#e8f1ff;
+  color:#0866ed;
+  border:0;
+  border-radius:8px;
+  padding:6px 9px;
+  font-size:11px;
+  font-weight:700;
+}
 @media(max-width:380px){
   .shell{padding:0 12px}
   .brand h1{font-size:19px}
@@ -638,6 +727,9 @@ button:focus-visible,input:focus-visible{
   .work-summary{padding:14px}
   .stat{padding:11px}
   .bar-row{grid-template-columns:55px 1fr 75px}
+  .bottom-nav{padding:9px 6px}
+  .nav-side{gap:4px}
+  .nav-link{min-width:44px;font-size:9px}
   .fab{width:54px;height:54px;margin-top:-30px}
 }
 </style>
@@ -645,104 +737,31 @@ button:focus-visible,input:focus-visible{
 
 <body>
 
-<!-- BIBLIOTECA SVG INTEGRADA -->
 <svg xmlns="http://www.w3.org/2000/svg"
 style="position:absolute;width:0;height:0;overflow:hidden"
 aria-hidden="true">
 <defs>
-
-<symbol id="i-home" viewBox="0 0 24 24">
-<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>
-</symbol>
-
-<symbol id="i-work" viewBox="0 0 24 24">
-<rect x="3" y="7" width="18" height="14" rx="2"/>
-<path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/>
-</symbol>
-
-<symbol id="i-wallet" viewBox="0 0 24 24">
-<rect x="3" y="5" width="18" height="16" rx="2"/>
-<path d="M3 9h18M16 15h5"/>
-</symbol>
-
-<symbol id="i-settings" viewBox="0 0 24 24">
-<circle cx="12" cy="12" r="3"/>
-<path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2.2 2.2M16.8 16.8 19 19M19 5l-2.2 2.2M7.2 16.8 5 19"/>
-</symbol>
-
-<symbol id="i-plus" viewBox="0 0 24 24">
-<path d="M12 5v14M5 12h14"/>
-</symbol>
-
-<symbol id="i-calendar" viewBox="0 0 24 24">
-<rect x="3" y="5" width="18" height="16" rx="2"/>
-<path d="M7 3v4m10-4v4M3 10h18"/>
-</symbol>
-
-<symbol id="i-check" viewBox="0 0 24 24">
-<path d="m5 12 4 4L19 6"/>
-</symbol>
-
-<symbol id="i-edit" viewBox="0 0 24 24">
-<path d="M12 20h9M16 4l4 4-11 11-5 1 1-5L16 4z"/>
-</symbol>
-
-<symbol id="i-trash" viewBox="0 0 24 24">
-<path d="M4 7h16M10 3h4m-8 4 1 14h10l1-14M10 11v6m4-6v6"/>
-</symbol>
-
-<symbol id="i-receipt" viewBox="0 0 24 24">
-<path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6m-6 4h6"/>
-</symbol>
-
-<symbol id="i-download" viewBox="0 0 24 24">
-<path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/>
-</symbol>
-
-<symbol id="i-upload" viewBox="0 0 24 24">
-<path d="M12 16V4m-4 4 4-4 4 4M4 17v4h16v-4"/>
-</symbol>
-
-<symbol id="i-coins" viewBox="0 0 24 24">
-<circle cx="9" cy="9" r="6"/>
-<path d="M15 8a6 6 0 1 1-7 7M9 6v6m-2-4h4"/>
-</symbol>
-
-<symbol id="i-clock" viewBox="0 0 24 24">
-<circle cx="12" cy="12" r="9"/>
-<path d="M12 7v5l3 2"/>
-</symbol>
-
-<symbol id="i-left" viewBox="0 0 24 24">
-<path d="m15 18-6-6 6-6"/>
-</symbol>
-
-<symbol id="i-right" viewBox="0 0 24 24">
-<path d="m9 18 6-6-6-6"/>
-</symbol>
-
-<symbol id="i-down" viewBox="0 0 24 24">
-<path d="m6 9 6 6 6-6"/>
-</symbol>
-
-<symbol id="i-search" viewBox="0 0 24 24">
-<circle cx="11" cy="11" r="7"/>
-<path d="m20 20-4-4"/>
-</symbol>
-
-<symbol id="i-chart" viewBox="0 0 24 24">
-<path d="M4 20V4m0 16h16M8 16v-5m5 5V7m5 9v-8"/>
-</symbol>
-
-<symbol id="i-x" viewBox="0 0 24 24">
-<path d="M6 6l12 12M18 6 6 18"/>
-</symbol>
-
-<symbol id="i-map" viewBox="0 0 24 24">
-<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/>
-<circle cx="12" cy="10" r="2.5"/>
-</symbol>
-
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-work" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M16 15h5"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2.2 2.2M16.8 16.8 19 19M19 5l-2.2 2.2M7.2 16.8 5 19"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16 4l4 4-11 11-5 1 1-5L16 4z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 3h4m-8 4 1 14h10l1-14M10 11v6m4-6v6"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6m-6 4h6"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 17v4h16v-4"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24"><circle cx="9" cy="9" r="6"/><path d="M15 8a6 6 0 1 1-7 7M9 6v6m-2-4h4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4m0 16h16M8 16v-5m5 5V7m5 9v-8"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></symbol>
 </defs>
 </svg>
 
@@ -758,9 +777,7 @@ aria-hidden="true">
 
 <main>
 
-<!-- INICIO -->
 <section id="home" class="screen active">
-
   <div id="nextJob"></div>
 
   <div class="eyebrow">
@@ -794,6 +811,7 @@ aria-hidden="true">
       <span><i class="dot partial"></i>Abono</span>
       <span><i class="dot pending"></i>Pendiente</span>
       <span><i class="dot unconfirmed"></i>Sin confirmar</span>
+      <span><i class="dot scheduled"></i>Programado</span>
     </div>
 
     <button id="selectedDatesButton"
@@ -830,12 +848,9 @@ aria-hidden="true">
   </div>
 
   <div class="stats" id="homeStats"></div>
-
 </section>
 
-<!-- TRABAJOS -->
 <section id="works" class="screen">
-
   <div class="eyebrow">
     <svg class="icon sm"><use href="#i-work"/></svg>
     Mis trabajos
@@ -846,21 +861,25 @@ aria-hidden="true">
     <input id="workSearch" placeholder="Buscar lugar o actividad...">
   </label>
 
-  <div class="filters">
-    <button class="filter active" data-filter="all">Todos</button>
-    <button class="filter" data-filter="upcoming">Próximos</button>
-    <button class="filter" data-filter="unconfirmed">Sin confirmar</button>
-    <button class="filter" data-filter="partial">Abonos</button>
-    <button class="filter" data-filter="pending">Por cobrar</button>
+  <div class="tools-row">
+    <div class="filters">
+      <button class="filter active" data-filter="all">Todos</button>
+      <button class="filter" data-filter="upcoming">Próximos</button>
+      <button class="filter" data-filter="unconfirmed">Sin confirmar</button>
+      <button class="filter" data-filter="partial">Abonos</button>
+      <button class="filter" data-filter="pending">Por cobrar</button>
+    </div>
+    <select id="sortSelect" class="sort-select" aria-label="Ordenar trabajos">
+      <option value="recent">Recientes</option>
+      <option value="amount">Mayor monto</option>
+      <option value="pending">Por cobrar</option>
+    </select>
   </div>
 
   <div id="worksList"></div>
-
 </section>
 
-<!-- FINANZAS -->
 <section id="finances" class="screen">
-
   <div class="row">
     <div class="eyebrow">
       <svg class="icon sm"><use href="#i-wallet"/></svg>
@@ -893,12 +912,9 @@ aria-hidden="true">
   </div>
 
   <div id="expensesList"></div>
-
 </section>
 
-<!-- AJUSTES -->
 <section id="settings" class="screen">
-
   <div class="eyebrow">
     <svg class="icon sm"><use href="#i-settings"/></svg>
     Administración
@@ -922,47 +938,50 @@ aria-hidden="true">
       Restaurar respaldo
       <input type="file" id="restoreInput" accept=".json" hidden>
     </label>
+
+    <div id="backupInfo" class="muted tiny" style="margin-top:10px"></div>
   </div>
 
   <div class="panel">
     <strong>YERSON PÉREZ</strong>
-    <p class="muted tiny">
-      Gestión de trabajos, pagos y finanzas.
-      Datos almacenados localmente. Versión 2.0
-    </p>
+    <p class="muted tiny" id="storageInfo"></p>
+    <button class="btn danger block" style="margin-top:12px" data-action="wipe">
+      <svg class="icon"><use href="#i-trash"/></svg>
+      Borrar todos los datos
+    </button>
   </div>
 </section>
 
 </main>
 </div>
 
-<!-- NAVEGACIÓN INFERIOR -->
+<!-- NAV INFERIOR: Izquierda Finanzas/Ajustes | Centro + | Derecha Inicio/Trabajos -->
 <nav class="bottom-nav">
-
-  <button class="nav-link active" data-tab="home">
-    <svg class="icon lg"><use href="#i-home"/></svg>
-    Inicio
-  </button>
-
-  <button class="nav-link" data-tab="works">
-    <svg class="icon lg"><use href="#i-work"/></svg>
-    Trabajos
-  </button>
+  <div class="nav-side left">
+    <button class="nav-link" data-tab="finances">
+      <svg class="icon lg"><use href="#i-wallet"/></svg>
+      Finanzas
+    </button>
+    <button class="nav-link" data-tab="settings">
+      <svg class="icon lg"><use href="#i-settings"/></svg>
+      Ajustes
+    </button>
+  </div>
 
   <button class="fab" data-action="fab" aria-label="Agregar">
     <svg class="icon lg"><use href="#i-plus"/></svg>
   </button>
 
-  <button class="nav-link" data-tab="finances">
-    <svg class="icon lg"><use href="#i-wallet"/></svg>
-    Finanzas
-  </button>
-
-  <button class="nav-link" data-tab="settings">
-    <svg class="icon lg"><use href="#i-settings"/></svg>
-    Ajustes
-  </button>
-
+  <div class="nav-side right">
+    <button class="nav-link active" data-tab="home">
+      <svg class="icon lg"><use href="#i-home"/></svg>
+      Inicio
+    </button>
+    <button class="nav-link" data-tab="works">
+      <svg class="icon lg"><use href="#i-work"/></svg>
+      Trabajos
+    </button>
+  </div>
 </nav>
 
 <div class="fab-menu" id="fabMenu">
@@ -970,7 +989,6 @@ aria-hidden="true">
     <svg class="icon"><use href="#i-work"/></svg>
     Nuevo trabajo
   </button>
-
   <button class="btn" data-action="new-expense">
     <svg class="icon"><use href="#i-receipt"/></svg>
     Registrar gasto
@@ -980,7 +998,6 @@ aria-hidden="true">
 <!-- MODAL TRABAJO -->
 <div class="overlay" id="workOverlay">
 <div class="dialog">
-
   <div class="dialog-header">
     <h2 id="workModalTitle">Nuevo trabajo</h2>
     <button class="icon-btn" data-action="close-work">
@@ -989,36 +1006,30 @@ aria-hidden="true">
   </div>
 
   <form id="workForm">
-
     <label class="form-field">
       Lugar / finca
-      <input id="wLocation" required maxlength="180"
-        placeholder="Nombre del lugar">
+      <input id="wLocation" required maxlength="180" placeholder="Nombre del lugar">
     </label>
 
     <div class="form-box">
       <div class="row">
         <h3>Actividades y fechas</h3>
-        <button type="button" class="btn ghost"
-          data-action="add-activity">
+        <button type="button" class="btn ghost" data-action="add-activity">
           <svg class="icon sm"><use href="#i-plus"/></svg>
           Actividad
         </button>
       </div>
-
       <div id="formActivities"></div>
     </div>
 
     <div class="form-box">
       <div class="row">
         <h3>Pagos y abonos</h3>
-        <button type="button" class="btn ghost"
-          data-action="add-payment">
+        <button type="button" class="btn ghost" data-action="add-payment">
           <svg class="icon sm"><use href="#i-plus"/></svg>
           Abono
         </button>
       </div>
-
       <div id="formPayments"></div>
     </div>
 
@@ -1033,7 +1044,6 @@ aria-hidden="true">
       <svg class="icon"><use href="#i-check"/></svg>
       Guardar trabajo
     </button>
-
   </form>
 </div>
 </div>
@@ -1041,7 +1051,6 @@ aria-hidden="true">
 <!-- MODAL GASTO -->
 <div class="overlay" id="expenseOverlay">
 <div class="dialog">
-
   <div class="dialog-header">
     <h2 id="expenseTitle">Registrar gasto</h2>
     <button class="icon-btn" data-action="close-expense">
@@ -1051,37 +1060,29 @@ aria-hidden="true">
 
   <form id="expenseForm">
     <input id="eId" type="hidden">
-
     <label class="form-field">
       Fecha
       <input type="date" id="eDate" required>
     </label>
-
     <label class="form-field">
       Descripción
-      <input id="eDesc" required
-        placeholder="Ej: Transporte">
+      <input id="eDesc" required placeholder="Ej: Transporte">
     </label>
-
     <label class="form-field">
       Monto (COP)
-      <input type="number" id="eAmount"
-        min="0" step="1" required>
+      <input type="number" id="eAmount" min="0" step="1" required>
     </label>
-
     <button type="submit" class="btn primary block">
       <svg class="icon"><use href="#i-check"/></svg>
       Guardar gasto
     </button>
   </form>
-
 </div>
 </div>
 
-<!-- MODAL INPUT GENÉRICO (REEMPLAZO DE PROMPT) -->
+<!-- MODAL INPUT GENÉRICO (pago con fecha y nota) -->
 <div class="overlay" id="inputOverlay">
 <div class="dialog">
-
   <div class="dialog-header">
     <h2 id="inputTitle">Monto</h2>
     <button class="icon-btn" data-action="close-input">
@@ -1095,6 +1096,11 @@ aria-hidden="true">
       <input id="inputValue" type="number" min="0" step="1" required>
     </label>
 
+    <label class="form-field" id="inputDateField" style="display:none">
+      Fecha del pago
+      <input id="inputDate" type="date">
+    </label>
+
     <label class="form-field" id="inputNoteField" style="display:none">
       Nota
       <input id="inputNote" maxlength="120" placeholder="Ej: Abono quincenal">
@@ -1105,23 +1111,19 @@ aria-hidden="true">
       Guardar
     </button>
   </form>
-
 </div>
 </div>
 
-<!-- DETALLES DE UN DÍA -->
+<!-- DETALLES DEL DÍA -->
 <div class="overlay" id="dayOverlay">
 <div class="dialog">
-
   <div class="dialog-header">
     <h2 id="dayTitle"></h2>
     <button class="icon-btn" data-action="close-day">
       <svg class="icon"><use href="#i-x"/></svg>
     </button>
   </div>
-
   <div id="dayContent"></div>
-
 </div>
 </div>
 
@@ -1130,7 +1132,6 @@ aria-hidden="true">
 <script>
 "use strict";
 
-/* UTILIDADES */
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
@@ -1138,17 +1139,11 @@ const uid = p =>
   `${p}_${Date.now()}_${Math.random().toString(36).slice(2,9)}`;
 
 const esc = v => String(v ?? "").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 
 const ic = (name,cls="") =>
-  `<svg class="icon ${cls}" aria-hidden="true">
-    <use href="#i-${name}"/>
-  </svg>`;
+  `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
 const clone = obj =>
   typeof structuredClone === "function"
@@ -1158,16 +1153,12 @@ const clone = obj =>
 function colombiaToday(){
   return new Intl.DateTimeFormat("en-CA",{
     timeZone:"America/Bogota",
-    year:"numeric",
-    month:"2-digit",
-    day:"2-digit"
+    year:"numeric",month:"2-digit",day:"2-digit"
   }).format(new Date());
 }
 
 const today = colombiaToday();
-
 const dateObj = s => new Date(`${s}T12:00:00`);
-
 const iso = (y,m,d) =>
   `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
 
@@ -1204,14 +1195,11 @@ function moveMonth(s,n){
 
 const money = n =>
   new Intl.NumberFormat("es-CO",{
-    style:"currency",
-    currency:"COP",
-    maximumFractionDigits:0
+    style:"currency",currency:"COP",maximumFractionDigits:0
   }).format(Number(n)||0);
 
 const num = n => Number.isFinite(Number(n)) ? Number(n) : 0;
 
-/* ALMACENAMIENTO */
 function getDB(key){
   try{
     const data = JSON.parse(localStorage.getItem(key)||"[]");
@@ -1230,63 +1218,50 @@ function setDB(key,data){
 }
 
 const allDates = w =>
-  (w.activities||[]).flatMap(a =>
-    Array.isArray(a.dates) ? a.dates : []
-  );
+  (w.activities||[]).flatMap(a => Array.isArray(a.dates) ? a.dates : []);
 
 const uniqueDates = w => [...new Set(allDates(w))].sort();
 
 const workTotal = w =>
   (w.activities||[]).reduce((s,a) =>
-    s + Math.max(0,num(a.rate)) * (a.dates?.length||0), 0
-  );
+    s + Math.max(0,num(a.rate)) * (a.dates?.length||0), 0);
 
 const workPaid = w =>
-  (w.payments||[]).reduce((s,p) =>
-    s + Math.max(0,num(p.amount)), 0
-  );
+  (w.payments||[]).reduce((s,p) => s + Math.max(0,num(p.amount)), 0);
 
-const workPending = w =>
-  Math.max(0, workTotal(w) - workPaid(w));
+const workPending = w => Math.max(0, workTotal(w) - workPaid(w));
 
 function migrateOld(){
   const works = getDB("works");
   let changed = false;
-
   works.forEach(w=>{
     if(!Array.isArray(w.activities) &&
        Array.isArray(w.dates) && w.dates.length){
       const amount = num(w.amount);
-
       w.activities = [{
         id: uid("act"),
         description: "Actividad",
         rate: amount / w.dates.length,
         dates: [...w.dates]
       }];
-
       w.payments = w.paid ? [{
         id: uid("pay"),
         date: w.dates[w.dates.length-1],
         amount,
         note: "Migración"
       }] : [];
-
-      delete w.amount;
-      delete w.dates;
-      delete w.paid;
+      delete w.amount; delete w.dates; delete w.paid;
       changed = true;
     }
   });
-
   if(changed) setDB("works", works);
 }
 
-/* ESTADO */
 let calendarMonth = today.slice(0,7);
 let summaryMonth = today.slice(0,7);
 let financeMonth = today.slice(0,7);
 let filter = "all";
+let sortBy = "recent";
 let selectedDates = new Set();
 let openWorks = new Set();
 let editingId = null;
@@ -1309,14 +1284,13 @@ function empty(title,text=""){
   </div>`;
 }
 
-function stat(label,value,icon,color=""){
-  return `<div class="stat">
+function stat(label,value,icon,color="",extraClass=""){
+  return `<div class="stat ${extraClass}">
     <div class="stat-label">${ic(icon,"sm")}${esc(label)}</div>
     <strong class="${color}">${esc(value)}</strong>
   </div>`;
 }
 
-/* NAVEGACIÓN */
 function showTab(name){
   if(name === "works") filter = "all";
   if(name !== "home") selectedDates.clear();
@@ -1332,7 +1306,6 @@ function showTab(name){
   refresh();
 }
 
-/* FINANZAS MENSUALES */
 function monthData(month){
   const works = getDB("works").filter(w=>w.confirmed);
   const days = new Set();
@@ -1344,7 +1317,6 @@ function monthData(month){
       income += num(a.rate) * ds.length;
       ds.forEach(d=>days.add(d));
     });
-
     const ds = allDates(w);
     const count = ds.filter(d=>d.startsWith(month)).length;
     if(ds.length) pending += workPending(w) * count / ds.length;
@@ -1355,15 +1327,12 @@ function monthData(month){
   });
 
   const expenses = getDB("expenses").filter(e=>
-    typeof e.date === "string" && e.date.startsWith(month)
-  );
-
+    typeof e.date === "string" && e.date.startsWith(month));
   const spent = expenses.reduce((s,e)=>s+num(e.amount),0);
 
   return {income,pending,collected,days:days.size,spent,expenses};
 }
 
-/* CALENDARIO */
 function renderCalendar(){
   $("#calendarMonth").textContent = monthName(calendarMonth);
   const [year,month] = calendarMonth.split("-").map(Number);
@@ -1372,8 +1341,7 @@ function renderCalendar(){
   const works = getDB("works");
   let html = "";
 
-  for(let i=0;i<first;i++)
-    html += '<div class="day empty"></div>';
+  for(let i=0;i<first;i++) html += '<div class="day empty"></div>';
 
   for(let i=1;i<=length;i++){
     const d = iso(year,month-1,i);
@@ -1388,10 +1356,13 @@ function renderCalendar(){
       else status = d < today ? "pending" : "scheduled";
     }
 
+    const countBadge = list.length > 1
+      ? `<span class="day-count">${list.length}</span>` : "";
+
     html += `<button class="day ${status}
       ${d===today?"today":""}
       ${selectedDates.has(d)?"selected":""}"
-      data-day="${d}">${i}</button>`;
+      data-day="${d}">${i}${countBadge}</button>`;
   }
 
   $("#calendarDays").innerHTML = html;
@@ -1399,7 +1370,6 @@ function renderCalendar(){
     selectedDates.size ? "inline-flex" : "none";
 }
 
-/* INICIO */
 function renderHome(){
   const works = getDB("works").filter(w=>w.confirmed);
   const upcoming = works.flatMap(w =>
@@ -1449,13 +1419,11 @@ function renderHome(){
     stat("Gastos", money(d.spent), "receipt", "amber");
 }
 
-/* TARJETAS DE TRABAJOS */
 function workStatus(w){
   if(!w.confirmed) return ["Sin confirmar","unconfirmed"];
   const dates = uniqueDates(w);
   if(!dates.length) return ["Sin fechas","unconfirmed"];
-  if(workTotal(w)>0 && workPaid(w)>=workTotal(w))
-    return ["Pagado","paid"];
+  if(workTotal(w)>0 && workPaid(w)>=workTotal(w)) return ["Pagado","paid"];
   if(workPaid(w)>0) return ["Abono parcial","partial"];
   return ["Por cobrar","pending"];
 }
@@ -1478,14 +1446,17 @@ function workCard(w){
   const actCount = (w.activities||[]).length;
   const meta = `${dates.length} ${dates.length===1?"día":"días"} · ${range} · ${actCount} ${actCount===1?"actividad":"actividades"}`;
 
-  const noteColor = !w.confirmed ? "muted"
-    : status==="paid" ? "green"
-    : status==="partial" ? "amber"
-    : "red";
+  const payCount = (w.payments||[]).length;
+  let badgeText = label;
+  let noteExtra = "";
 
-  const noteText = status==="partial"
-    ? `Abono ${pct}% · Falta ${money(pending)}`
-    : label;
+  if(status === "paid"){
+    badgeText = "Pagado";
+    noteExtra = payCount ? ` · ${payCount} ${payCount===1?"abono":"abonos"}` : "";
+  }else if(status === "partial"){
+    badgeText = `Abono ${pct}%`;
+    noteExtra = ` · Falta ${money(pending)}`;
+  }
 
   const quickBar = !isOpen && (!w.confirmed || pending>0) ? `
     <div class="work-quick-bar">
@@ -1508,7 +1479,9 @@ function workCard(w){
         <h3>${esc(w.location)}</h3>
         <div class="work-price-col">
           <strong>${money(total)}</strong>
-          <span class="work-status-note ${noteColor}">${esc(noteText)}</span>
+          <span class="work-status-note">
+            <span class="badge ${status}">${esc(badgeText)}</span>${esc(noteExtra)}
+          </span>
         </div>
       </div>
       <div class="work-summary-meta">
@@ -1576,36 +1549,39 @@ function renderWorks(){
 
   if(search) works = works.filter(w =>
     `${w.location||""} ${(w.activities||[]).map(a=>a.description).join(" ")}`
-    .toLowerCase().includes(search)
-  );
+    .toLowerCase().includes(search));
 
   if(filter==="upcoming")
     works = works.filter(w=>allDates(w).some(d=>d>=today));
-
   if(filter==="unconfirmed")
     works = works.filter(w=>!w.confirmed);
-
   if(filter==="partial")
     works = works.filter(w=>workPaid(w)>0 && workPending(w)>0);
-
   if(filter==="pending")
     works = works.filter(w=>workPending(w)>0);
 
-  works.sort((a,b)=>
-    (uniqueDates(b).at(-1)||"").localeCompare(
-      uniqueDates(a).at(-1)||""
-    )
-  );
+  if(sortBy === "amount"){
+    works.sort((a,b)=>workTotal(b)-workTotal(a));
+  }else if(sortBy === "pending"){
+    works.sort((a,b)=>workPending(b)-workPending(a));
+  }else{
+    works.sort((a,b)=>
+      (uniqueDates(b).at(-1)||"").localeCompare(uniqueDates(a).at(-1)||""));
+  }
 
   const count = works.length;
 
   $("#worksList").innerHTML = `
-    <div class="result-count">
-      ${count} ${count===1?"trabajo":"trabajos"}
-    </div>
+    <div class="result-count">${count} ${count===1?"trabajo":"trabajos"}</div>
     ${count
       ? works.map(workCard).join("")
-      : empty("Sin resultados","Registra un trabajo o cambia el filtro.")}
+      : `<div class="panel empty-state">
+          <strong>Sin resultados</strong>
+          Cambia el filtro o crea un trabajo.
+          <div class="empty-cta">
+            <button class="btn ghost" data-action="clear-filters">Limpiar filtros</button>
+          </div>
+        </div>`}
   `;
 
   $$(".filter").forEach(x=>
@@ -1613,17 +1589,17 @@ function renderWorks(){
   );
 }
 
-/* REPORTE FINANCIERO */
 function renderFinance(){
   $("#financeMonth").textContent = monthName(financeMonth);
   const d = monthData(financeMonth);
+  const net = d.collected - d.spent;
 
   $("#financeStats").innerHTML =
-    stat("Ingresos devengados", money(d.income), "coins", "green") +
-    stat("Cobrado en el mes", money(d.collected), "wallet", "green") +
+    stat("Neto real del mes", money(net), "chart", net<0?"red":"green", "hero-stat") +
+    stat("Devengado", money(d.income), "coins", "green") +
+    stat("Cobrado", money(d.collected), "wallet", "green") +
     stat("Gastos", money(d.spent), "receipt", "red") +
-    stat("Neto real", money(d.collected - d.spent), "chart") +
-    stat("Días", d.days, "calendar") +
+    stat("Días trabajados", d.days, "calendar") +
     `<div style="grid-column:span 2">
       ${stat("Pendiente por cobrar", money(d.pending), "clock", "red")}
     </div>`;
@@ -1633,23 +1609,17 @@ function renderFinance(){
   $("#balanceBars").innerHTML = `
     <div class="bar-row">
       <span>Devengado</span>
-      <div class="bar-track">
-        <div class="bar-fill" style="width:${100*d.income/max}%"></div>
-      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${100*d.income/max}%"></div></div>
       <strong>${money(d.income)}</strong>
     </div>
     <div class="bar-row">
       <span>Cobrado</span>
-      <div class="bar-track">
-        <div class="bar-fill collected" style="width:${100*d.collected/max}%"></div>
-      </div>
+      <div class="bar-track"><div class="bar-fill collected" style="width:${100*d.collected/max}%"></div></div>
       <strong>${money(d.collected)}</strong>
     </div>
     <div class="bar-row">
       <span>Gastos</span>
-      <div class="bar-track">
-        <div class="bar-fill expense" style="width:${100*d.spent/max}%"></div>
-      </div>
+      <div class="bar-track"><div class="bar-fill expense" style="width:${100*d.spent/max}%"></div></div>
       <strong>${money(d.spent)}</strong>
     </div>
     <p class="muted tiny">
@@ -1669,39 +1639,25 @@ function renderFinance(){
             <strong class="red">-${money(e.amount)}</strong>
           </div>
           <div class="actions" style="margin-top:13px">
-            <button class="btn ghost" data-action="edit-expense"
-              data-id="${esc(e.id)}">${ic("edit","sm")} Editar</button>
-            <button class="btn danger" data-action="remove-expense"
-              data-id="${esc(e.id)}">${ic("trash","sm")} Eliminar</button>
+            <button class="btn ghost" data-action="edit-expense" data-id="${esc(e.id)}">${ic("edit","sm")} Editar</button>
+            <button class="btn danger" data-action="remove-expense" data-id="${esc(e.id)}">${ic("trash","sm")} Eliminar</button>
           </div>
         </div>`).join("")
     : empty("Sin gastos este mes");
 }
 
-/* FORMULARIO DE TRABAJOS */
 function newActivity(dates=[]){
-  return {
-    id: uid("act"),
-    description: "",
-    rate: 0,
-    dates: [...dates]
-  };
+  return { id: uid("act"), description: "", rate: 0, dates: [...dates] };
 }
 
 function openWork(id=null,preDates=[]){
   const work = getDB("works").find(w=>String(w.id)===String(id));
   editingId = work ? String(work.id) : null;
-
-  activities = work
-    ? clone(work.activities||[])
-    : [newActivity(preDates)];
-
+  activities = work ? clone(work.activities||[]) : [newActivity(preDates)];
   payments = work ? clone(work.payments||[]) : [];
-
   $("#wLocation").value = work?.location || "";
   $("#wConfirmed").checked = work ? work.confirmed!==false : true;
   $("#workModalTitle").textContent = work ? "Editar trabajo" : "Nuevo trabajo";
-
   renderWorkForm();
   openOverlay("work");
 }
@@ -1710,7 +1666,6 @@ function renderWorkForm(){
   $("#formActivities").innerHTML = activities.length
     ? activities.map(a=>`
       <div class="mini-card" data-act="${esc(a.id)}">
-
         <div class="row">
           <strong>Actividad</strong>
           <button type="button" class="btn danger"
@@ -1721,26 +1676,46 @@ function renderWorkForm(){
 
         <label class="form-field">
           Descripción
-          <input data-afield="description"
-            value="${esc(a.description)}"
-            placeholder="Ej: Poda">
+          <input data-afield="description" value="${esc(a.description)}" placeholder="Ej: Poda">
         </label>
 
         <label class="form-field">
           Tarifa por día (COP)
-          <input type="number" min="0" step="1"
-            data-afield="rate" value="${num(a.rate)}">
+          <input type="number" min="0" step="1" data-afield="rate" value="${num(a.rate)}">
         </label>
 
         <div class="row">
           <label class="form-field" style="flex:1">
-            Agregar fecha
+            Fecha individual
             <input type="date" data-afield="newdate">
           </label>
           <button type="button" class="btn ghost"
             data-action="add-date" data-id="${esc(a.id)}">
             ${ic("plus","sm")} Fecha
           </button>
+        </div>
+
+        <div class="row">
+          <label class="form-field" style="flex:1">
+            Rango desde
+            <input type="date" data-afield="rangeFrom">
+          </label>
+          <label class="form-field" style="flex:1">
+            Rango hasta
+            <input type="date" data-afield="rangeTo">
+          </label>
+          <button type="button" class="btn ghost"
+            data-action="add-range" data-id="${esc(a.id)}"
+            style="align-self:flex-end;margin-bottom:12px">
+            ${ic("plus","sm")} Rango
+          </button>
+        </div>
+
+        <div class="date-chips">
+          <button type="button" class="date-chip" data-action="quick-dates" data-id="${esc(a.id)}" data-mode="today">Hoy</button>
+          <button type="button" class="date-chip" data-action="quick-dates" data-id="${esc(a.id)}" data-mode="tomorrow">Mañana</button>
+          <button type="button" class="date-chip" data-action="quick-dates" data-id="${esc(a.id)}" data-mode="week">Esta semana</button>
+          <button type="button" class="date-chip" data-action="quick-dates" data-id="${esc(a.id)}" data-mode="next5">Próximos 5 días</button>
         </div>
 
         <div class="chips">
@@ -1751,7 +1726,6 @@ function renderWorkForm(){
               ${formatDate(d)} ×
             </button>`).join("")}
         </div>
-
       </div>`).join("")
     : '<div class="empty-state">Agrega una actividad</div>';
 
@@ -1764,10 +1738,16 @@ function renderWorkForm(){
             ${formatDate(p.date)} · ${esc(p.note||"Abono")}
           </div>
         </div>
-        <button type="button" class="btn danger"
-          data-action="drop-payment" data-id="${esc(p.id)}">
-          ${ic("trash","sm")}
-        </button>
+        <div class="actions" style="flex-wrap:nowrap">
+          <button type="button" class="btn ghost"
+            data-action="edit-payment" data-id="${esc(p.id)}">
+            ${ic("edit","sm")}
+          </button>
+          <button type="button" class="btn danger"
+            data-action="drop-payment" data-id="${esc(p.id)}">
+            ${ic("trash","sm")}
+          </button>
+        </div>
       </div>`).join("")
     : '<div class="empty-state">Sin abonos registrados</div>';
 
@@ -1776,7 +1756,6 @@ function renderWorkForm(){
 
 function renderTotals(){
   const w = {activities,payments};
-
   $("#workTotals").innerHTML = `
     <div class="summary-line">
       <span>Total del trabajo</span>
@@ -1799,9 +1778,7 @@ function saveWork(e){
 
   if(!location || !activities.length ||
      activities.some(a =>
-       !a.description?.trim() ||
-       !a.dates?.length ||
-       num(a.rate)<0)){
+       !a.description?.trim() || !a.dates?.length || num(a.rate)<0)){
     toast("Completa las actividades, tarifas y fechas");
     return;
   }
@@ -1827,7 +1804,6 @@ function saveWork(e){
   }
 }
 
-/* GASTOS */
 function openExpense(id=null){
   const e = getDB("expenses").find(x=>String(x.id)===String(id));
   $("#eId").value = e?.id || "";
@@ -1841,7 +1817,6 @@ function openExpense(id=null){
 function saveExpense(e){
   e.preventDefault();
   const amount = Number($("#eAmount").value);
-
   if(!Number.isFinite(amount) || amount<0){
     toast("Monto inválido");
     return;
@@ -1867,15 +1842,14 @@ function saveExpense(e){
   }
 }
 
-/* PAGOS */
-function registerPayment(id,amount,note){
+function registerPayment(id,amount,note,date){
   const works = getDB("works");
   const i = works.findIndex(w=>String(w.id)===String(id));
   if(i<0 || !Number.isFinite(amount) || amount<=0) return;
 
   works[i].payments = [
     ...(works[i].payments||[]),
-    {id: uid("pay"), date: today, amount, note}
+    {id: uid("pay"), date: date || today, amount, note}
   ];
 
   if(setDB("works", works)){
@@ -1884,17 +1858,18 @@ function registerPayment(id,amount,note){
   }
 }
 
-/* MODAL INPUT GENÉRICO */
 let inputResolver = null;
 
-function askInput({title, label, defaultValue="", withNote=false}){
+function askInput({title, label, defaultValue="", withNote=false, withDate=false, dateValue=today}){
   return new Promise(resolve=>{
     inputResolver = resolve;
     $("#inputTitle").textContent = title;
     $("#inputLabel").textContent = label;
     $("#inputValue").value = defaultValue;
     $("#inputNoteField").style.display = withNote ? "block" : "none";
+    $("#inputDateField").style.display = withDate ? "block" : "none";
     $("#inputNote").value = "";
+    $("#inputDate").value = dateValue || today;
     openOverlay("input");
     setTimeout(()=>$("#inputValue").focus(), 60);
   });
@@ -1911,14 +1886,14 @@ $("#inputForm").addEventListener("submit", e=>{
   e.preventDefault();
   const value = Number($("#inputValue").value);
   const note = $("#inputNote").value.trim();
+  const date = $("#inputDate").value || today;
   if(!Number.isFinite(value)){
     toast("Monto inválido");
     return;
   }
-  resolveInput({value, note});
+  resolveInput({value, note, date});
 });
 
-/* DETALLES DEL DÍA */
 function openDay(date){
   const works = getDB("works").filter(w=>allDates(w).includes(date));
   $("#dayTitle").textContent = formatDate(date);
@@ -1926,7 +1901,6 @@ function openDay(date){
   $("#dayContent").innerHTML = works.length ? works.map(w=>{
     const [label] = workStatus(w);
     const pending = workPending(w);
-
     return `
       <div class="mini-card">
         <div class="row">
@@ -1938,12 +1912,10 @@ function openDay(date){
         </p>
         <div class="chips">
           ${(w.activities||[]).filter(a=>a.dates?.includes(date))
-            .map(a=>`<span class="chip">${esc(a.description)}</span>`)
-            .join("")}
+            .map(a=>`<span class="chip">${esc(a.description)}</span>`).join("")}
         </div>
         <div class="actions">
-          <button class="btn ghost" data-action="edit-from-day"
-            data-id="${esc(w.id)}">
+          <button class="btn ghost" data-action="edit-from-day" data-id="${esc(w.id)}">
             ${ic("edit","sm")} Editar
           </button>
           ${w.confirmed && pending>0 ? `
@@ -1964,14 +1936,13 @@ function openOverlay(name){
 
 function closeOverlay(name){
   if(name === "input" && inputResolver){
-    resolveInput({value: NaN, note: ""});
+    resolveInput({value: NaN, note: "", date: today});
     return;
   }
   $(`#${name}Overlay`).classList.remove("open");
   if(!$(".overlay.open")) document.body.style.overflow = "";
 }
 
-/* RESPALDOS */
 function backup(){
   const data = {
     version: 2,
@@ -1980,10 +1951,7 @@ function backup(){
     works: getDB("works"),
     expenses: getDB("expenses")
   };
-
-  const blob = new Blob([JSON.stringify(data,null,2)],{
-    type:"application/json"
-  });
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -1992,47 +1960,36 @@ function backup(){
   a.click();
   a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
+  localStorage.setItem("lastBackupAt", new Date().toISOString());
+  renderSettingsInfo();
 }
 
 const validPayment = p =>
   p && isISODate(p.date) && Number.isFinite(Number(p.amount));
 
 const validWork = w =>
-  w &&
-  typeof w.location === "string" &&
+  w && typeof w.location === "string" &&
   Array.isArray(w.activities) &&
   w.activities.every(a =>
-    a &&
-    typeof a.description === "string" &&
-    Array.isArray(a.dates) &&
-    a.dates.every(isISODate) &&
-    Number.isFinite(Number(a.rate))
-  ) &&
+    a && typeof a.description === "string" &&
+    Array.isArray(a.dates) && a.dates.every(isISODate) &&
+    Number.isFinite(Number(a.rate))) &&
   (!w.payments || (Array.isArray(w.payments) && w.payments.every(validPayment)));
 
 const validExpense = e =>
-  e &&
-  isISODate(e.date) &&
+  e && isISODate(e.date) &&
   typeof e.description === "string" &&
   Number.isFinite(Number(e.amount));
 
 async function restore(file){
   if(!file) return;
-
   try{
     if(file.size > 10000000) throw Error("Archivo demasiado grande");
-
     const data = JSON.parse(await file.text());
-
     if(!Array.isArray(data.works) || !Array.isArray(data.expenses))
       throw Error("Formato inválido");
-
-    if(!data.works.every(validWork))
-      throw Error("Trabajos inválidos");
-
-    if(!data.expenses.every(validExpense))
-      throw Error("Gastos inválidos");
-
+    if(!data.works.every(validWork)) throw Error("Trabajos inválidos");
+    if(!data.expenses.every(validExpense)) throw Error("Gastos inválidos");
     if(!confirm("¿Reemplazar todos los datos actuales?")) return;
 
     const oldWorks = getDB("works");
@@ -2043,7 +2000,6 @@ async function restore(file){
       setDB("expenses", oldExpenses);
       return;
     }
-
     migrateOld();
     refresh();
     toast("Respaldo restaurado");
@@ -2054,7 +2010,29 @@ async function restore(file){
   }
 }
 
-/* ACCIONES */
+function renderSettingsInfo(){
+  const last = localStorage.getItem("lastBackupAt");
+  const backupInfo = $("#backupInfo");
+  if(backupInfo){
+    if(last){
+      const d = new Date(last);
+      backupInfo.textContent = `Último respaldo: ${d.toLocaleDateString("es-CO",{day:"numeric",month:"short",year:"numeric"})}`;
+    }else{
+      backupInfo.textContent = "Aún no has descargado un respaldo.";
+    }
+  }
+  const storage = $("#storageInfo");
+  if(storage){
+    const w = getDB("works").length;
+    const e = getDB("expenses").length;
+    let bytes = 0;
+    try{
+      bytes = new Blob([JSON.stringify(localStorage)]).size;
+    }catch{}
+    storage.textContent = `${w} trabajos · ${e} gastos · ~${(bytes/1024).toFixed(1)} KB usados`;
+  }
+}
+
 async function handleAction(button){
   const action = button.dataset.action;
   const id = button.dataset.id;
@@ -2068,21 +2046,17 @@ async function handleAction(button){
       renderWorks();
       break;
     }
-
     case "fab":
       $("#fabMenu").classList.toggle("show");
       break;
-
     case "new-work":
       $("#fabMenu").classList.remove("show");
       openWork();
       break;
-
     case "new-expense":
       $("#fabMenu").classList.remove("show");
       openExpense();
       break;
-
     case "close-work":closeOverlay("work");break;
     case "close-expense":closeOverlay("expense");break;
     case "close-day":closeOverlay("day");break;
@@ -2093,28 +2067,23 @@ async function handleAction(button){
       selectedDates.clear();
       renderCalendar();
       break;
-
     case "calendar-next":
       calendarMonth = moveMonth(calendarMonth,1);
       selectedDates.clear();
       renderCalendar();
       break;
-
     case "summary-prev":
       summaryMonth = moveMonth(summaryMonth,-1);
       renderHome();
       break;
-
     case "summary-next":
       summaryMonth = moveMonth(summaryMonth,1);
       renderHome();
       break;
-
     case "finance-prev":
       financeMonth = moveMonth(financeMonth,-1);
       renderFinance();
       break;
-
     case "finance-next":
       financeMonth = moveMonth(financeMonth,1);
       renderFinance();
@@ -2123,14 +2092,11 @@ async function handleAction(button){
     case "create-selected":
       openWork(null,[...selectedDates].sort());
       break;
-
     case "edit-work":openWork(id);break;
-
     case "edit-from-day":
       closeOverlay("day");
       openWork(id);
       break;
-
     case "edit-expense":openExpense(id);break;
 
     case "confirm":
@@ -2148,35 +2114,46 @@ async function handleAction(button){
     case "quick-pay":
       if(work){
         const pending = workPending(work);
-        const {value,note} = await askInput({
+        const {value,note,date} = await askInput({
           title: "Registrar abono",
           label: `Monto (máximo ${money(pending)})`,
           defaultValue: pending,
-          withNote: true
+          withNote: true,
+          withDate: true
         });
-
         if(!Number.isFinite(value)) break;
         const amount = Number(value);
         if(amount<=0 || amount>pending){
           toast("Monto inválido");
           break;
         }
-        registerPayment(id, amount, note || "Abono rápido");
+        registerPayment(id, amount, note || "Abono rápido", date);
       }
       break;
 
     case "full-pay":
-      if(work && workPending(work)>0 &&
-         confirm(`¿Registrar pago de ${money(workPending(work))}?`)){
-        registerPayment(id, workPending(work), "Pago completo");
+      if(work && workPending(work)>0){
+        const {value,note,date} = await askInput({
+          title: "Pago completo",
+          label: `Monto (${money(workPending(work))})`,
+          defaultValue: workPending(work),
+          withNote: true,
+          withDate: true
+        });
+        if(!Number.isFinite(value)) break;
+        const amount = Number(value);
+        if(amount<=0 || amount>workPending(work)){
+          toast("Monto inválido");
+          break;
+        }
+        registerPayment(id, amount, note || "Pago completo", date);
       }
       break;
 
     case "remove-work":
       if(work && confirm("¿Eliminar este trabajo?")){
         if(setDB("works", getDB("works").filter(
-          x=>String(x.id)!==String(id)
-        ))){
+          x=>String(x.id)!==String(id)))){
           openWorks.delete(String(id));
           refresh();
           toast("Trabajo eliminado");
@@ -2187,8 +2164,7 @@ async function handleAction(button){
     case "remove-expense":
       if(confirm("¿Eliminar este gasto?")){
         if(setDB("expenses", getDB("expenses").filter(
-          x=>String(x.id)!==String(id)
-        ))){
+          x=>String(x.id)!==String(id)))){
           refresh();
           toast("Gasto eliminado");
         }
@@ -2209,17 +2185,62 @@ async function handleAction(button){
       const box = button.closest("[data-act]");
       const a = activities.find(x=>String(x.id)===String(id));
       const d = box.querySelector('[data-afield="newdate"]').value;
-
       if(!a || !d) break;
-      if(!isValidDate(d)){
-        toast("Fecha inválida");
-        break;
-      }
-      if(a.dates.includes(d)){
-        toast("Fecha ya agregada");
-        break;
-      }
+      if(!isValidDate(d)){ toast("Fecha inválida"); break; }
+      if(a.dates.includes(d)){ toast("Fecha ya agregada"); break; }
       a.dates.push(d);
+      a.dates.sort();
+      renderWorkForm();
+      break;
+    }
+
+    case "add-range":{
+      const box = button.closest("[data-act]");
+      const a = activities.find(x=>String(x.id)===String(id));
+      const from = box.querySelector('[data-afield="rangeFrom"]').value;
+      const to = box.querySelector('[data-afield="rangeTo"]').value;
+      if(!a || !from || !to) break;
+      if(!isValidDate(from) || !isValidDate(to)){ toast("Fechas inválidas"); break; }
+      if(from > to){ toast("El rango es inválido"); break; }
+      const start = dateObj(from);
+      const end = dateObj(to);
+      let added = 0;
+      for(let d = new Date(start); d <= end; d.setDate(d.getDate()+1)){
+        const s = iso(d.getFullYear(), d.getMonth(), d.getDate());
+        if(!a.dates.includes(s)){ a.dates.push(s); added++; }
+      }
+      a.dates.sort();
+      if(added === 0) toast("Esas fechas ya estaban");
+      renderWorkForm();
+      break;
+    }
+
+    case "quick-dates":{
+      const a = activities.find(x=>String(x.id)===String(id));
+      if(!a) break;
+      const mode = button.dataset.mode;
+      const add = s => { if(!a.dates.includes(s)) a.dates.push(s); };
+      const base = dateObj(today);
+      if(mode === "today") add(today);
+      if(mode === "tomorrow"){
+        const d = new Date(base); d.setDate(d.getDate()+1);
+        add(iso(d.getFullYear(), d.getMonth(), d.getDate()));
+      }
+      if(mode === "week"){
+        const day = base.getDay();
+        const monday = new Date(base);
+        monday.setDate(base.getDate() - (day === 0 ? 6 : day-1));
+        for(let i=0;i<7;i++){
+          const d = new Date(monday); d.setDate(monday.getDate()+i);
+          if(d >= base) add(iso(d.getFullYear(), d.getMonth(), d.getDate()));
+        }
+      }
+      if(mode === "next5"){
+        for(let i=0;i<5;i++){
+          const d = new Date(base); d.setDate(base.getDate()+i);
+          add(iso(d.getFullYear(), d.getMonth(), d.getDate()));
+        }
+      }
       a.dates.sort();
       renderWorkForm();
       break;
@@ -2233,25 +2254,42 @@ async function handleAction(button){
     }
 
     case "add-payment":{
-      const {value,note} = await askInput({
+      const {value,note,date} = await askInput({
         title: "Agregar abono",
         label: "Monto del abono (COP)",
-        withNote: true
+        withNote: true,
+        withDate: true
       });
-
       if(!Number.isFinite(value)) break;
       const amount = Number(value);
-      if(amount<=0){
-        toast("Monto inválido");
-        break;
-      }
-
+      if(amount<=0){ toast("Monto inválido"); break; }
       payments.push({
         id: uid("pay"),
-        date: today,
+        date: date || today,
         amount,
         note: note || "Abono"
       });
+      renderWorkForm();
+      break;
+    }
+
+    case "edit-payment":{
+      const p = payments.find(x=>String(x.id)===String(id));
+      if(!p) break;
+      const {value,note,date} = await askInput({
+        title: "Editar abono",
+        label: "Monto (COP)",
+        defaultValue: p.amount,
+        withNote: true,
+        withDate: true,
+        dateValue: p.date
+      });
+      if(!Number.isFinite(value)) break;
+      const amount = Number(value);
+      if(amount<=0){ toast("Monto inválido"); break; }
+      p.amount = amount;
+      p.note = note || "Abono";
+      p.date = date || p.date;
       renderWorkForm();
       break;
     }
@@ -2261,13 +2299,32 @@ async function handleAction(button){
       renderWorkForm();
       break;
 
+    case "clear-filters":
+      filter = "all";
+      $("#workSearch").value = "";
+      renderWorks();
+      break;
+
     case "backup":
       backup();
+      break;
+
+    case "wipe":
+      if(confirm("¿Borrar TODOS los datos? Esta acción no se puede deshacer.")){
+        const txt = prompt('Escribe "BORRAR" para confirmar');
+        if(txt === "BORRAR"){
+          localStorage.removeItem("works");
+          localStorage.removeItem("expenses");
+          localStorage.removeItem("lastBackupAt");
+          refresh();
+          renderSettingsInfo();
+          toast("Datos eliminados");
+        }
+      }
       break;
   }
 }
 
-/* EVENTOS */
 document.addEventListener("click",e=>{
   const tab = e.target.closest("[data-tab]");
   if(tab){showTab(tab.dataset.tab);return;}
@@ -2281,9 +2338,7 @@ document.addEventListener("click",e=>{
     if(getDB("works").some(w=>allDates(w).includes(d))){
       openDay(d);
     }else{
-      selectedDates.has(d)
-        ? selectedDates.delete(d)
-        : selectedDates.add(d);
+      selectedDates.has(d) ? selectedDates.delete(d) : selectedDates.add(d);
       renderCalendar();
     }
     return;
@@ -2297,17 +2352,12 @@ document.addEventListener("click",e=>{
 });
 
 document.addEventListener("input",e=>{
-  if(e.target.id==="workSearch"){
-    renderWorks();
-    return;
-  }
-
+  if(e.target.id==="workSearch"){ renderWorks(); return; }
   const field = e.target.dataset.afield;
-  if(!field || field==="newdate") return;
+  if(!field || field==="newdate" || field==="rangeFrom" || field==="rangeTo") return;
 
   const box = e.target.closest("[data-act]");
   const a = activities.find(x=>String(x.id)===box?.dataset.act);
-
   if(a){
     a[field] = field==="rate"
       ? Math.max(0,Number(e.target.value)||0)
@@ -2316,44 +2366,43 @@ document.addEventListener("input",e=>{
   }
 });
 
+document.addEventListener("change",e=>{
+  if(e.target.id==="sortSelect"){
+    sortBy = e.target.value;
+    renderWorks();
+  }
+});
+
 $("#workForm").addEventListener("submit", saveWork);
 $("#expenseForm").addEventListener("submit", saveExpense);
-$("#restoreInput").addEventListener("change", e =>
-  restore(e.target.files[0])
-);
+$("#restoreInput").addEventListener("change", e => restore(e.target.files[0]));
 
 $$(".overlay").forEach(el=>el.addEventListener("click", e=>{
-  if(e.target===el)
-    closeOverlay(el.id.replace("Overlay",""));
+  if(e.target===el) closeOverlay(el.id.replace("Overlay",""));
 }));
 
 document.addEventListener("keydown", e=>{
   if(e.key==="Escape")
-    $$(".overlay.open").forEach(el=>
-      closeOverlay(el.id.replace("Overlay",""))
-    );
+    $$(".overlay.open").forEach(el=>closeOverlay(el.id.replace("Overlay","")));
 });
 
-/* INICIO */
 function refresh(){
   renderCalendar();
   renderHome();
   renderWorks();
   renderFinance();
+  renderSettingsInfo();
 }
 
 $("#dateLabel").textContent = formatDate(today);
-
 migrateOld();
 refresh();
 
-/* SERVICE WORKER */
 if("serviceWorker" in navigator){
   window.addEventListener("load",()=>{
     navigator.serviceWorker.register("./sw.js").catch(()=>{});
   });
 }
 </script>
-
 </body>
 </html>

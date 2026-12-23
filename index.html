@@ -488,11 +488,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   grid-template-columns:1fr auto 1fr;
   align-items:center;
 }
-.nav-side{
-  display:flex;
-  align-items:center;
-  width:100%;
-}
+.nav-side{display:flex;align-items:center;width:100%}
 .nav-side.left{justify-content:flex-start;gap:10px}
 .nav-side.right{justify-content:flex-end;gap:10px}
 .nav-link{
@@ -655,7 +651,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   font-weight:700;
 }
 
-/* ===== FINANZAS v2 ===== */
+/* ===== FINANZAS v3 ===== */
 .fin-hero{
   background:linear-gradient(125deg,#0866ed,#003fa5);
   color:white;
@@ -721,6 +717,92 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   margin-bottom:13px;
 }
 
+/* Tarjeta Saldo Pendiente Total */
+.pending-hero{
+  background:linear-gradient(125deg,#1b2a47,#0d1a30);
+  color:white;
+  border-radius:22px;
+  padding:20px;
+  box-shadow:0 12px 28px #10213d30;
+  margin-bottom:13px;
+  position:relative;
+  overflow:hidden;
+}
+.pending-hero::after{
+  content:"";
+  position:absolute;
+  right:-40px;
+  top:-40px;
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  background:#dd435226;
+  pointer-events:none;
+}
+.pending-hero-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.pending-hero-label{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  text-transform:uppercase;
+  font-size:11px;
+  letter-spacing:1px;
+  font-weight:800;
+  opacity:.85;
+}
+.pending-hero-amount{
+  font-size:30px;
+  font-weight:800;
+  letter-spacing:-1px;
+  margin-top:10px;
+  font-variant-numeric:tabular-nums;
+  color:#ffb3bc;
+}
+.pending-hero-grid{
+  border-top:1px solid #ffffff26;
+  margin-top:15px;
+  padding-top:13px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.pending-stat{
+  min-width:0;
+}
+.pending-stat span{
+  display:block;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  opacity:.7;
+  font-weight:800;
+  margin-bottom:3px;
+}
+.pending-stat strong{
+  display:block;
+  font-size:13px;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+.pending-hero-actions{
+  margin-top:14px;
+  display:flex;
+  gap:8px;
+}
+.pending-hero-actions .btn{
+  flex:1;
+  min-height:36px;
+  background:#ffffff1f;
+  color:white;
+  font-size:11.5px;
+}
+.pending-hero-actions .btn:hover{background:#ffffff2e}
+
 /* Mini gráfico 6 meses */
 .months-chart{
   display:grid;
@@ -771,9 +853,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   font-weight:700;
 }
 .chart-legend span{display:flex;align-items:center;gap:5px}
-.chart-legend i{
-  width:10px;height:10px;border-radius:3px;display:inline-block;
-}
+.chart-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .chart-legend .income{background:var(--green)}
 .chart-legend .expense{background:var(--amber)}
 
@@ -787,24 +867,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   font-size:11.5px;
   font-weight:700;
 }
-.cat-name{
-  color:var(--navy);
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-.cat-track{
-  height:10px;
-  background:#ecf1f8;
-  border-radius:9px;
-  overflow:hidden;
-}
+.cat-name{color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-track{height:10px;background:#ecf1f8;border-radius:9px;overflow:hidden}
 .cat-fill{height:100%;background:var(--amber);border-radius:9px}
-.cat-value{
-  text-align:right;
-  font-variant-numeric:tabular-nums;
-  color:var(--muted);
-}
+.cat-value{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
 .cat-value strong{color:var(--navy)}
 
 /* Lugares */
@@ -819,18 +885,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 .place-row:last-child{border-bottom:0}
 .place-name{font-weight:800;font-size:13px;overflow-wrap:anywhere}
 .place-meta{color:var(--muted);font-size:11px;margin-top:2px}
-.place-amount{
-  font-weight:800;
-  font-variant-numeric:tabular-nums;
-  text-align:right;
-  font-size:13px;
-}
-.place-pending{
-  color:var(--red);
-  font-size:10px;
-  font-weight:700;
-  margin-top:2px;
-}
+.place-amount{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;font-size:13px}
+.place-pending{color:var(--red);font-size:10px;font-weight:700;margin-top:2px}
 
 /* Selector de categoría en gasto */
 .cat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
@@ -843,11 +899,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   font-size:11px;
   font-weight:700;
 }
-.cat-chip.active{
-  background:var(--blue);
-  color:white;
-  border-color:var(--blue);
-}
+.cat-chip.active{background:var(--blue);color:white;border-color:var(--blue)}
 
 @media(max-width:380px){
   .shell{padding:0 12px}
@@ -861,6 +913,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   .nav-link{min-width:44px;font-size:9px}
   .fab{width:54px;height:54px;margin-top:-30px}
   .fin-hero-amount{font-size:26px}
+  .pending-hero-amount{font-size:25px}
+  .pending-hero-grid{grid-template-columns:1fr 1fr}
   .cat-row{grid-template-columns:72px 1fr 80px}
   .month-bar{width:9px}
 }
@@ -1031,6 +1085,10 @@ aria-hidden="true">
     </div>
   </div>
 
+  <!-- Saldo pendiente total (sin importar mes) -->
+  <div id="pendingHero"></div>
+
+  <!-- Resumen del mes (por fecha de trabajo) -->
   <div id="financeHero"></div>
   <div id="financeAlerts"></div>
   <div class="stats" id="financeStats" style="margin-bottom:13px"></div>
@@ -1113,7 +1171,6 @@ aria-hidden="true">
 </main>
 </div>
 
-<!-- NAV INFERIOR: Ajustes extremo izq | Finanzas | + | Trabajos | Inicio extremo der -->
 <nav class="bottom-nav">
   <div class="nav-side left">
     <button class="nav-link" data-tab="settings">
@@ -1424,10 +1481,7 @@ function migrateOld(){
   if(changed) setDB("works", works);
 }
 
-/* Categorías de gastos */
-const EXPENSE_CATS = [
-  "Transporte","Comida","Insumos","Herramientas","Otros"
-];
+const EXPENSE_CATS = ["Transporte","Comida","Insumos","Herramientas","Otros"];
 
 let calendarMonth = today.slice(0,7);
 let summaryMonth = today.slice(0,7);
@@ -1467,9 +1521,7 @@ function showTab(name){
   if(name === "works") filter = "all";
   if(name !== "home") selectedDates.clear();
 
-  $$(".screen").forEach(x =>
-    x.classList.toggle("active", x.id === name)
-  );
+  $$(".screen").forEach(x => x.classList.toggle("active", x.id === name));
   $$(".nav-link").forEach(x =>
     x.classList.toggle("active", x.dataset.tab === name)
   );
@@ -1478,40 +1530,88 @@ function showTab(name){
   refresh();
 }
 
+/* =====================================================
+   LÓGICA FINANCIERA POR FECHA DE TRABAJO (DEVENGADO)
+   - Todo se calcula según las fechas de trabajo (activities.dates)
+   - El pago se distribuye proporcionalmente a los días del trabajo
+   ===================================================== */
+function daysBetween(a,b){
+  const d1 = dateObj(a);
+  const d2 = dateObj(b);
+  return Math.round((d2 - d1) / 86400000);
+}
+
 function monthData(month){
   const works = getDB("works").filter(w=>w.confirmed);
-  const days = new Set();
-  let income = 0, pending = 0, collected = 0;
+  const workDaySet = new Set();
+  let worked = 0;       // devengado del mes (por fechas de trabajo)
+  let paidShare = 0;    // parte ya abonada de lo trabajado en el mes
+  let pending = 0;      // por cobrar de lo trabajado en el mes
 
   works.forEach(w=>{
-    (w.activities||[]).forEach(a=>{
-      const ds = (a.dates||[]).filter(d=>d.startsWith(month));
-      income += num(a.rate) * ds.length;
-      ds.forEach(d=>days.add(d));
-    });
-    const ds = allDates(w);
-    const count = ds.filter(d=>d.startsWith(month)).length;
-    if(ds.length) pending += workPending(w) * count / ds.length;
+    const total = workTotal(w);
+    const paid = workPaid(w);
+    const dates = allDates(w);
+    const totalDays = dates.length;
+    if(!totalDays || total <= 0) return;
 
-    (w.payments||[]).forEach(p=>{
-      if(p.date?.startsWith(month)) collected += num(p.amount);
-    });
+    const monthDates = dates.filter(d=>d.startsWith(month));
+    if(!monthDates.length) return;
+
+    const monthWorked = (total / totalDays) * monthDates.length;
+    const paidRatio = total > 0 ? Math.min(1, paid / total) : 0;
+    const monthPaidShare = monthWorked * paidRatio;
+    const monthPending = Math.max(0, monthWorked - monthPaidShare);
+
+    worked += monthWorked;
+    paidShare += monthPaidShare;
+    pending += monthPending;
+    monthDates.forEach(d=>workDaySet.add(d));
   });
 
   const expenses = getDB("expenses").filter(e=>
     typeof e.date === "string" && e.date.startsWith(month));
   const spent = expenses.reduce((s,e)=>s+num(e.amount),0);
 
-  const totalPendingAll = getDB("works").filter(w=>w.confirmed)
-    .reduce((s,w)=>s+workPending(w),0);
-
   const [y,m] = month.split("-").map(Number);
   const daysInMonth = new Date(y,m,0).getDate();
 
   return {
-    income,pending,collected,days:days.size,spent,expenses,
-    totalPendingAll, daysInMonth
+    worked, paidShare, pending, spent, expenses,
+    days: workDaySet.size,
+    daysInMonth
   };
+}
+
+/* Pendiente total global (sin importar mes) */
+function globalPending(){
+  const works = getDB("works").filter(w=>w.confirmed);
+  let total = 0, count = 0, oldestDays = 0, topClient = null;
+  const byClient = {};
+
+  works.forEach(w=>{
+    const p = workPending(w);
+    if(p <= 0) return;
+    total += p;
+    count++;
+
+    const dates = uniqueDates(w);
+    if(dates.length){
+      const last = dates[dates.length-1];
+      const diff = Math.max(0, daysBetween(last, today));
+      if(diff > oldestDays) oldestDays = diff;
+    }
+
+    const name = w.location || "Sin nombre";
+    byClient[name] = (byClient[name]||0) + p;
+  });
+
+  let topAmount = 0;
+  Object.entries(byClient).forEach(([name,amt])=>{
+    if(amt > topAmount){ topAmount = amt; topClient = {name, amt}; }
+  });
+
+  return {total, count, oldestDays, topClient};
 }
 
 function renderCalendar(){
@@ -1594,7 +1694,7 @@ function renderHome(){
   const d = monthData(summaryMonth);
 
   $("#homeStats").innerHTML =
-    stat("Ganancia", money(d.income), "coins", "green") +
+    stat("Trabajado", money(d.worked), "coins", "green") +
     stat("Por cobrar", money(d.pending), "clock", "red") +
     stat("Días", d.days, "calendar") +
     stat("Gastos", money(d.spent), "receipt", "amber");
@@ -1768,20 +1868,53 @@ function renderWorks(){
   );
 }
 
-/* ========== FINANZAS v2 ========== */
+/* ========== FINANZAS v3 ========== */
 function renderFinance(){
   $("#financeMonth").textContent = monthName(financeMonth);
   const d = monthData(financeMonth);
   const prevMonth = moveMonth(financeMonth,-1);
   const prev = monthData(prevMonth);
 
-  const net = d.collected - d.spent;
-  const prevNet = prev.collected - prev.spent;
+  /* --- Tarjeta Saldo Pendiente Total (sin importar mes) --- */
+  const gp = globalPending();
+  $("#pendingHero").innerHTML = `
+    <div class="pending-hero">
+      <div class="pending-hero-top">
+        <div class="pending-hero-label">${ic("clock","sm")} Saldo pendiente por cobrar</div>
+      </div>
+      <div class="pending-hero-amount">${money(gp.total)}</div>
+      <div class="pending-hero-grid">
+        <div class="pending-stat">
+          <span>Trabajos</span>
+          <strong>${gp.count}</strong>
+        </div>
+        <div class="pending-stat">
+          <span>Más antiguo</span>
+          <strong>${gp.oldestDays > 0 ? gp.oldestDays + " días" : "—"}</strong>
+        </div>
+        <div class="pending-stat">
+          <span>Mayor deudor</span>
+          <strong>${gp.topClient ? esc(gp.topClient.name) : "—"}</strong>
+        </div>
+      </div>
+      ${gp.count > 0 ? `
+        <div class="pending-hero-actions">
+          <button class="btn" data-action="goto-pending">
+            ${ic("work","sm")} Ver por cobrar
+          </button>
+          <button class="btn" data-action="share-pending">
+            ${ic("share","sm")} Compartir saldo
+          </button>
+        </div>` : ""}
+    </div>`;
+
+  /* --- Hero En mano del mes --- */
+  const net = d.paidShare - d.spent;
+  const prevNet = prev.paidShare - prev.spent;
 
   let deltaText = "Sin datos del mes anterior";
-  let deltaPct = 0;
   if(prevNet !== 0){
-    deltaPct = Math.round((net - prevNet) / Math.abs(prevNet) * 100);
+    const deltaPct = Math.round((net - prevNet) / Math.abs(prevNet) * 100);
     deltaText = `${deltaPct >= 0 ? "▲" : "▼"} ${Math.abs(deltaPct)}% vs mes anterior`;
   }else if(net !== 0){
     deltaText = "Mes anterior sin movimiento";
@@ -1796,36 +1929,36 @@ function renderFinance(){
       <div class="fin-hero-amount">${money(net)}</div>
       <div class="fin-hero-delta">${esc(deltaText)}</div>
       <div class="fin-hero-footer">
-        <span>Cobrado <strong>${money(d.collected)}</strong></span>
-        <span>Te deben <strong>${money(d.totalPendingAll)}</strong></span>
+        <span>Trabajado <strong>${money(d.worked)}</strong></span>
+        <span>Abonado <strong>${money(d.paidShare)}</strong></span>
       </div>
     </div>`;
 
-  const deltaCollected = prev.collected > 0
-    ? Math.round((d.collected - prev.collected) / prev.collected * 100)
+  $("#financeAlerts").innerHTML = net < 0 ? `
+    <div class="fin-alert">
+      ${ic("alert","sm")}
+      Este mes has gastado más de lo que llevas cobrado de lo trabajado.
+    </div>` : "";
+
+  const deltaWorked = prev.worked > 0
+    ? Math.round((d.worked - prev.worked) / prev.worked * 100)
     : null;
   const deltaSpent = prev.spent > 0
     ? Math.round((d.spent - prev.spent) / prev.spent * 100)
     : null;
 
-  const collectedDeltaHtml = deltaCollected !== null
-    ? `<div class="muted tiny">${deltaCollected>=0?"▲":"▼"} ${Math.abs(deltaCollected)}% vs mes ant.</div>`
+  const workedDeltaHtml = deltaWorked !== null
+    ? `<div class="muted tiny">${deltaWorked>=0?"▲":"▼"} ${Math.abs(deltaWorked)}% vs mes ant.</div>`
     : "";
   const spentDeltaHtml = deltaSpent !== null
     ? `<div class="muted tiny">${deltaSpent>=0?"▲":"▼"} ${Math.abs(deltaSpent)}% vs mes ant.</div>`
     : "";
 
-  $("#financeAlerts").innerHTML = net < 0 ? `
-    <div class="fin-alert">
-      ${ic("alert","sm")}
-      Este mes has gastado más de lo que cobraste.
-    </div>` : "";
-
   $("#financeStats").innerHTML = `
     <div class="stat">
-      <div class="stat-label">${ic("coins","sm")} Cobrado</div>
-      <strong class="green">${money(d.collected)}</strong>
-      ${collectedDeltaHtml}
+      <div class="stat-label">${ic("coins","sm")} Trabajado</div>
+      <strong class="green">${money(d.worked)}</strong>
+      ${workedDeltaHtml}
     </div>
     <div class="stat">
       <div class="stat-label">${ic("receipt","sm")} Gastos</div>
@@ -1842,12 +1975,12 @@ function renderFinance(){
     </div>
   `;
 
-  /* Gráfico últimos 6 meses */
+  /* Gráfico últimos 6 meses (trabajado vs gastos por fecha de trabajo) */
   const months = [];
   for(let i=5;i>=0;i--){
     const m = moveMonth(financeMonth,-i);
     const md = monthData(m);
-    months.push({m, income: md.collected, expense: md.spent});
+    months.push({m, income: md.worked, expense: md.spent});
   }
   const maxVal = Math.max(...months.flatMap(x=>[x.income,x.expense]), 1);
 
@@ -1860,7 +1993,7 @@ function renderFinance(){
         return `
           <div class="month-col ${isCurrent?"month-current":""}">
             <div class="month-bars">
-              <div class="month-bar income ${x.income===0?"empty":""}" style="height:${Math.max(3,ih)}%" title="Cobrado ${money(x.income)}"></div>
+              <div class="month-bar income ${x.income===0?"empty":""}" style="height:${Math.max(3,ih)}%" title="Trabajado ${money(x.income)}"></div>
               <div class="month-bar expense ${x.expense===0?"empty":""}" style="height:${Math.max(3,eh)}%" title="Gastos ${money(x.expense)}"></div>
             </div>
             <span class="month-label">${monthShort(x.m)}</span>
@@ -1868,7 +2001,7 @@ function renderFinance(){
       }).join("")}
     </div>
     <div class="chart-legend">
-      <span><i class="income"></i>Cobrado</span>
+      <span><i class="income"></i>Trabajado</span>
       <span><i class="expense"></i>Gastos</span>
     </div>
   `;
@@ -1879,8 +2012,7 @@ function renderFinance(){
     const c = e.category || "Otros";
     catTotals[c] = (catTotals[c]||0) + num(e.amount);
   });
-  const catList = Object.entries(catTotals)
-    .sort((a,b)=>b[1]-a[1]);
+  const catList = Object.entries(catTotals).sort((a,b)=>b[1]-a[1]);
   const totalCat = catList.reduce((s,x)=>s+x[1],0) || 1;
 
   $("#catBreakdown").innerHTML = catList.length ? catList.map(([name,val])=>{
@@ -1900,13 +2032,11 @@ function renderFinance(){
   getDB("works").filter(w=>w.confirmed).forEach(w=>{
     const name = w.location || "Sin nombre";
     const total = workTotal(w);
-    const paid = workPaid(w);
     const pending = workPending(w);
     const dates = uniqueDates(w);
     const daysInMonth = dates.filter(d=>d.startsWith(financeMonth)).length;
-    if(!places[name]) places[name] = {total:0, paid:0, pending:0, days:0, daysInMonth:0};
+    if(!places[name]) places[name] = {total:0, pending:0, days:0, daysInMonth:0};
     places[name].total += total;
-    places[name].paid += paid;
     places[name].pending += pending;
     places[name].days += dates.length;
     places[name].daysInMonth += daysInMonth;
@@ -2343,14 +2473,11 @@ function renderSettingsInfo(){
     const w = getDB("works").length;
     const e = getDB("expenses").length;
     let bytes = 0;
-    try{
-      bytes = new Blob([JSON.stringify(localStorage)]).size;
-    }catch{}
+    try{ bytes = new Blob([JSON.stringify(localStorage)]).size; }catch{}
     storage.textContent = `${w} trabajos · ${e} gastos · ~${(bytes/1024).toFixed(1)} KB usados`;
   }
 }
 
-/* Exportar CSV del mes */
 function exportCSV(){
   const d = monthData(financeMonth);
   const works = getDB("works").filter(w=>{
@@ -2361,7 +2488,10 @@ function exportCSV(){
   const rows = [];
   rows.push(["Tipo","Fecha","Lugar/Categoría","Descripción","Monto"]);
   works.forEach(w=>{
-    rows.push(["Trabajo",w.location,"","",workTotal(w)]);
+    const dates = uniqueDates(w).filter(x=>x.startsWith(financeMonth));
+    const totalDays = uniqueDates(w).length || 1;
+    const monthTotal = workTotal(w) * (dates.length / totalDays);
+    rows.push(["Trabajo",dates[0]||"",w.location,"",monthTotal]);
   });
   d.expenses.forEach(e=>{
     rows.push(["Gasto",e.date,e.category||"Otros",e.description,-num(e.amount)]);
@@ -2384,27 +2514,41 @@ function exportCSV(){
   toast("CSV exportado");
 }
 
-/* Compartir resumen del mes */
 async function shareMonth(){
   const d = monthData(financeMonth);
-  const net = d.collected - d.spent;
+  const net = d.paidShare - d.spent;
   const text =
     `*${monthName(financeMonth)}*\n` +
-    `Cobrado: ${money(d.collected)}\n` +
+    `Trabajado: ${money(d.worked)}\n` +
+    `Abonado: ${money(d.paidShare)}\n` +
     `Gastos: ${money(d.spent)}\n` +
-    `Neto: ${money(net)}\n` +
-    `Pendiente por cobrar: ${money(d.totalPendingAll)}\n` +
+    `En mano: ${money(net)}\n` +
+    `Pendiente del mes: ${money(d.pending)}\n` +
     `Días trabajados: ${d.days}`;
 
   if(navigator.share){
-    try{
-      await navigator.share({title:"Resumen financiero", text});
-    }catch{}
+    try{ await navigator.share({title:"Resumen financiero", text}); }catch{}
   }else if(navigator.clipboard){
     await navigator.clipboard.writeText(text);
     toast("Resumen copiado al portapapeles");
   }else{
     toast("No se pudo compartir");
+  }
+}
+
+async function sharePending(){
+  const gp = globalPending();
+  const text =
+    `*Saldo pendiente por cobrar*\n` +
+    `Total: ${money(gp.total)}\n` +
+    `Trabajos pendientes: ${gp.count}\n` +
+    (gp.topClient ? `Mayor deudor: ${gp.topClient.name} (${money(gp.topClient.amt)})\n` : "") +
+    (gp.oldestDays>0 ? `Más antiguo: hace ${gp.oldestDays} días` : "");
+  if(navigator.share){
+    try{ await navigator.share({title:"Saldo pendiente", text}); }catch{}
+  }else if(navigator.clipboard){
+    await navigator.clipboard.writeText(text);
+    toast("Saldo copiado al portapapeles");
   }
 }
 
@@ -2696,6 +2840,15 @@ async function handleAction(button){
 
     case "share-month":
       shareMonth();
+      break;
+
+    case "share-pending":
+      sharePending();
+      break;
+
+    case "goto-pending":
+      filter = "pending";
+      showTab("works");
       break;
 
     case "wipe":

@@ -31,11 +31,11 @@
   --ease:cubic-bezier(.22,.61,.36,1);
 }
 *{box-sizing:border-box}
-html{scroll-padding-bottom:170px}
+html{scroll-padding-bottom:180px}
 body{
   margin:0;background:var(--bg);color:var(--navy);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  padding-bottom:180px;-webkit-font-smoothing:antialiased;
+  padding-bottom:190px;-webkit-font-smoothing:antialiased;
   overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent;
 }
 button,input,select{font:inherit}
@@ -44,6 +44,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   outline:3px solid #8bb8ff;outline-offset:2px;
 }
 .shell{max-width:760px;margin:auto;padding:0 16px}
+.screen{padding-bottom:100px}
 
 .top{
   position:sticky;top:0;z-index:20;
@@ -123,7 +124,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 }
 .icon-btn:active{transform:scale(.92);background:#dce9ff}
 
-/* ===== CARRUSEL PROTAGONISTA ===== */
+/* ===== CARRUSEL PROTAGONISTA (CONTRASTE CORREGIDO) ===== */
 .smart-carousel{
   position:relative;
   margin-bottom:16px;
@@ -150,40 +151,40 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   display:flex;
   align-items:center;
   gap:14px;
-  border:1px solid transparent;
+  border:0;
   cursor:pointer;
   user-select:none;
   transition:transform .15s var(--ease), box-shadow .2s var(--ease);
   min-height:98px;
-  box-shadow:0 10px 26px rgba(27,50,90,.08);
+  box-shadow:0 12px 26px rgba(16,33,61,.16);
+  color:#fff !important;
+}
+.smart-card *{
+  color:#fff !important;
 }
 .smart-card:active{transform:scale(.985)}
 
 .smart-card.blue{
-  background:linear-gradient(125deg,#0866ed,#003fa5);
-  color:white;
+  background:linear-gradient(130deg,#1674ff,#0044b3);
 }
 .smart-card.amber{
-  background:linear-gradient(125deg,#d88616,#a05a00);
-  color:white;
+  background:linear-gradient(130deg,#e59419,#a85d00);
 }
 .smart-card.red{
-  background:linear-gradient(125deg,#dd4352,#9e1f2e);
-  color:white;
+  background:linear-gradient(130deg,#e84a59,#a31e2e);
 }
 .smart-card.green{
-  background:linear-gradient(125deg,#119c62,#087748);
-  color:white;
+  background:linear-gradient(130deg,#17a66a,#087748);
 }
 
 .smart-ico{
   width:46px;height:46px;border-radius:14px;
   display:grid;place-items:center;
   flex-shrink:0;
-  background:#ffffff24;color:white;
-  border:1px solid #ffffff33;
+  background:rgba(255,255,255,.22);
+  border:1px solid rgba(255,255,255,.35);
 }
-.smart-ico .icon{width:22px;height:22px}
+.smart-ico .icon{width:22px;height:22px;stroke:#fff !important}
 
 .smart-body{flex:1;min-width:0}
 .smart-kicker{
@@ -191,7 +192,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   font-weight:800;
   letter-spacing:1px;
   text-transform:uppercase;
-  opacity:.85;
+  opacity:.95;
   margin-bottom:3px;
 }
 .smart-title{
@@ -200,18 +201,20 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   line-height:1.25;
   overflow-wrap:anywhere;
   letter-spacing:-.2px;
+  opacity:1;
 }
 .smart-sub{
   font-size:12.5px;
-  opacity:.9;
+  opacity:.95;
   margin-top:4px;
   font-weight:600;
 }
 .smart-chev{
-  color:white;
-  opacity:.75;
+  opacity:.9;
   flex-shrink:0;
+  display:grid;place-items:center;
 }
+.smart-chev .icon{stroke:#fff !important}
 
 .smart-dots{
   display:flex;
@@ -231,7 +234,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   background:var(--blue);
 }
 
-/* Finanzas: carrusel un poco más sobrio */
+/* Finanzas carrusel más sobrio */
 #smartFinanceCarousel .smart-card{min-height:84px;padding:15px 16px}
 #smartFinanceCarousel .smart-title{font-size:15.5px}
 #smartFinanceCarousel .smart-ico{width:40px;height:40px;border-radius:12px}
@@ -777,7 +780,6 @@ style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
 <main>
 
 <section id="home" class="screen active">
-  <!-- Se eliminó la tarjeta fija #nextJob: ahora el carrusel es protagonista -->
   <div id="smartHomeCarousel"></div>
 
   <div class="eyebrow">
@@ -1625,16 +1627,19 @@ function buildCarousel(elId, cards){
   `;
 
   const track = container.querySelector(".smart-track");
-  if(track && cards.length > 1){
-    let scrollTimer = null;
-    track.addEventListener("scroll", ()=>{
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(()=>{
-        const idx = Math.round(track.scrollLeft / track.clientWidth);
-        const dots = container.querySelectorAll(".smart-dot");
-        dots.forEach((d,i)=>d.classList.toggle("active", i===idx));
-      }, 60);
-    }, {passive:true});
+  if(track){
+    track.scrollLeft = 0; // siempre arranca en la primera
+    if(cards.length > 1){
+      let scrollTimer = null;
+      track.addEventListener("scroll", ()=>{
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(()=>{
+          const idx = Math.round(track.scrollLeft / track.clientWidth);
+          const dots = container.querySelectorAll(".smart-dot");
+          dots.forEach((d,i)=>d.classList.toggle("active", i===idx));
+        }, 60);
+      }, {passive:true});
+    }
   }
 }
 
@@ -1735,7 +1740,6 @@ function renderHomeCarousel(){
 function renderFinanceCarousel(){
   const d = monthData(financeMonth);
   const gp = globalPending();
-  const limitAmount = budgetLimitFor(d.worked);
   const cards = [];
 
   cards.push({
@@ -1760,24 +1764,9 @@ function renderFinanceCarousel(){
     });
   }
 
-  if(limitAmount > 0){
-    const pct = Math.round(d.spent / limitAmount * 100);
-    const remaining = limitAmount - d.spent;
-    cards.push({
-      color: d.spent > limitAmount ? "red" : pct >= 80 ? "amber" : "green",
-      icon:"coins",
-      kicker:`Tope de gastos · ${getBudget().mode==="manual"?"Manual":"Auto 30%"}`,
-      title:`${money(d.spent)} de ${money(limitAmount)}`,
-      sub: remaining >= 0
-        ? `Disponible ${money(remaining)}`
-        : `Excedido por ${money(-remaining)}`,
-      action:"edit-budget"
-    });
-  }
-
   if(gp.topClient){
     cards.push({
-      color:"blue",
+      color:"amber",
       icon:"map",
       kicker:"Mayor deudor",
       title:esc(gp.topClient.name),
@@ -1787,7 +1776,7 @@ function renderFinanceCarousel(){
     });
   }
 
-  buildCarousel("smartFinanceCarousel", cards.slice(0,4));
+  buildCarousel("smartFinanceCarousel", cards.slice(0,3));
 }
 
 /* CALENDARIO */
@@ -2783,7 +2772,7 @@ function closeConfirm(){
 
 function backup(){
   const data = {
-    version: 6,
+    version: 7,
     exportedAt: new Date().toISOString(),
     user: "YERSON PÉREZ",
     works: getDB("works"),

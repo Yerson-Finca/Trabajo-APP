@@ -546,9 +546,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 }
 .cat-chip .emoji{font-size:13px;line-height:1}
 .cat-chip.active{background:var(--blue);color:white;border-color:var(--blue)}
-.cat-chip.add-new{
-  border-style:dashed;color:var(--blue);background:#f4f8ff;
-}
+.cat-chip.add-new{border-style:dashed;color:var(--blue);background:#f4f8ff}
 
 /* Gestor gastos */
 .expense-filters{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
@@ -570,6 +568,54 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   font-size:11px;color:var(--muted);font-weight:700;margin-bottom:10px;
 }
 .expense-summary strong{color:var(--navy);font-size:13px}
+
+/* Resumen por lugar (corregido dos columnas) */
+.place-row{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:11px 0;border-bottom:1px solid var(--border);
+}
+.place-row:last-child{border-bottom:0}
+.place-name{font-weight:800;font-size:13px;overflow-wrap:anywhere}
+.place-meta{color:var(--muted);font-size:11px;margin-top:2px}
+.place-amount{
+  font-weight:800;font-variant-numeric:tabular-nums;
+  text-align:right;font-size:13px;flex-shrink:0;
+}
+.place-pending{color:var(--red);font-size:10px;font-weight:700;margin-top:2px}
+
+/* Resumen inteligente */
+.smart-summary{
+  background:linear-gradient(125deg,#eef5ff,#e2edff);
+  border:1px solid #cfe0ff;
+  border-radius:18px;
+  padding:14px 16px;
+  margin-bottom:13px;
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  font-size:12.5px;
+  color:#1b3b6f;
+  font-weight:600;
+  line-height:1.45;
+}
+.smart-summary .smart-ico{
+  width:30px;height:30px;border-radius:10px;
+  background:#0866ed;color:white;
+  display:grid;place-items:center;flex-shrink:0;
+}
+.smart-summary strong{color:var(--navy)}
+
+/* Sugerencia de categoría */
+.cat-suggest{
+  margin-top:6px;
+  font-size:11px;
+  color:var(--blue);
+  font-weight:700;
+  display:none;
+  align-items:center;
+  gap:5px;
+}
+.cat-suggest.show{display:flex}
 
 @media(max-width:380px){
   .shell{padding:0 12px}
@@ -618,6 +664,7 @@ style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
 <symbol id="i-map" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
 <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3zM19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14z"/></symbol>
 </defs>
 </svg>
 
@@ -634,6 +681,7 @@ style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
 <main>
 
 <section id="home" class="screen active">
+  <div id="smartSummaryHome"></div>
   <div id="nextJob"></div>
 
   <div class="eyebrow">
@@ -753,6 +801,7 @@ style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
     </div>
   </div>
 
+  <div id="smartSummaryFinance"></div>
   <div id="budgetPanel"></div>
   <div id="pendingHero"></div>
   <div id="financeHero"></div>
@@ -825,7 +874,7 @@ style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
 
   <div class="eyebrow">
     <svg class="icon sm"><use href="#i-coins"/></svg>
-    Presupuesto mensual
+    Tope de gastos
   </div>
   <div class="panel" id="budgetSettings"></div>
 
@@ -886,9 +935,9 @@ style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
     <svg class="icon"><use href="#i-receipt"/></svg>
     Registrar gasto
   </button>
-  <button class="btn" data-action="goto-budget">
+  <button class="btn" data-action="edit-budget">
     <svg class="icon"><use href="#i-coins"/></svg>
-    Presupuesto
+    Tope de gastos
   </button>
 </div>
 
@@ -905,8 +954,11 @@ style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
   <form id="workForm">
     <label class="form-field">
       Lugar / finca
-      <input id="wLocation" required maxlength="180" placeholder="Nombre del lugar">
+      <input id="wLocation" required maxlength="180" placeholder="Nombre del lugar" list="locationList">
+      <datalist id="locationList"></datalist>
     </label>
+
+    <div id="locationSuggest" class="muted tiny" style="margin:-6px 0 10px 2px;display:none"></div>
 
     <div class="form-box">
       <div class="row">
@@ -963,8 +1015,9 @@ style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
     </label>
     <label class="form-field">
       Descripción
-      <input id="eDesc" required placeholder="Ej: Transporte">
+      <input id="eDesc" required placeholder="Ej: Gasolina moto">
     </label>
+    <div id="catSuggest" class="cat-suggest"></div>
     <label class="form-field">
       Monto (COP)
       <input type="number" id="eAmount" min="0" step="1" required>
@@ -1162,6 +1215,181 @@ const workPaid = w =>
   (w.payments||[]).reduce((s,p) => s + Math.max(0,num(p.amount)), 0);
 const workPending = w => Math.max(0, workTotal(w) - workPaid(w));
 
+/* ============================================================
+   CATEGORÍAS UNIFICADAS (14 BASE CON ICONO)
+   ============================================================ */
+const DEFAULT_CATS = [
+  { name:"Ganadería", icon:"🐄" },
+  { name:"Cultivos", icon:"🌱" },
+  { name:"Insumos", icon:"🌾" },
+  { name:"Peones", icon:"👷" },
+  { name:"Herramientas", icon:"🛠️" },
+  { name:"Transporte", icon:"🚜" },
+  { name:"Comida", icon:"🍽️" },
+  { name:"Hogar", icon:"🏠" },
+  { name:"Salud", icon:"💊" },
+  { name:"Salidas", icon:"🎉" },
+  { name:"Ropa", icon:"👕" },
+  { name:"Familia", icon:"👨‍👩‍👧" },
+  { name:"Educación", icon:"📚" },
+  { name:"Otros", icon:"🏷️" }
+];
+
+/* Catálogo extra opcional (no activo por defecto, sin duplicar base) */
+const EXTRA_CATALOG = [
+  { name:"Combustible", icon:"⛽" },
+  { name:"Semillas", icon:"🫘" },
+  { name:"Fertilizantes", icon:"🧪" },
+  { name:"Sanidad animal", icon:"💉" },
+  { name:"Alimento animal", icon:"🌿" },
+  { name:"Arriendo", icon:"🏡" },
+  { name:"Deudas", icon:"💳" },
+  { name:"Ahorro", icon:"💰" },
+  { name:"Impuestos", icon:"🧾" }
+];
+
+/* Remapeo de categorías viejas a las nuevas */
+const CAT_MIGRATION = {
+  "Insumos agrícolas":"Insumos",
+  "Semillas":"Cultivos",
+  "Fertilizantes":"Cultivos",
+  "Sanidad animal":"Ganadería",
+  "Alimento animal":"Ganadería",
+  "Combustible":"Transporte",
+  "Maquinaria":"Herramientas",
+  "Mantenimiento":"Herramientas",
+  "Ocio":"Salidas",
+  "Calzado":"Ropa",
+  "Familia":"Familia",
+  "Educación":"Educación"
+};
+
+const ICON_CHOICES = [
+  "🐄","🌱","🌾","🧪","🫘","💉","🌿","🪵","⚙️","🛠️","👷","🚜",
+  "⛽","🏡","🔧","🍽️","🏠","💊","👨‍👩‍👧","👕","🎉","📚","💳",
+  "💰","🧾","🏷️","📦","🧰","🚚","🌧️","☀️","🔥","🚿","📱","🧹"
+];
+
+/* Sugerencia automática de categoría por palabras clave */
+const KEYWORD_SUGGESTIONS = [
+  { keys:["vacuna","sal ","pasto","toro","vaca","ganado","ordeñ","leche","ceba"], cat:"Ganadería" },
+  { keys:["semilla","abono","veneno","fumig","cosecha","siembra","planta","fertiliz"], cat:"Cultivos" },
+  { keys:["peon","jornal","ayudante","cuadrilla","trabajador"], cat:"Peones" },
+  { keys:["guadaña","machete","repuesto","motosierra","herramienta","martillo","palín","azadón","bomba"], cat:"Herramientas" },
+  { keys:["gasolina","flete","pasaje","bus","moto","transporte","acpm","diesel","viaje"], cat:"Transporte" },
+  { keys:["almuerzo","tienda","mercado","comida","desayuno","café","refrigerio"], cat:"Comida" },
+  { keys:["arriendo","luz","agua","servicio","casa","hogar","reparaci"], cat:"Hogar" },
+  { keys:["droga","medicina","cita","médic","farmacia","salud","pastilla"], cat:"Salud" },
+  { keys:["paseo","salida","restaurante","cine","fiesta","evento","compartir"], cat:"Salidas" },
+  { keys:["ropa","camisa","pantal","bota","zapato","impermeable","sombrero"], cat:"Ropa" },
+  { keys:["hijo","niño","pañal","regalo","familia","pareja"], cat:"Familia" },
+  { keys:["colegio","matrícula","útiles","cuaderno","pensión","uniforme","curso","escuela"], cat:"Educación" }
+];
+
+function getExpenseCats(){
+  const stored = getObj("expenseCats_v2", null);
+  if(Array.isArray(stored) && stored.length){
+    return stored.map(c =>
+      typeof c === "string" ? { name:c, icon:"🏷️" } : c
+    );
+  }
+  return clone(DEFAULT_CATS);
+}
+function setExpenseCats(list){ setObj("expenseCats_v2", list); }
+function catByName(name){
+  return getExpenseCats().find(c => c.name === name) || { name, icon:"🏷️" };
+}
+
+function migrateCategories(){
+  const works = getDB("works");
+  const expenses = getDB("expenses");
+  let changedExp = false;
+  expenses.forEach(e=>{
+    const old = e.category || "Otros";
+    const mapped = CAT_MIGRATION[old] || old;
+    const active = getExpenseCats().map(c=>c.name);
+    const finalCat = active.includes(mapped) ? mapped : "Otros";
+    if(finalCat !== e.category){ e.category = finalCat; changedExp = true; }
+  });
+  if(changedExp) setDB("expenses", expenses);
+
+  // Migrar cats viejas al formato nuevo
+  const oldCats = getObj("expenseCats", null);
+  if(Array.isArray(oldCats) && !getObj("expenseCats_v2", null)){
+    const mapped = oldCats.map(c=>{
+      const name = typeof c === "string" ? c : c.name;
+      const icon = typeof c === "string" ? "🏷️" : c.icon;
+      const newName = CAT_MIGRATION[name] || name;
+      const def = DEFAULT_CATS.find(d=>d.name===newName);
+      return def ? clone(def) : { name:newName, icon };
+    });
+    const seen = new Set();
+    const unique = mapped.filter(c=>{
+      if(seen.has(c.name)) return false;
+      seen.add(c.name); return true;
+    });
+    setExpenseCats(unique);
+    localStorage.removeItem("expenseCats");
+  }
+}
+
+/* Tope de gastos */
+const DEFAULT_BUDGET_PCT = 0.30;
+
+function getBudget(){
+  const b = getObj("expenseBudget_v2", null);
+  if(b && typeof b === "object"){
+    return {
+      mode: b.mode === "manual" ? "manual" : "auto",
+      amount: Math.max(0, Number(b.amount) || 0)
+    };
+  }
+  // Migrar formato viejo {amount, auto}
+  const old = getObj("expenseBudget", null);
+  if(old && typeof old === "object"){
+    return {
+      mode: old.auto || !old.amount ? "auto" : "manual",
+      amount: Math.max(0, Number(old.amount)||0)
+    };
+  }
+  return { mode:"auto", amount:0 };
+}
+function setBudget(b){ setObj("expenseBudget_v2", b); }
+function budgetLimitFor(monthWorked){
+  const b = getBudget();
+  if(b.mode === "manual" && b.amount > 0) return b.amount;
+  return Math.round(Math.max(0, monthWorked) * DEFAULT_BUDGET_PCT);
+}
+
+/* Sugerencia de categoría */
+function suggestCategory(desc){
+  const s = (desc||"").toLowerCase();
+  if(s.length < 3) return null;
+  for(const rule of KEYWORD_SUGGESTIONS){
+    if(rule.keys.some(k => s.includes(k))) return rule.cat;
+  }
+  return null;
+}
+
+/* ============================================================ */
+
+let calendarMonth = today.slice(0,7);
+let summaryMonth = today.slice(0,7);
+let financeMonth = today.slice(0,7);
+let chartSelectedMonth = null;
+
+let filter = "all";
+let sortBy = "recent";
+let selectedDates = new Set();
+let openWorks = new Set();
+let editingId = null;
+let activities = [];
+let payments = [];
+
+let expPeriod = "month";
+let expCatFilter = "all";
+let expSearch = "";
+
 function migrateOld(){
   const works = getDB("works");
   let changed = false;
@@ -1183,108 +1411,6 @@ function migrateOld(){
   });
   if(changed) setDB("works", works);
 }
-
-/* ============================================================
-   CATÁLOGO AMPLIO DE CATEGORÍAS CON ICONO
-   ============================================================ */
-const DEFAULT_CATS = [
-  // Ganadería y cultivos
-  { name:"Ganadería", icon:"🐄" },
-  { name:"Cultivos", icon:"🌱" },
-  { name:"Insumos", icon:"🌾" },
-  { name:"Herramientas", icon:"🛠️" },
-  { name:"Peones", icon:"👷" },
-  { name:"Transporte", icon:"🚜" },
-  { name:"Comida", icon:"🍽️" },
-  { name:"Otros", icon:"🏷️" }
-];
-
-const CATALOG = [
-  // Agro
-  { name:"Ganadería", icon:"🐄" },
-  { name:"Cultivos", icon:"🌱" },
-  { name:"Insumos agrícolas", icon:"🌾" },
-  { name:"Fertilizantes", icon:"🧪" },
-  { name:"Semillas", icon:"🫘" },
-  { name:"Sanidad animal", icon:"💉" },
-  { name:"Alimento animal", icon:"🌿" },
-  { name:"Cercas", icon:"🪵" },
-  { name:"Maquinaria", icon:"⚙️" },
-  // Operativas
-  { name:"Herramientas", icon:"🛠️" },
-  { name:"Peones", icon:"👷" },
-  { name:"Transporte", icon:"🚜" },
-  { name:"Combustible", icon:"⛽" },
-  { name:"Arriendo", icon:"🏡" },
-  { name:"Mantenimiento", icon:"🔧" },
-  // Personales
-  { name:"Comida", icon:"🍽️" },
-  { name:"Hogar", icon:"🏠" },
-  { name:"Salud", icon:"💊" },
-  { name:"Familia", icon:"👨‍👩‍👧" },
-  { name:"Ropa", icon:"👕" },
-  { name:"Ocio", icon:"🎉" },
-  { name:"Educación", icon:"📚" },
-  // Financieras
-  { name:"Deudas", icon:"💳" },
-  { name:"Ahorro", icon:"💰" },
-  { name:"Impuestos", icon:"🧾" },
-  { name:"Otros", icon:"🏷️" }
-];
-
-const ICON_CHOICES = [
-  "🐄","🌱","🌾","🧪","🫘","💉","🌿","🪵","⚙️","🛠️","👷","🚜",
-  "⛽","🏡","🔧","🍽️","🏠","💊","👨‍👩‍👧","👕","🎉","📚","💳",
-  "💰","🧾","🏷️","📦","🧰","🚚","🌧️","☀️","🔥","🚿","📱","🧹"
-];
-
-/* Categorías activas */
-function getExpenseCats(){
-  const stored = getObj("expenseCats", null);
-  if(Array.isArray(stored) && stored.length){
-    return stored.map(c =>
-      typeof c === "string" ? { name:c, icon:"🏷️" } : c
-    );
-  }
-  return clone(DEFAULT_CATS);
-}
-function setExpenseCats(list){
-  setObj("expenseCats", list);
-}
-function catByName(name){
-  return getExpenseCats().find(c => c.name === name) ||
-         { name, icon:"🏷️" };
-}
-
-/* Presupuesto */
-function getBudget(){
-  const b = getObj("expenseBudget", null);
-  if(b && typeof b.amount === "number") return b;
-  return { amount:0, auto:false };
-}
-function setBudget(b){
-  setObj("expenseBudget", b);
-}
-
-const EXPENSE_CATS = () => getExpenseCats().map(c=>c.name);
-
-let calendarMonth = today.slice(0,7);
-let summaryMonth = today.slice(0,7);
-let financeMonth = today.slice(0,7);
-let chartSelectedMonth = null;
-
-let filter = "all";
-let sortBy = "recent";
-let selectedDates = new Set();
-let openWorks = new Set();
-let editingId = null;
-let activities = [];
-let payments = [];
-
-/* Estado gestor de gastos */
-let expPeriod = "month"; // month | 30d | year | all
-let expCatFilter = "all";
-let expSearch = "";
 
 function toast(message){
   const el = $("#toast");
@@ -1392,7 +1518,12 @@ function globalPending(){
   Object.entries(byClient).forEach(([name,amt])=>{
     if(amt > topAmount){ topAmount = amt; topClient = {name, amt}; }
   });
-  return { total, count, oldestDays, topClient };
+
+  const priority = oldestDays > 30 ? "alta" : oldestDays > 15 ? "media" : "baja";
+  const priorityLabel = priority === "alta" ? "Prioridad alta"
+    : priority === "media" ? "Prioridad media" : "Al día";
+
+  return { total, count, oldestDays, topClient, priority, priorityLabel };
 }
 
 function trendText(current, previous){
@@ -1406,6 +1537,54 @@ function trendText(current, previous){
   }
   const pct = Math.round(Math.abs(diff) / Math.abs(previous) * 100);
   return `${diff >= 0 ? "▲" : "▼"} ${pct}% vs mes ant.`;
+}
+
+/* ===== RESUMEN INTELIGENTE ===== */
+function renderSmartSummary(){
+  const d = monthData(financeMonth);
+  const gp = globalPending();
+  const budgetAmount = budgetLimitFor(d.worked);
+  const monthLabel = monthName(financeMonth);
+
+  let text = "";
+  if(d.worked === 0 && d.spent === 0 && gp.total === 0){
+    text = `<strong>${esc(monthLabel)}:</strong> sin movimientos todavía. Registra un trabajo o un gasto para empezar.`;
+  }else{
+    const parts = [];
+    parts.push(`Trabajaste <strong>${money(d.worked)}</strong>`);
+    if(d.paidShare >= d.worked && d.worked > 0)
+      parts.push("y lo tienes todo cobrado");
+    else if(d.paidShare > 0)
+      parts.push(`cobraste <strong>${money(d.paidShare)}</strong>`);
+
+    if(d.spent === 0) parts.push("sin gastos este mes");
+    else parts.push(`gastaste <strong>${money(d.spent)}</strong>`);
+
+    text = `<strong>${esc(monthLabel)}:</strong> ${parts.join(", ")}.`;
+
+    if(gp.total > 0){
+      text += ` Te deben <strong>${money(gp.total)}</strong> de ${gp.count} ${gp.count===1?"trabajo":"trabajos"}.`;
+    }
+
+    if(budgetAmount > 0 && d.spent > budgetAmount){
+      text += ` Ojo: superaste el tope de gastos por ${money(d.spent-budgetAmount)}.`;
+    }else if(budgetAmount > 0 && d.spent / budgetAmount >= 0.8){
+      text += ` Vas en ${Math.round(d.spent/budgetAmount*100)}% del tope de gastos.`;
+    }else if(d.worked > 0 && d.spent === 0){
+      text += " Buen mes: no has gastado nada.";
+    }
+  }
+
+  const html = `
+    <div class="smart-summary">
+      <div class="smart-ico">${ic("spark","sm")}</div>
+      <div>${text}</div>
+    </div>`;
+
+  const home = $("#smartSummaryHome");
+  const fin = $("#smartSummaryFinance");
+  if(home) home.innerHTML = html;
+  if(fin) fin.innerHTML = html;
 }
 
 function renderCalendar(){
@@ -1436,6 +1615,7 @@ function renderCalendar(){
 }
 
 function renderHome(){
+  renderSmartSummary();
   const works = getDB("works").filter(w=>w.confirmed);
   const upcoming = works.flatMap(w =>
     uniqueDates(w).filter(d=>d>=today).map(d=>({w,d}))
@@ -1642,7 +1822,7 @@ function renderWorks(){
     x.classList.toggle("active", x.dataset.filter===filter));
 }
 
-/* ===== GASTOS: filtros y período ===== */
+/* ===== FILTRO DE GASTOS ===== */
 function filterExpenses(list){
   let out = list.slice();
   if(expCatFilter !== "all")
@@ -1664,7 +1844,6 @@ function filterExpenses(list){
   }else if(expPeriod === "year"){
     out = out.filter(e => e.date.startsWith(financeMonth.slice(0,4)));
   }
-  // "all" no filtra
 
   out.sort((a,b)=> b.date.localeCompare(a.date));
   return out;
@@ -1672,16 +1851,15 @@ function filterExpenses(list){
 
 /* ===== FINANZAS ===== */
 function renderFinance(){
+  renderSmartSummary();
   $("#financeMonth").textContent = monthName(financeMonth);
   const d = monthData(financeMonth);
   const prev = monthData(moveMonth(financeMonth,-1));
 
-  /* Presupuesto */
-  const budget = getBudget();
-  let budgetAmount = budget.amount;
-  if(budget.auto && budgetAmount <= 0){
-    budgetAmount = Math.round(prev.worked * 0.7);
-  }
+  /* Tope de gastos */
+  const b = getBudget();
+  const budgetAmount = budgetLimitFor(d.worked);
+
   if(budgetAmount > 0){
     const pct = Math.min(120, Math.round(d.spent / budgetAmount * 100));
     const remaining = budgetAmount - d.spent;
@@ -1691,14 +1869,13 @@ function renderFinance(){
       ? Number(today.slice(8,10)) : daysInMonth;
     const daysLeft = Math.max(1, daysInMonth - dayOfMonth + 1);
     const dailyLeft = Math.max(0, remaining) / daysLeft;
-
-    const cls = d.spent > budgetAmount ? "over"
-      : pct >= 80 ? "near" : "";
+    const cls = d.spent > budgetAmount ? "over" : pct >= 80 ? "near" : "";
+    const modeLabel = b.mode === "manual" ? "Manual" : "Auto 30%";
 
     $("#budgetPanel").innerHTML = `
       <div class="budget-panel ${cls}">
         <div class="budget-top">
-          <span>Presupuesto de gastos · ${esc(monthShort(financeMonth))}</span>
+          <span>${ic("coins","sm")} Tope de gastos · ${esc(modeLabel)}</span>
           <span>${pct}%</span>
         </div>
         <div class="budget-amounts">
@@ -1712,11 +1889,10 @@ function renderFinance(){
           <span>${remaining>=0
             ? `Disponible: ${money(remaining)}`
             : `Excedido por ${money(-remaining)}`}</span>
-          <span>${remaining>=0
-            ? `${money(dailyLeft)}/día` : `Ajusta el tope`}</span>
+          <span>${remaining>=0 ? `${money(dailyLeft)}/día` : `Ajusta el tope`}</span>
         </div>
         <div class="budget-actions">
-          <button class="btn" data-action="edit-budget">${ic("edit","sm")} Ajustar</button>
+          <button class="btn" data-action="edit-budget">${ic("edit","sm")} Cambiar tope</button>
           <button class="btn" data-action="goto-budget">${ic("settings","sm")} En Ajustes</button>
         </div>
       </div>`;
@@ -1725,10 +1901,10 @@ function renderFinance(){
       <div class="panel" style="padding:14px 16px">
         <div class="row">
           <div>
-            <strong style="font-size:13px">Sin presupuesto definido</strong>
-            <div class="muted tiny">Define un tope mensual para controlar tus gastos.</div>
+            <strong style="font-size:13px">Sin tope de gastos</strong>
+            <div class="muted tiny">Usa el 30% automático de lo trabajado o define un monto manual.</div>
           </div>
-          <button class="btn ghost" data-action="edit-budget">${ic("plus","sm")} Definir</button>
+          <button class="btn ghost" data-action="edit-budget">${ic("plus","sm")} Configurar</button>
         </div>
       </div>`;
   }
@@ -1739,6 +1915,7 @@ function renderFinance(){
     <div class="pending-hero">
       <div class="pending-hero-top">
         <div class="pending-hero-label">${ic("clock","sm")} Saldo pendiente por cobrar</div>
+        <span class="tiny" style="opacity:.85">${esc(gp.priorityLabel)}</span>
       </div>
       <div class="pending-hero-amount">${money(gp.total)}</div>
       <div class="pending-hero-grid">
@@ -1758,7 +1935,7 @@ function renderFinance(){
       ${gp.count > 0 ? `
         <div class="pending-hero-actions">
           <button class="btn" data-action="goto-pending">${ic("work","sm")} Ver por cobrar</button>
-          <button class="btn" data-action="share-pending">${ic("share","sm")} Compartir saldo</button>
+          <button class="btn" data-action="share-pending">${ic("share","sm")} Mensaje de cobro</button>
         </div>` : ""}
     </div>`;
 
@@ -1848,7 +2025,7 @@ function renderFinance(){
       <span>Trabajado <strong>${money(activeData.income)}</strong> · Gastos <strong>${money(activeData.expense)}</strong></span>
     </div>`;
 
-  /* Gastos por categoría (clickeable) */
+  /* Gastos por categoría */
   const catTotals = {};
   d.expenses.forEach(e=>{
     const c = e.category || "Otros";
@@ -1875,7 +2052,7 @@ function renderFinance(){
       </div>`;
   }).join("") : '<div class="empty-state">Sin gastos este mes</div>';
 
-  /* Lugares */
+  /* Resumen por lugar */
   const places = {};
   getDB("works").filter(w=>w.confirmed).forEach(w=>{
     const name = w.location || "Sin nombre";
@@ -1910,7 +2087,6 @@ function renderFinance(){
   renderExpenseManager();
 }
 
-/* ===== GESTOR DE GASTOS ===== */
 function renderExpenseManager(){
   const allExpenses = getDB("expenses");
   const filtered = filterExpenses(allExpenses);
@@ -1984,51 +2160,56 @@ function renderExpenseManager(){
   $("#expenseManager").innerHTML = html;
 }
 
-/* ===== SETTINGS: presupuesto y categorías ===== */
+/* ===== AJUSTES: TOPE Y CATEGORÍAS ===== */
 function renderBudgetSettings(){
   const b = getBudget();
   const month = today.slice(0,7);
   const d = monthData(month);
+  const autoLimit = Math.round(d.worked * DEFAULT_BUDGET_PCT);
 
   $("#budgetSettings").innerHTML = `
-    <div class="row" style="margin-bottom:10px">
-      <div>
-        <strong style="font-size:13px">Tope mensual</strong>
-        <div class="muted tiny">Se compara con los gastos del mes seleccionado en Finanzas.</div>
+    <p class="muted tiny" style="margin-top:0">
+      El tope se compara con los gastos del mes que selecciones en Finanzas.
+      En modo automático se calcula como el <strong>30%</strong> de lo trabajado en ese mes.
+    </p>
+
+    <div class="cat-chips" style="margin-bottom:12px">
+      <button class="cat-chip ${b.mode==="auto"?"active":""}"
+        data-action="budget-mode" data-mode="auto">Automático (30%)</button>
+      <button class="cat-chip ${b.mode==="manual"?"active":""}"
+        data-action="budget-mode" data-mode="manual">Manual</button>
+    </div>
+
+    ${b.mode === "manual" ? `
+      <label class="form-field">
+        Monto del tope (COP)
+        <input type="number" min="0" step="1" id="budgetInput"
+          value="${b.amount||""}" placeholder="Ej: 300000">
+      </label>
+      <button class="btn primary block" data-action="save-budget">
+        ${ic("check","sm")} Guardar tope manual
+      </button>
+    ` : `
+      <div class="summary-line">
+        <span>Trabajado este mes</span>
+        <strong>${money(d.worked)}</strong>
       </div>
-    </div>
-
-    <label class="form-field">
-      Presupuesto mensual (COP)
-      <input type="number" min="0" step="1" id="budgetInput"
-        value="${b.amount||""}" placeholder="Ej: 500000">
-    </label>
-
-    <label class="switch-label">
-      <input type="checkbox" id="budgetAuto" ${b.auto?"checked":""}>
-      Sugerir automáticamente (70% de lo trabajado el mes anterior)
-    </label>
-
-    <div class="actions" style="margin-top:6px">
-      <button class="btn primary" data-action="save-budget">${ic("check","sm")} Guardar</button>
-      <button class="btn ghost" data-action="clear-budget">${ic("trash","sm")} Quitar</button>
-    </div>
-
-    <p class="muted tiny" style="margin:12px 0 0">
-      Gasto actual del mes: <strong>${money(d.spent)}</strong>
-      ${b.amount>0 ? `· Presupuesto: <strong>${money(b.amount)}</strong>` : ""}
-    </p>`;
-
-  const input = $("#budgetInput");
-  if(input && b.auto && !b.amount){
-    input.placeholder = "Automático (70% mes anterior)";
-  }
+      <div class="summary-line">
+        <span>Tope automático (30%)</span>
+        <strong class="green">${money(autoLimit)}</strong>
+      </div>
+      <div class="summary-line">
+        <span>Gastado este mes</span>
+        <strong class="${d.spent>autoLimit?"red":""}">${money(d.spent)}</strong>
+      </div>
+    `}
+  `;
 }
 
 function renderCatSettings(){
   const cats = getExpenseCats();
   const activeNames = new Set(cats.map(c=>c.name));
-  const available = CATALOG.filter(c=>!activeNames.has(c.name));
+  const available = EXTRA_CATALOG.filter(c=>!activeNames.has(c.name));
 
   $("#catSettings").innerHTML = `
     <p class="muted tiny" style="margin-top:0">
@@ -2046,7 +2227,7 @@ function renderCatSettings(){
     <div class="divider"></div>
 
     <div class="row" style="margin-bottom:8px">
-      <strong style="font-size:12px">Agregar del catálogo</strong>
+      <strong style="font-size:12px">Agregar del catálogo extra</strong>
       <button class="btn ghost" data-action="new-cat">
         ${ic("plus","sm")} Nueva
       </button>
@@ -2060,7 +2241,7 @@ function renderCatSettings(){
           </button>
         `).join("")}
       </div>
-    ` : '<div class="muted tiny">Ya tienes todas las categorías del catálogo activas.</div>'}
+    ` : '<div class="muted tiny">Ya tienes todas las categorías extra activas.</div>'}
 
     <div class="divider"></div>
 
@@ -2085,11 +2266,11 @@ function openCatModal(){
 function renderExpenseCats(active){
   const selected = active || "Otros";
   const cats = getExpenseCats();
-  if(!cats.some(c=>c.name===selected)) selected = "Otros";
-  $("#eCat").value = selected;
+  if(!cats.some(c=>c.name===selected)) active = "Otros";
+  $("#eCat").value = active;
 
   $("#eCatChips").innerHTML = cats.map(c=>`
-    <button type="button" class="cat-chip ${c.name===selected?"active":""}"
+    <button type="button" class="cat-chip ${c.name===active?"active":""}"
       data-action="pick-cat" data-cat="${esc(c.name)}">
       <span class="emoji">${c.icon}</span>${esc(c.name)}
     </button>
@@ -2103,6 +2284,40 @@ function renderExpenseCats(active){
 function newActivity(dates=[]){
   return { id: uid("act"), description:"", rate:0, dates:[...dates] };
 }
+
+/* Autocompletar lugar */
+function fillLocationList(){
+  const works = getDB("works");
+  const locations = [...new Set(works.map(w=>w.location).filter(Boolean))];
+  const dl = $("#locationList");
+  if(dl){
+    dl.innerHTML = locations.map(l=>`<option value="${esc(l)}"></option>`).join("");
+  }
+}
+
+function suggestFromLocation(){
+  const val = $("#wLocation").value.trim().toLowerCase();
+  const box = $("#locationSuggest");
+  if(val.length < 2){ box.style.display = "none"; return; }
+
+  const works = getDB("works");
+  const match = works.slice().reverse().find(w =>
+    (w.location||"").toLowerCase().includes(val) ||
+    val.includes((w.location||"").toLowerCase()));
+
+  if(!match || String(match.id) === String(editingId)){
+    box.style.display = "none"; return;
+  }
+
+  box.style.display = "block";
+  box.innerHTML = `Último trabajo en <strong>${esc(match.location)}</strong>:
+    ${(match.activities||[]).map(a=>`${esc(a.description)} (${money(a.rate)}/día)`).join(", ")}.
+    <button type="button" class="btn ghost" style="margin-top:6px;min-height:30px;padding:4px 9px;font-size:11px"
+      data-action="apply-location-template" data-id="${esc(match.id)}">
+      Copiar actividades
+    </button>`;
+}
+
 function openWork(id=null,preDates=[]){
   const work = getDB("works").find(w=>String(w.id)===String(id));
   editingId = work ? String(work.id) : null;
@@ -2111,6 +2326,8 @@ function openWork(id=null,preDates=[]){
   $("#wLocation").value = work?.location || "";
   $("#wConfirmed").checked = work ? work.confirmed!==false : true;
   $("#workModalTitle").textContent = work ? "Editar trabajo" : "Nuevo trabajo";
+  $("#locationSuggest").style.display = "none";
+  fillLocationList();
   renderWorkForm();
   openOverlay("work");
 }
@@ -2257,6 +2474,7 @@ function openExpense(id=null){
   $("#eDate").value = e?.date || today;
   $("#eDesc").value = e?.description || "";
   $("#eAmount").value = e?.amount ?? "";
+  $("#catSuggest").classList.remove("show");
   renderExpenseCats(e?.category || "Otros");
   $("#expenseTitle").textContent = e ? "Editar gasto" : "Registrar gasto";
   openOverlay("expense");
@@ -2414,7 +2632,7 @@ function closeConfirm(){
 
 function backup(){
   const data = {
-    version: 3,
+    version: 4,
     exportedAt: new Date().toISOString(),
     user: "YERSON PÉREZ",
     works: getDB("works"),
@@ -2460,8 +2678,6 @@ async function restore(file){
 
     const oldWorks = getDB("works");
     const oldExpenses = getDB("expenses");
-    const oldCats = getExpenseCats();
-    const oldBudget = getBudget();
 
     if(!setDB("works", data.works) || !setDB("expenses", data.expenses)){
       setDB("works", oldWorks);
@@ -2473,6 +2689,7 @@ async function restore(file){
       setBudget(data.expenseBudget);
 
     migrateOld();
+    migrateCategories();
     refresh();
     toast("Respaldo restaurado");
   }catch(e){
@@ -2506,12 +2723,10 @@ function renderSettingsInfo(){
 function exportCSV(){
   const allExpenses = getDB("expenses");
   const filtered = filterExpenses(allExpenses);
-
   const rows = [["Tipo","Fecha","Categoría","Descripción","Monto"]];
   filtered.forEach(e=>{
     rows.push(["Gasto", e.date, e.category||"Otros", e.description, -num(e.amount)]);
   });
-
   if(expPeriod === "month"){
     const works = getDB("works").filter(w=>{
       const dates = uniqueDates(w);
@@ -2524,12 +2739,10 @@ function exportCSV(){
       rows.push(["Trabajo", dates[0]||"", "Ingreso", w.location, monthTotal]);
     });
   }
-
   const csv = rows.map(r=>r.map(v=>{
     const s = String(v ?? "");
     return /[",\n]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s;
   }).join(",")).join("\n");
-
   const blob = new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -2570,12 +2783,14 @@ async function sharePending(){
     `Total: ${money(gp.total)}\n` +
     `Trabajos pendientes: ${gp.count}\n` +
     (gp.topClient ? `Mayor deudor: ${gp.topClient.name} (${money(gp.topClient.amt)})\n` : "") +
-    (gp.oldestDays>0 ? `Más antiguo: hace ${gp.oldestDays} días` : "");
+    (gp.oldestDays>0 ? `Más antiguo: hace ${gp.oldestDays} días\n` : "") +
+    `Prioridad: ${gp.priorityLabel}\n\n` +
+    `Hola, te recuerdo el saldo pendiente. ¡Gracias!`;
   if(navigator.share){
     try{ await navigator.share({title:"Saldo pendiente", text}); }catch{}
   }else if(navigator.clipboard){
     await navigator.clipboard.writeText(text);
-    toast("Saldo copiado al portapapeles");
+    toast("Mensaje de cobro copiado");
   }
 }
 
@@ -2600,13 +2815,9 @@ async function handleAction(button){
       haptic(6);
       break;
     }
-    case "close-fab":
-      closeFabMenu();
-      break;
-    case "new-work":
-      closeFabMenu(); openWork(); break;
-    case "new-expense":
-      closeFabMenu(); openExpense(); break;
+    case "close-fab": closeFabMenu(); break;
+    case "new-work": closeFabMenu(); openWork(); break;
+    case "new-expense": closeFabMenu(); openExpense(); break;
     case "goto-budget":
       closeFabMenu();
       showTab("settings");
@@ -2633,15 +2844,13 @@ async function handleAction(button){
       break;
     }
     case "new-cat":
-      openCatModal();
-      break;
     case "new-cat-inline":
       openCatModal();
       break;
 
     case "add-cat":{
       const name = button.dataset.cat;
-      const fromCatalog = CATALOG.find(c=>c.name===name);
+      const fromCatalog = EXTRA_CATALOG.find(c=>c.name===name);
       if(!fromCatalog) break;
       const cats = getExpenseCats();
       if(cats.some(c=>c.name===name)){ toast("Ya está activa"); break; }
@@ -2673,7 +2882,7 @@ async function handleAction(button){
     case "restore-cats":{
       askConfirm({
         title:"¿Restaurar categorías?",
-        text:"Se restaurarán las categorías base. Las personalizadas se quitarán (los gastos pasan a Otros).",
+        text:"Se restaurarán las 14 categorías base. Las personalizadas se quitarán (los gastos pasan a Otros).",
         confirmLabel:"Restaurar",
         onConfirm(){
           setExpenseCats(clone(DEFAULT_CATS));
@@ -2685,35 +2894,43 @@ async function handleAction(button){
       break;
     }
 
+    case "budget-mode":{
+      const mode = button.dataset.mode;
+      const b = getBudget();
+      setBudget({ mode, amount: mode==="manual" ? (b.amount||0) : 0 });
+      renderBudgetSettings();
+      renderFinance();
+      haptic(6);
+      break;
+    }
     case "save-budget":{
-      const amount = Math.max(0, Number($("#budgetInput").value) || 0);
-      const auto = $("#budgetAuto").checked;
-      setBudget({amount, auto});
+      const amount = Math.max(0, Number($("#budgetInput")?.value) || 0);
+      if(amount <= 0){ toast("Ingresa un monto válido"); break; }
+      setBudget({ mode:"manual", amount });
       renderBudgetSettings();
       renderFinance();
       haptic(12);
-      toast("Presupuesto guardado");
-      break;
-    }
-    case "clear-budget":{
-      setBudget({amount:0, auto:false});
-      renderBudgetSettings();
-      renderFinance();
-      toast("Presupuesto eliminado");
+      toast("Tope manual guardado");
       break;
     }
     case "edit-budget":{
       const b = getBudget();
       const {value} = await askInput({
-        title:"Presupuesto mensual",
-        label:"Tope de gastos (COP)",
-        defaultValue: b.amount || ""
+        title:"Tope de gastos",
+        label:"Monto manual (vacío o 0 = usar 30% automático)",
+        defaultValue: b.mode === "manual" ? b.amount : ""
       });
       if(!Number.isFinite(value)) break;
-      setBudget({amount: Math.max(0, value), auto: b.auto});
-      renderFinance();
+      if(value <= 0){
+        setBudget({ mode:"auto", amount:0 });
+        toast("Usando 30% automático");
+      }else{
+        setBudget({ mode:"manual", amount: Math.round(value) });
+        toast("Tope manual actualizado");
+      }
       renderBudgetSettings();
-      toast("Presupuesto actualizado");
+      renderFinance();
+      haptic(12);
       break;
     }
 
@@ -2724,8 +2941,7 @@ async function handleAction(button){
       break;
     }
     case "filter-cat":{
-      const cat = button.dataset.cat;
-      expCatFilter = cat;
+      expCatFilter = button.dataset.cat;
       renderExpenseManager();
       haptic(5);
       break;
@@ -2763,6 +2979,21 @@ async function handleAction(button){
     case "edit-from-day":
       closeOverlay("day"); openWork(id); break;
     case "edit-expense": openExpense(id); break;
+
+    case "apply-location-template":{
+      const tpl = getDB("works").find(w=>String(w.id)===String(id));
+      if(!tpl) break;
+      const copyActs = clone(tpl.activities||[]).map(a=>({
+        ...a,
+        id: uid("act"),
+        dates: []
+      }));
+      activities = copyActs.length ? copyActs : activities;
+      renderWorkForm();
+      toast("Actividades copiadas. Asigna fechas nuevas.");
+      haptic(8);
+      break;
+    }
 
     case "confirm":
       if(work){
@@ -2962,14 +3193,14 @@ async function handleAction(button){
     case "wipe":
       askConfirm({
         title:"¿Borrar todos los datos?",
-        text:"Se eliminarán todos los trabajos, gastos y respaldos locales.",
+        text:"Se eliminarán todos los trabajos, gastos, categorías y configuración local.",
         confirmLabel:"Borrar todo",
         onConfirm(){
           localStorage.removeItem("works");
           localStorage.removeItem("expenses");
           localStorage.removeItem("lastBackupAt");
-          localStorage.removeItem("expenseCats");
-          localStorage.removeItem("expenseBudget");
+          localStorage.removeItem("expenseCats_v2");
+          localStorage.removeItem("expenseBudget_v2");
           refresh(); renderSettingsInfo(); haptic(20);
           toast("Datos eliminados");
         }
@@ -3007,6 +3238,7 @@ document.addEventListener("click",e=>{
 
 document.addEventListener("input",e=>{
   if(e.target.id === "workSearch"){ renderWorks(); return; }
+  if(e.target.id === "wLocation"){ suggestFromLocation(); return; }
   if(e.target.id === "expenseSearch"){
     expSearch = e.target.value;
     renderExpenseManager();
@@ -3014,6 +3246,20 @@ document.addEventListener("input",e=>{
     if(inp){ inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
     return;
   }
+  if(e.target.id === "eDesc"){
+    const sug = suggestCategory(e.target.value);
+    const box = $("#catSuggest");
+    if(sug){
+      box.innerHTML = `${ic("spark","sm")} Sugerencia: <strong>${esc(sug)}</strong> — toca para aplicar`;
+      box.classList.add("show");
+      box.dataset.suggestion = sug;
+    }else{
+      box.classList.remove("show");
+      box.dataset.suggestion = "";
+    }
+    return;
+  }
+
   const field = e.target.dataset.afield;
   if(!field || field==="newdate" || field==="rangeFrom" || field==="rangeTo") return;
   const box = e.target.closest("[data-act]");
@@ -3021,6 +3267,13 @@ document.addEventListener("input",e=>{
   if(a){
     a[field] = field==="rate" ? Math.max(0,Number(e.target.value)||0) : e.target.value;
     renderTotals();
+  }
+});
+
+document.addEventListener("click", e=>{
+  if(e.target.closest("#catSuggest")){
+    const sug = $("#catSuggest").dataset.suggestion;
+    if(sug){ renderExpenseCats(sug); haptic(6); }
   }
 });
 
@@ -3048,7 +3301,6 @@ document.addEventListener("keydown", e=>{
   }
 });
 
-/* Header compacto */
 window.addEventListener("scroll", ()=>{
   const y = window.scrollY;
   const header = $("#topHeader");
@@ -3070,6 +3322,7 @@ function refresh(){
 
 $("#dateLabel").textContent = formatDate(today);
 migrateOld();
+migrateCategories();
 refresh();
 
 if("serviceWorker" in navigator){

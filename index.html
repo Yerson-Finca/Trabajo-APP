@@ -26,19 +26,23 @@
   --amber:#d88616;
   --amber-dark:#a05a00;
   --shadow:0 8px 25px rgba(27,50,90,.065);
+  --shadow-lg:0 18px 45px rgba(16,33,61,.16);
   --radius:19px;
+  --radius-sm:12px;
   --nav-bg:#fffffff0;
+  --ease:cubic-bezier(.22,.61,.36,1);
 }
 *{box-sizing:border-box}
-html{scroll-padding-bottom:140px}
+html{scroll-padding-bottom:160px}
 body{
   margin:0;
   background:var(--bg);
   color:var(--navy);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  padding-bottom:145px;
+  padding-bottom:165px;
   -webkit-font-smoothing:antialiased;
   overscroll-behavior-y:contain;
+  -webkit-tap-highlight-color:transparent;
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
@@ -47,6 +51,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   outline-offset:2px;
 }
 .shell{max-width:760px;margin:auto;padding:0 16px}
+
+/* HEADER STICKY COMPACTO */
 .top{
   position:sticky;
   top:0;
@@ -60,15 +66,25 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   gap:10px;
   padding:16px 0;
   margin-bottom:6px;
+  transition:padding .25s var(--ease);
 }
+.top.compact{padding:8px 0}
 .brand small{
   display:block;
   color:var(--blue);
   font-size:10px;
   letter-spacing:1.6px;
   font-weight:800;
+  transition:opacity .2s var(--ease), height .2s var(--ease);
 }
-.brand h1{font-size:23px;margin:5px 0;letter-spacing:-.7px}
+.top.compact .brand small{opacity:0;height:0;overflow:hidden}
+.brand h1{
+  font-size:23px;
+  margin:5px 0;
+  letter-spacing:-.7px;
+  transition:font-size .25s var(--ease), margin .25s var(--ease);
+}
+.top.compact .brand h1{font-size:18px;margin:0}
 .date-pill{
   display:flex;
   align-items:center;
@@ -81,7 +97,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   font-weight:700;
   color:var(--muted);
   white-space:nowrap;
+  transition:transform .2s var(--ease);
 }
+.top.compact .date-pill{padding:6px 9px;font-size:10px}
+
 .icon{
   width:19px;
   height:19px;
@@ -95,9 +114,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 .icon.sm{width:15px;height:15px}
 .icon.lg{width:26px;height:26px}
 .screen{display:none}
-.screen.active{display:block;animation:fade .2s ease}
-@keyframes fade{
-  from{opacity:.4;transform:translateY(5px)}
+.screen.active{display:block;animation:fadeUp .26s var(--ease)}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(8px)}
   to{opacity:1;transform:none}
 }
 .eyebrow{
@@ -118,6 +137,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   box-shadow:var(--shadow);
   padding:17px;
   margin-bottom:13px;
+  transition:box-shadow .25s var(--ease), transform .2s var(--ease);
 }
 .hero{
   background:linear-gradient(125deg,#0866ed,#003fa5);
@@ -125,6 +145,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   border-radius:22px;
   padding:23px;
   box-shadow:0 12px 28px #0866ed30;
+  animation:fadeUp .35s var(--ease);
 }
 .hero-label{
   display:flex;
@@ -134,7 +155,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   font-size:11px;
   letter-spacing:1px;
   font-weight:800;
-  opacity:.85;
+  opacity:.92;
 }
 .hero h2{font-size:25px;margin:17px 0;overflow-wrap:anywhere}
 .hero-bottom{
@@ -146,7 +167,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   gap:10px;
   font-size:13px;
 }
-.hero-bottom strong{font-size:21px}
+.hero-bottom strong{font-size:21px;font-variant-numeric:tabular-nums}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .stats{
   display:grid;
@@ -159,7 +180,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   border:1px solid var(--border);
   border-radius:17px;
   min-width:0;
+  transition:transform .18s var(--ease), box-shadow .18s var(--ease);
 }
+.stat:active{transform:scale(.985)}
 .stat-label{
   display:flex;
   align-items:center;
@@ -174,14 +197,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   font-size:clamp(16px,4vw,23px);
   letter-spacing:-.5px;
   overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
 }
-.stat.hero-stat{
-  grid-column:span 2;
-  background:linear-gradient(125deg,#0866ed,#003fa5);
-  color:white;
-  border:0;
-}
-.stat.hero-stat .stat-label{color:#ffffffcc}
 .green{color:var(--green)!important}
 .red{color:var(--red)!important}
 .amber{color:var(--amber)!important}
@@ -196,14 +213,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 }
 .icon-btn{
   border:0;
-  width:35px;
-  height:35px;
-  border-radius:10px;
+  width:44px;
+  height:44px;
+  border-radius:12px;
   background:#edf3ff;
   color:var(--blue);
   display:grid;
   place-items:center;
+  transition:transform .12s var(--ease), background .15s var(--ease);
 }
+.icon-btn:active{transform:scale(.92);background:#dce9ff}
 .week-grid,.days-grid{
   display:grid;
   grid-template-columns:repeat(7,minmax(0,1fr));
@@ -223,9 +242,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   font-size:13px;
   font-weight:700;
   color:var(--navy);
-  transition:transform .1s ease;
+  transition:transform .12s var(--ease), background .15s var(--ease);
 }
-.day:active:not(.empty){transform:scale(.92)}
+.day:active:not(.empty){transform:scale(.9)}
 .day.empty{visibility:hidden}
 .day.today{outline:2px solid var(--blue);outline-offset:-2px}
 .day.paid{background:#ddf6e8;color:#087748}
@@ -233,7 +252,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 .day.pending{background:#ffe0e4;color:#b42b3d}
 .day.scheduled{background:#e2edff;color:#165ac0}
 .day.unconfirmed{background:#e8eaf0;color:#59617b}
-.day.selected{background:var(--blue);color:white}
+.day.selected{background:var(--blue);color:white;transform:scale(1.04)}
 .day-count{
   position:absolute;
   top:2px;
@@ -246,19 +265,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   padding:0 3px;
   line-height:1.3;
 }
-.legend{
-  display:flex;
-  flex-wrap:wrap;
-  gap:13px;
-  margin-top:17px;
-}
-.legend span{
-  display:flex;
-  align-items:center;
-  gap:5px;
-  font-size:10px;
-  color:var(--muted);
-}
+.legend{display:flex;flex-wrap:wrap;gap:13px;margin-top:17px}
+.legend span{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted)}
 .dot{height:8px;width:8px;border-radius:50%;background:#8aa9d7}
 .dot.paid{background:var(--green)}
 .dot.partial{background:var(--amber)}
@@ -276,9 +284,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   font-size:12px;
   font-weight:750;
   min-height:40px;
-  transition:transform .1s ease, filter .15s ease;
+  transition:transform .12s var(--ease), filter .15s var(--ease), background .2s var(--ease);
 }
-.btn:active{transform:scale(.97)}
+.btn:active{transform:scale(.96)}
 .btn.primary{background:var(--blue);color:white}
 .btn.ghost{background:#edf3fc;color:#1857b0}
 .btn.success{background:#e4f8ec;color:#08794b}
@@ -287,12 +295,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 .btn.outline{background:var(--card);border:1px solid var(--border)}
 .btn.block{width:100%}
 
-/* TARJETAS DESPLEGABLES */
+/* TARJETAS DESPLEGABLES CON ANIMACIÓN SUAVE */
 .work-card{
   padding:0;
   overflow:hidden;
   border-left:4px solid var(--blue);
-  transition:box-shadow .2s ease, transform .15s ease;
+  transition:box-shadow .25s var(--ease), transform .18s var(--ease), border-color .2s var(--ease);
 }
 .work-card:active{transform:scale(.995)}
 .work-card.unconfirmed{border-left-color:#98a3b2}
@@ -300,10 +308,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 .work-card.paid{border-left-color:var(--green)}
 .work-card.pending{border-left-color:var(--red)}
 .work-summary{
-  padding:15px 17px;
+  padding:16px 18px;
   cursor:pointer;
   user-select:none;
-  transition:background .15s ease;
+  transition:background .15s var(--ease);
 }
 .work-summary:active{background:#f7f9fd}
 .work-summary-top{
@@ -314,8 +322,23 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 }
 .work-summary h3{margin:0;font-size:16px;font-weight:800;overflow-wrap:anywhere}
 .work-price-col{text-align:right;flex-shrink:0}
-.work-price-col strong{display:block;font-size:16px;font-variant-numeric:tabular-nums}
-.work-status-note{font-size:11px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.work-price-col strong{
+  display:block;
+  font-size:18px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.3px;
+}
+.work-status-line{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:5px;
+  margin-top:4px;
+  font-size:11px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
 .badge{
   display:inline-block;
   padding:2px 6px;
@@ -349,27 +372,32 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   padding-left:8px;
 }
 .work-card.open .work-toggle .chev{transform:rotate(180deg)}
-.chev{transition:transform .2s ease}
-.work-quick-bar{
-  display:flex;
-  gap:6px;
-  padding:8px 17px 13px;
-  background:#f8fafe;
-  border-top:1px solid var(--border);
+.chev{transition:transform .3s var(--ease)}
+
+/* Drawer con animación fluida usando grid */
+.work-drawer-wrap{
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .28s var(--ease);
 }
-.work-quick-bar .btn{
-  flex:1;
-  min-height:34px;
-  padding:7px 10px;
-  font-size:11.5px;
+.work-card.open .work-drawer-wrap{
+  grid-template-rows:1fr;
+}
+.work-drawer-inner{
+  overflow:hidden;
 }
 .work-drawer{
-  display:none;
-  padding:14px 17px 17px;
+  padding:14px 18px 18px;
   background:#f8fafe;
   border-top:1px solid var(--border);
+  opacity:0;
+  transform:translateY(-4px);
+  transition:opacity .25s var(--ease), transform .25s var(--ease);
 }
-.work-card.open .work-drawer{display:block}
+.work-card.open .work-drawer{
+  opacity:1;
+  transform:none;
+}
 .drawer-label{
   font-size:10px;
   font-weight:800;
@@ -400,6 +428,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 .summary-line strong{font-size:13px;font-variant-numeric:tabular-nums}
 .actions{display:flex;flex-wrap:wrap;gap:7px}
 .actions .btn{flex:1;min-width:74px}
+.actions .btn.delete-zone{
+  flex:0 0 auto;
+  min-width:44px;
+  background:#fff5f6;
+  color:#c23a49;
+}
 
 .search{
   display:flex;
@@ -411,6 +445,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   border-radius:14px;
   margin-bottom:14px;
   box-shadow:var(--shadow);
+  transition:box-shadow .2s var(--ease), border-color .2s var(--ease);
+}
+.search:focus-within{
+  border-color:#9cc2ff;
+  box-shadow:0 0 0 3px #0866ed1f;
 }
 .search input{
   width:100%;
@@ -450,7 +489,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   font-weight:700;
   color:var(--muted);
   scroll-snap-align:start;
+  transition:background .18s var(--ease), color .18s var(--ease), transform .12s var(--ease);
 }
+.filter:active{transform:scale(.95)}
 .filter.active{background:var(--navy);color:var(--card);border-color:var(--navy)}
 .sort-select{
   border:1px solid var(--border);
@@ -467,7 +508,38 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   font-weight:700;
   margin:0 4px 10px;
 }
-.empty-cta{display:flex;gap:8px;justify-content:center;margin-top:12px}
+
+/* ESTADO VACÍO PRO */
+.empty-state{
+  text-align:center;
+  padding:34px 18px;
+  color:var(--muted);
+  font-size:13px;
+  animation:fadeUp .3s var(--ease);
+}
+.empty-state .empty-icon{
+  width:56px;
+  height:56px;
+  margin:0 auto 14px;
+  border-radius:18px;
+  background:#edf3ff;
+  color:var(--blue);
+  display:grid;
+  place-items:center;
+}
+.empty-state strong{
+  display:block;
+  font-size:16px;
+  color:var(--navy);
+  margin-bottom:6px;
+}
+.empty-cta{
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  margin-top:16px;
+  flex-wrap:wrap;
+}
 
 /* NAV INFERIOR */
 .bottom-nav{
@@ -502,7 +574,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   font-size:10px;
   font-weight:700;
   min-width:52px;
+  transition:color .2s var(--ease), transform .12s var(--ease);
 }
+.nav-link:active{transform:scale(.92)}
 .nav-link.active{color:var(--blue)}
 .fab{
   width:58px;
@@ -515,26 +589,38 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   place-items:center;
   margin-top:-34px;
   box-shadow:0 6px 16px #0066ee44;
-  transition:transform .12s ease;
+  transition:transform .18s var(--ease), box-shadow .2s var(--ease);
 }
-.fab:active{transform:scale(.93)}
+.fab:active{transform:scale(.9)}
+.fab.rotated{transform:rotate(45deg)}
+.fab.rotated:active{transform:rotate(45deg) scale(.9)}
 .fab-menu{
   position:fixed;
   z-index:28;
   width:210px;
-  bottom:98px;
+  bottom:102px;
   left:50%;
-  transform:translateX(-50%);
-  display:none;
+  transform:translateX(-50%) translateY(8px) scale(.94);
+  transform-origin:bottom center;
+  opacity:0;
+  pointer-events:none;
+  display:flex;
   flex-direction:column;
   gap:8px;
+  transition:opacity .2s var(--ease), transform .22s var(--ease);
 }
-.fab-menu.show{display:flex}
+.fab-menu.show{
+  opacity:1;
+  transform:translateX(-50%) translateY(0) scale(1);
+  pointer-events:auto;
+}
 .fab-menu button{
   background:var(--card);
   color:var(--navy);
-  box-shadow:0 8px 25px #25395833;
+  box-shadow:0 10px 28px #25395833;
 }
+
+/* OVERLAYS Y BOTTOM-SHEETS */
 .overlay{
   display:none;
   position:fixed;
@@ -546,7 +632,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   backdrop-filter:blur(4px);
   -webkit-backdrop-filter:blur(4px);
 }
-.overlay.open{display:flex}
+.overlay.open{
+  display:flex;
+  animation:overlayIn .2s var(--ease);
+}
+@keyframes overlayIn{from{opacity:0}to{opacity:1}}
 .dialog{
   width:min(100%,560px);
   margin:auto;
@@ -556,10 +646,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   border-radius:23px;
   background:var(--card);
   box-shadow:0 30px 80px #0003;
-  animation:dialogIn .18s ease;
+  animation:dialogIn .24s var(--ease);
 }
 @keyframes dialogIn{
-  from{opacity:0;transform:translateY(10px) scale(.98)}
+  from{opacity:0;transform:translateY(14px) scale(.97)}
   to{opacity:1;transform:none}
 }
 .dialog-header{
@@ -585,6 +675,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   padding:12px;
   font-size:15px;
   color:var(--navy);
+  transition:border-color .18s var(--ease), box-shadow .18s var(--ease);
+}
+.form-field input:focus,.form-field select:focus{
+  outline:0;
+  border-color:#9cc2ff;
+  box-shadow:0 0 0 3px #0866ed1f;
 }
 .form-box{
   background:#f7f9fd;
@@ -600,26 +696,51 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   border-radius:12px;
   padding:12px;
   margin:10px 0;
+  animation:fadeUp .2s var(--ease);
 }
-.empty-state{
-  text-align:center;
-  padding:25px 12px;
-  color:var(--muted);
-  font-size:13px;
+
+/* BOTTOM SHEET PROPIO */
+.sheet-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:80;
+  background:#0a1935a3;
+  align-items:flex-end;
+  justify-content:center;
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
 }
-.empty-state strong{
-  display:block;
-  font-size:15px;
-  color:var(--navy);
-  margin-bottom:6px;
+.sheet-overlay.open{display:flex;animation:overlayIn .2s var(--ease)}
+.sheet{
+  width:min(100%,560px);
+  background:var(--card);
+  border-radius:24px 24px 0 0;
+  padding:22px 20px calc(22px + env(safe-area-inset-bottom));
+  box-shadow:0 -20px 60px #0003;
+  animation:sheetIn .28s var(--ease);
 }
+@keyframes sheetIn{
+  from{transform:translateY(100%)}
+  to{transform:translateY(0)}
+}
+.sheet-handle{
+  width:42px;height:4px;border-radius:4px;
+  background:#dbe4f0;margin:0 auto 16px;
+}
+.sheet h3{margin:0 0 6px;font-size:18px}
+.sheet p{margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.45}
+.sheet-actions{display:flex;gap:8px}
+.sheet-actions .btn{flex:1;min-height:44px}
+
 .toast{
   display:none;
   position:fixed;
   z-index:100;
-  bottom:125px;
+  bottom:135px;
   left:50%;
-  transform:translateX(-50%);
+  transform:translateX(-50%) translateY(8px);
+  opacity:0;
   background:var(--navy);
   color:var(--card);
   border-radius:12px;
@@ -628,8 +749,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   text-align:center;
   max-width:90%;
   box-shadow:0 8px 25px #0003;
+  transition:opacity .22s var(--ease), transform .22s var(--ease);
 }
-.toast.show{display:block;animation:fade .2s ease}
+.toast.show{
+  display:block;
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+  animation:fadeUp .22s var(--ease);
+}
 .tiny{font-size:11px}
 .switch-label{
   display:flex;
@@ -649,9 +776,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   padding:6px 9px;
   font-size:11px;
   font-weight:700;
+  transition:transform .12s var(--ease), background .15s var(--ease);
 }
+.date-chip:active{transform:scale(.94);background:#d6e7ff}
 
-/* ===== FINANZAS v3 ===== */
+/* ===== FINANZAS ===== */
 .fin-hero{
   background:linear-gradient(125deg,#0866ed,#003fa5);
   color:white;
@@ -659,246 +788,164 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   padding:20px;
   box-shadow:0 12px 28px #0866ed30;
   margin-bottom:13px;
+  animation:fadeUp .32s var(--ease);
 }
 .fin-hero.negative{
   background:linear-gradient(125deg,#dd4352,#9e1f2e);
   box-shadow:0 12px 28px #dd435230;
 }
-.fin-hero-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
+.fin-hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .fin-hero-label{
-  display:flex;
-  align-items:center;
-  gap:7px;
-  text-transform:uppercase;
-  font-size:11px;
-  letter-spacing:1px;
-  font-weight:800;
-  opacity:.85;
+  display:flex;align-items:center;gap:7px;
+  text-transform:uppercase;font-size:11px;letter-spacing:1px;
+  font-weight:800;opacity:.92;
 }
 .fin-hero-amount{
-  font-size:32px;
-  font-weight:800;
-  letter-spacing:-1px;
-  margin-top:10px;
+  font-size:32px;font-weight:800;letter-spacing:-1px;margin-top:10px;
   font-variant-numeric:tabular-nums;
 }
-.fin-hero-delta{
-  margin-top:6px;
-  font-size:12px;
-  font-weight:700;
-  opacity:.9;
-}
+.fin-hero-delta{margin-top:6px;font-size:12px;font-weight:700;opacity:.92}
 .fin-hero-footer{
   border-top:1px solid #ffffff40;
-  margin-top:15px;
-  padding-top:13px;
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  font-size:12px;
+  margin-top:15px;padding-top:13px;
+  display:flex;justify-content:space-between;gap:10px;font-size:12px;
 }
 .fin-hero-footer strong{font-size:15px;font-variant-numeric:tabular-nums}
 .fin-alert{
-  background:#ffe9ec;
-  color:#b92b3d;
-  border:1px solid #ffd2d8;
-  border-radius:12px;
-  padding:10px 12px;
-  font-size:12px;
-  font-weight:700;
-  display:flex;
-  gap:8px;
-  align-items:center;
-  margin-bottom:13px;
+  background:#ffe9ec;color:#b92b3d;border:1px solid #ffd2d8;
+  border-radius:12px;padding:10px 12px;font-size:12px;font-weight:700;
+  display:flex;gap:8px;align-items:center;margin-bottom:13px;
+  animation:fadeUp .25s var(--ease);
 }
 
-/* Tarjeta Saldo Pendiente Total */
 .pending-hero{
   background:linear-gradient(125deg,#1b2a47,#0d1a30);
-  color:white;
-  border-radius:22px;
-  padding:20px;
-  box-shadow:0 12px 28px #10213d30;
-  margin-bottom:13px;
-  position:relative;
-  overflow:hidden;
+  color:white;border-radius:22px;padding:20px;
+  box-shadow:0 12px 28px #10213d30;margin-bottom:13px;
+  position:relative;overflow:hidden;
+  animation:fadeUp .35s var(--ease);
 }
 .pending-hero::after{
-  content:"";
-  position:absolute;
-  right:-40px;
-  top:-40px;
-  width:150px;
-  height:150px;
-  border-radius:50%;
-  background:#dd435226;
-  pointer-events:none;
+  content:"";position:absolute;right:-40px;top:-40px;
+  width:150px;height:150px;border-radius:50%;
+  background:#dd435226;pointer-events:none;
 }
-.pending-hero-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
+.pending-hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pending-hero-label{
-  display:flex;
-  align-items:center;
-  gap:7px;
-  text-transform:uppercase;
-  font-size:11px;
-  letter-spacing:1px;
-  font-weight:800;
-  opacity:.85;
+  display:flex;align-items:center;gap:7px;
+  text-transform:uppercase;font-size:11px;letter-spacing:1px;
+  font-weight:800;opacity:.92;
 }
 .pending-hero-amount{
-  font-size:30px;
-  font-weight:800;
-  letter-spacing:-1px;
-  margin-top:10px;
-  font-variant-numeric:tabular-nums;
-  color:#ffb3bc;
+  font-size:30px;font-weight:800;letter-spacing:-1px;margin-top:10px;
+  font-variant-numeric:tabular-nums;color:#ffb3bc;
 }
 .pending-hero-grid{
-  border-top:1px solid #ffffff26;
-  margin-top:15px;
-  padding-top:13px;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
+  border-top:1px solid #ffffff26;margin-top:15px;padding-top:13px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
 }
-.pending-stat{
-  min-width:0;
-}
+.pending-stat{min-width:0}
 .pending-stat span{
-  display:block;
-  font-size:10px;
-  text-transform:uppercase;
-  letter-spacing:.5px;
-  opacity:.7;
-  font-weight:800;
-  margin-bottom:3px;
+  display:block;font-size:10px;text-transform:uppercase;
+  letter-spacing:.5px;opacity:.75;font-weight:800;margin-bottom:3px;
 }
 .pending-stat strong{
-  display:block;
-  font-size:13px;
-  font-variant-numeric:tabular-nums;
+  display:block;font-size:13px;font-variant-numeric:tabular-nums;
   overflow-wrap:anywhere;
 }
-.pending-hero-actions{
-  margin-top:14px;
-  display:flex;
-  gap:8px;
+.pending-stat.clickable strong{
+  text-decoration:underline;
+  text-decoration-color:#ffffff55;
+  text-underline-offset:3px;
 }
+.pending-hero-actions{margin-top:14px;display:flex;gap:8px}
 .pending-hero-actions .btn{
-  flex:1;
-  min-height:36px;
-  background:#ffffff1f;
-  color:white;
-  font-size:11.5px;
+  flex:1;min-height:38px;background:#ffffff1f;color:white;font-size:11.5px;
 }
-.pending-hero-actions .btn:hover{background:#ffffff2e}
+.pending-hero-actions .btn:active{background:#ffffff30}
 
-/* Mini gráfico 6 meses */
+/* Mini gráfico 6 meses interactivo */
 .months-chart{
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-  gap:8px;
-  align-items:end;
-  height:140px;
-  padding:10px 4px 0;
+  display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;
+  height:140px;padding:10px 4px 0;
 }
 .month-col{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:4px;
-  height:100%;
-  justify-content:flex-end;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  height:100%;justify-content:flex-end;cursor:pointer;
+  border:0;background:transparent;padding:0;
+  transition:transform .15s var(--ease);
 }
-.month-bars{
-  display:flex;
-  align-items:flex-end;
-  gap:3px;
-  height:100px;
-}
+.month-col:active{transform:scale(.95)}
+.month-bars{display:flex;align-items:flex-end;gap:3px;height:100px}
 .month-bar{
-  width:12px;
-  border-radius:5px 5px 0 0;
-  min-height:3px;
-  transition:height .3s ease;
+  width:12px;border-radius:5px 5px 0 0;min-height:3px;
+  transition:height .35s var(--ease), opacity .2s var(--ease);
 }
 .month-bar.income{background:var(--green)}
 .month-bar.expense{background:var(--amber)}
 .month-bar.empty{background:#eef2f7}
+.month-col:not(.selected) .month-bar{opacity:.75}
 .month-label{
-  font-size:9px;
-  color:var(--muted);
-  font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:.3px;
+  font-size:9px;color:var(--muted);font-weight:800;
+  text-transform:uppercase;letter-spacing:.3px;
+  padding:2px 5px;border-radius:6px;
+  transition:background .2s var(--ease), color .2s var(--ease);
 }
-.month-current .month-label{color:var(--blue)}
+.month-col.selected .month-label{
+  background:var(--blue);color:white;
+}
 .chart-legend{
-  display:flex;
-  gap:14px;
-  justify-content:center;
-  margin-top:10px;
-  font-size:10px;
-  color:var(--muted);
-  font-weight:700;
+  display:flex;gap:14px;justify-content:center;margin-top:10px;
+  font-size:10px;color:var(--muted);font-weight:700;
 }
 .chart-legend span{display:flex;align-items:center;gap:5px}
 .chart-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .chart-legend .income{background:var(--green)}
 .chart-legend .expense{background:var(--amber)}
+.chart-detail{
+  margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);
+  display:flex;justify-content:space-between;gap:10px;
+  font-size:12px;font-weight:700;color:var(--muted);
+  animation:fadeUp .2s var(--ease);
+}
+.chart-detail strong{color:var(--navy);font-variant-numeric:tabular-nums}
 
 /* Categorías */
 .cat-row{
-  display:grid;
-  grid-template-columns:88px 1fr 92px;
-  align-items:center;
-  gap:8px;
-  margin:11px 0;
-  font-size:11.5px;
-  font-weight:700;
+  display:grid;grid-template-columns:88px 1fr 92px;
+  align-items:center;gap:8px;margin:11px 0;
+  font-size:11.5px;font-weight:700;
 }
 .cat-name{color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cat-track{height:10px;background:#ecf1f8;border-radius:9px;overflow:hidden}
-.cat-fill{height:100%;background:var(--amber);border-radius:9px}
+.cat-fill{
+  height:100%;background:var(--amber);border-radius:9px;
+  transition:width .4s var(--ease);
+}
 .cat-value{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
 .cat-value strong{color:var(--navy)}
 
 /* Lugares */
 .place-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  padding:11px 0;
-  border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:11px 0;border-bottom:1px solid var(--border);
 }
 .place-row:last-child{border-bottom:0}
 .place-name{font-weight:800;font-size:13px;overflow-wrap:anywhere}
 .place-meta{color:var(--muted);font-size:11px;margin-top:2px}
-.place-amount{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;font-size:13px}
+.place-amount{
+  font-weight:800;font-variant-numeric:tabular-nums;text-align:right;font-size:13px;
+}
 .place-pending{color:var(--red);font-size:10px;font-weight:700;margin-top:2px}
 
 /* Selector de categoría en gasto */
 .cat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .cat-chip{
-  border:1px solid var(--border);
-  background:var(--card);
-  color:var(--muted);
-  border-radius:999px;
-  padding:6px 11px;
-  font-size:11px;
-  font-weight:700;
+  border:1px solid var(--border);background:var(--card);color:var(--muted);
+  border-radius:999px;padding:6px 11px;font-size:11px;font-weight:700;
+  transition:background .18s var(--ease), color .18s var(--ease), transform .12s var(--ease);
 }
+.cat-chip:active{transform:scale(.95)}
 .cat-chip.active{background:var(--blue);color:white;border-color:var(--blue)}
 
 @media(max-width:380px){
@@ -955,7 +1002,7 @@ aria-hidden="true">
 
 <div class="shell">
 
-<header class="top">
+<header class="top" id="topHeader">
   <div class="brand">
     <small>GESTIÓN PERSONAL</small>
     <h1>YERSON PÉREZ</h1>
@@ -1085,10 +1132,7 @@ aria-hidden="true">
     </div>
   </div>
 
-  <!-- Saldo pendiente total (sin importar mes) -->
   <div id="pendingHero"></div>
-
-  <!-- Resumen del mes (por fecha de trabajo) -->
   <div id="financeHero"></div>
   <div id="financeAlerts"></div>
   <div class="stats" id="financeStats" style="margin-bottom:13px"></div>
@@ -1183,7 +1227,7 @@ aria-hidden="true">
     </button>
   </div>
 
-  <button class="fab" data-action="fab" aria-label="Agregar">
+  <button class="fab" id="fabBtn" data-action="fab" aria-label="Agregar">
     <svg class="icon lg"><use href="#i-plus"/></svg>
   </button>
 
@@ -1215,7 +1259,7 @@ aria-hidden="true">
 <div class="dialog">
   <div class="dialog-header">
     <h2 id="workModalTitle">Nuevo trabajo</h2>
-    <button class="icon-btn" data-action="close-work">
+    <button class="icon-btn" data-action="close-work" aria-label="Cerrar">
       <svg class="icon"><use href="#i-x"/></svg>
     </button>
   </div>
@@ -1268,7 +1312,7 @@ aria-hidden="true">
 <div class="dialog">
   <div class="dialog-header">
     <h2 id="expenseTitle">Registrar gasto</h2>
-    <button class="icon-btn" data-action="close-expense">
+    <button class="icon-btn" data-action="close-expense" aria-label="Cerrar">
       <svg class="icon"><use href="#i-x"/></svg>
     </button>
   </div>
@@ -1305,7 +1349,7 @@ aria-hidden="true">
 <div class="dialog">
   <div class="dialog-header">
     <h2 id="inputTitle">Monto</h2>
-    <button class="icon-btn" data-action="close-input">
+    <button class="icon-btn" data-action="close-input" aria-label="Cerrar">
       <svg class="icon"><use href="#i-x"/></svg>
     </button>
   </div>
@@ -1339,12 +1383,25 @@ aria-hidden="true">
 <div class="dialog">
   <div class="dialog-header">
     <h2 id="dayTitle"></h2>
-    <button class="icon-btn" data-action="close-day">
+    <button class="icon-btn" data-action="close-day" aria-label="Cerrar">
       <svg class="icon"><use href="#i-x"/></svg>
     </button>
   </div>
   <div id="dayContent"></div>
 </div>
+</div>
+
+<!-- BOTTOM SHEET DE CONFIRMACIÓN -->
+<div class="sheet-overlay" id="confirmSheet">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h3 id="sheetTitle">¿Eliminar?</h3>
+    <p id="sheetText"></p>
+    <div class="sheet-actions">
+      <button class="btn outline" data-action="sheet-cancel" id="sheetCancel">Cancelar</button>
+      <button class="btn danger" data-action="sheet-confirm" id="sheetConfirm">Eliminar</button>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1369,6 +1426,10 @@ const clone = obj =>
   typeof structuredClone === "function"
     ? structuredClone(obj)
     : JSON.parse(JSON.stringify(obj));
+
+function haptic(ms=10){
+  if(navigator.vibrate) navigator.vibrate(ms);
+}
 
 function colombiaToday(){
   return new Intl.DateTimeFormat("en-CA",{
@@ -1486,6 +1547,7 @@ const EXPENSE_CATS = ["Transporte","Comida","Insumos","Herramientas","Otros"];
 let calendarMonth = today.slice(0,7);
 let summaryMonth = today.slice(0,7);
 let financeMonth = today.slice(0,7);
+let chartSelectedMonth = null;
 let filter = "all";
 let sortBy = "recent";
 let selectedDates = new Set();
@@ -1497,23 +1559,27 @@ let payments = [];
 function toast(message){
   const el = $("#toast");
   el.textContent = message;
+  el.classList.remove("show");
+  void el.offsetWidth;
   el.classList.add("show");
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(()=>el.classList.remove("show"), 3000);
+  toast.timer = setTimeout(()=>el.classList.remove("show"), 2800);
 }
 
-function empty(title,text=""){
+function empty(title,text="",cta=""){
   return `<div class="panel empty-state">
-    ${ic("calendar")}
+    <div class="empty-icon">${ic("calendar","lg")}</div>
     <strong>${esc(title)}</strong>
     ${esc(text)}
+    ${cta}
   </div>`;
 }
 
-function stat(label,value,icon,color="",extraClass=""){
-  return `<div class="stat ${extraClass}">
+function stat(label,value,icon,color="",extra=""){
+  return `<div class="stat">
     <div class="stat-label">${ic(icon,"sm")}${esc(label)}</div>
     <strong class="${color}">${esc(value)}</strong>
+    ${extra}
   </div>`;
 }
 
@@ -1525,16 +1591,17 @@ function showTab(name){
   $$(".nav-link").forEach(x =>
     x.classList.toggle("active", x.dataset.tab === name)
   );
-  $("#fabMenu").classList.remove("show");
-  window.scrollTo(0,0);
+  closeFabMenu();
+  window.scrollTo({top:0, behavior:"smooth"});
   refresh();
 }
 
-/* =====================================================
-   LÓGICA FINANCIERA POR FECHA DE TRABAJO (DEVENGADO)
-   - Todo se calcula según las fechas de trabajo (activities.dates)
-   - El pago se distribuye proporcionalmente a los días del trabajo
-   ===================================================== */
+function closeFabMenu(){
+  $("#fabMenu").classList.remove("show");
+  $("#fabBtn").classList.remove("rotated");
+}
+
+/* ===== LÓGICA FINANCIERA POR FECHA DE TRABAJO ===== */
 function daysBetween(a,b){
   const d1 = dateObj(a);
   const d2 = dateObj(b);
@@ -1544,9 +1611,7 @@ function daysBetween(a,b){
 function monthData(month){
   const works = getDB("works").filter(w=>w.confirmed);
   const workDaySet = new Set();
-  let worked = 0;       // devengado del mes (por fechas de trabajo)
-  let paidShare = 0;    // parte ya abonada de lo trabajado en el mes
-  let pending = 0;      // por cobrar de lo trabajado en el mes
+  let worked = 0, paidShare = 0, pending = 0;
 
   works.forEach(w=>{
     const total = workTotal(w);
@@ -1583,7 +1648,6 @@ function monthData(month){
   };
 }
 
-/* Pendiente total global (sin importar mes) */
 function globalPending(){
   const works = getDB("works").filter(w=>w.confirmed);
   let total = 0, count = 0, oldestDays = 0, topClient = null;
@@ -1612,6 +1676,22 @@ function globalPending(){
   });
 
   return {total, count, oldestDays, topClient};
+}
+
+/* Formato de tendencia sin % absurdos */
+function trendText(current, previous, unit="$"){
+  const diff = current - previous;
+  if(previous === 0){
+    if(current === 0) return "";
+    return unit === "%"
+      ? `▲ +100% vs mes ant.`
+      : `▲ +${money(Math.abs(diff))} vs mes ant.`;
+  }
+  if(Math.abs(previous) < 50000){
+    return `${diff >= 0 ? "▲" : "▼"} ${money(Math.abs(diff))} vs mes ant.`;
+  }
+  const pct = Math.round(Math.abs(diff) / Math.abs(previous) * 100);
+  return `${diff >= 0 ? "▲" : "▼"} ${pct}% vs mes ant.`;
 }
 
 function renderCalendar(){
@@ -1671,7 +1751,7 @@ function renderHome(){
     <div class="hero">
       <div class="hero-label">${ic("calendar")} Próximos trabajos</div>
       <h2>Agenda disponible</h2>
-      <p style="font-size:13px;opacity:.85">
+      <p style="font-size:13px;opacity:.9">
         No tienes trabajos confirmados próximos.
       </p>
     </div>`;
@@ -1728,14 +1808,11 @@ function workCard(w){
 
   const payCount = (w.payments||[]).length;
   let badgeText = label;
-  let noteExtra = "";
-
-  if(status === "paid"){
-    badgeText = "Pagado";
-    noteExtra = payCount ? ` · ${payCount} ${payCount===1?"abono":"abonos"}` : "";
+  let extra = "";
+  if(status === "paid" && payCount){
+    extra = `· ${payCount} ${payCount===1?"abono":"abonos"}`;
   }else if(status === "partial"){
-    badgeText = "Abono parcial";
-    noteExtra = ` · Falta ${money(pending)}`;
+    extra = `· Falta ${money(pending)}`;
   }
 
   const quickBar = !isOpen && (!w.confirmed || pending>0) ? `
@@ -1754,14 +1831,16 @@ function workCard(w){
     </div>` : "";
 
   return `<article class="panel work-card ${status} ${isOpen?"open":""}">
-    <div class="work-summary" data-action="toggle-work" data-id="${esc(w.id)}">
+    <div class="work-summary" data-action="toggle-work" data-id="${esc(w.id)}"
+         role="button" aria-expanded="${isOpen}">
       <div class="work-summary-top">
         <h3>${esc(w.location)}</h3>
         <div class="work-price-col">
           <strong>${money(total)}</strong>
-          <span class="work-status-note">
-            <span class="badge ${status}">${esc(badgeText)}</span>${esc(noteExtra)}
-          </span>
+          <div class="work-status-line">
+            <span class="badge ${status}">${esc(badgeText)}</span>
+            ${extra?`<span class="muted">${esc(extra)}</span>`:""}
+          </div>
         </div>
       </div>
       <div class="work-summary-meta">
@@ -1772,51 +1851,55 @@ function workCard(w){
 
     ${quickBar}
 
-    <div class="work-drawer">
-      <div class="drawer-label">Actividades</div>
-      ${(w.activities||[]).map(a=>`
-        <div class="summary-line">
-          <span>${esc(a.description||"Actividad")} (${(a.dates||[]).length} días)</span>
-          <strong>${money(num(a.rate)*(a.dates||[]).length)}</strong>
+    <div class="work-drawer-wrap">
+      <div class="work-drawer-inner">
+        <div class="work-drawer">
+          <div class="drawer-label">Actividades</div>
+          ${(w.activities||[]).map(a=>`
+            <div class="summary-line">
+              <span>${esc(a.description||"Actividad")} (${(a.dates||[]).length} días)</span>
+              <strong>${money(num(a.rate)*(a.dates||[]).length)}</strong>
+            </div>
+          `).join("")}
+
+          <div class="drawer-label">Fechas (${dates.length})</div>
+          <div class="chips">
+            ${dates.map(d=>`<span class="chip">${formatShortDate(d)}</span>`).join("")}
+          </div>
+
+          ${w.confirmed ? `
+            <div class="divider"></div>
+            <div class="summary-line">
+              <span>Abonado</span>
+              <strong class="green">${money(paid)}</strong>
+            </div>
+            <div class="summary-line">
+              <span>Pendiente</span>
+              <strong class="${pending>0?"red":"green"}">${money(pending)}</strong>
+            </div>` : ""}
+
+          <div class="divider"></div>
+
+          <div class="actions">
+            ${!w.confirmed ? `
+              <button class="btn success" data-action="confirm" data-id="${esc(w.id)}">
+                ${ic("check","sm")} Confirmar
+              </button>` : ""}
+            ${w.confirmed && pending>0 ? `
+              <button class="btn warning" data-action="quick-pay" data-id="${esc(w.id)}">
+                ${ic("coins","sm")} Abonar
+              </button>
+              <button class="btn success" data-action="full-pay" data-id="${esc(w.id)}">
+                ${ic("check","sm")} Pagado
+              </button>` : ""}
+            <button class="btn ghost" data-action="edit-work" data-id="${esc(w.id)}">
+              ${ic("edit","sm")} Editar
+            </button>
+            <button class="btn danger delete-zone" data-action="ask-remove-work" data-id="${esc(w.id)}" aria-label="Eliminar">
+              ${ic("trash","sm")}
+            </button>
+          </div>
         </div>
-      `).join("")}
-
-      <div class="drawer-label">Fechas (${dates.length})</div>
-      <div class="chips">
-        ${dates.map(d=>`<span class="chip">${formatShortDate(d)}</span>`).join("")}
-      </div>
-
-      ${w.confirmed ? `
-        <div class="divider"></div>
-        <div class="summary-line">
-          <span>Abonado</span>
-          <strong class="green">${money(paid)}</strong>
-        </div>
-        <div class="summary-line">
-          <span>Pendiente</span>
-          <strong class="${pending>0?"red":"green"}">${money(pending)}</strong>
-        </div>` : ""}
-
-      <div class="divider"></div>
-
-      <div class="actions">
-        ${!w.confirmed ? `
-          <button class="btn success" data-action="confirm" data-id="${esc(w.id)}">
-            ${ic("check","sm")} Confirmar
-          </button>` : ""}
-        ${w.confirmed && pending>0 ? `
-          <button class="btn warning" data-action="quick-pay" data-id="${esc(w.id)}">
-            ${ic("coins","sm")} Abonar
-          </button>
-          <button class="btn success" data-action="full-pay" data-id="${esc(w.id)}">
-            ${ic("check","sm")} Pagado
-          </button>` : ""}
-        <button class="btn ghost" data-action="edit-work" data-id="${esc(w.id)}">
-          ${ic("edit","sm")} Editar
-        </button>
-        <button class="btn danger" data-action="remove-work" data-id="${esc(w.id)}" aria-label="Eliminar">
-          ${ic("trash","sm")}
-        </button>
       </div>
     </div>
   </article>`;
@@ -1850,32 +1933,30 @@ function renderWorks(){
 
   const count = works.length;
 
-  $("#worksList").innerHTML = `
-    <div class="result-count">${count} ${count===1?"trabajo":"trabajos"}</div>
-    ${count
-      ? works.map(workCard).join("")
-      : `<div class="panel empty-state">
-          <strong>Sin resultados</strong>
-          Cambia el filtro o crea un trabajo.
-          <div class="empty-cta">
-            <button class="btn ghost" data-action="clear-filters">Limpiar filtros</button>
-          </div>
-        </div>`}
-  `;
+  $("#worksList").innerHTML = count
+    ? `<div class="result-count">${count} ${count===1?"trabajo":"trabajos"}</div>
+       ${works.map(workCard).join("")}`
+    : empty(
+        "Sin resultados",
+        "No hay trabajos con este filtro o búsqueda.",
+        `<div class="empty-cta">
+           <button class="btn ghost" data-action="clear-filters">Limpiar filtros</button>
+           <button class="btn primary" data-action="new-work">${ic("plus","sm")} Nuevo trabajo</button>
+         </div>`
+      );
 
   $$(".filter").forEach(x=>
     x.classList.toggle("active", x.dataset.filter===filter)
   );
 }
 
-/* ========== FINANZAS v3 ========== */
+/* ===== FINANZAS ===== */
 function renderFinance(){
   $("#financeMonth").textContent = monthName(financeMonth);
   const d = monthData(financeMonth);
-  const prevMonth = moveMonth(financeMonth,-1);
-  const prev = monthData(prevMonth);
+  const prev = monthData(moveMonth(financeMonth,-1));
 
-  /* --- Tarjeta Saldo Pendiente Total (sin importar mes) --- */
+  /* Tarjeta Saldo Pendiente Total */
   const gp = globalPending();
   $("#pendingHero").innerHTML = `
     <div class="pending-hero">
@@ -1892,7 +1973,7 @@ function renderFinance(){
           <span>Más antiguo</span>
           <strong>${gp.oldestDays > 0 ? gp.oldestDays + " días" : "—"}</strong>
         </div>
-        <div class="pending-stat">
+        <div class="pending-stat clickable" data-action="goto-pending" role="button">
           <span>Mayor deudor</span>
           <strong>${gp.topClient ? esc(gp.topClient.name) : "—"}</strong>
         </div>
@@ -1908,26 +1989,19 @@ function renderFinance(){
         </div>` : ""}
     </div>`;
 
-  /* --- Hero En mano del mes --- */
+  /* Hero Balance neto */
   const net = d.paidShare - d.spent;
   const prevNet = prev.paidShare - prev.spent;
-
-  let deltaText = "Sin datos del mes anterior";
-  if(prevNet !== 0){
-    const deltaPct = Math.round((net - prevNet) / Math.abs(prevNet) * 100);
-    deltaText = `${deltaPct >= 0 ? "▲" : "▼"} ${Math.abs(deltaPct)}% vs mes anterior`;
-  }else if(net !== 0){
-    deltaText = "Mes anterior sin movimiento";
-  }
+  const netTrend = trendText(net, prevNet);
 
   $("#financeHero").innerHTML = `
     <div class="fin-hero ${net<0?"negative":""}">
       <div class="fin-hero-top">
-        <div class="fin-hero-label">${ic("wallet","sm")} En mano este mes</div>
-        <span class="muted tiny" style="color:#ffffffcc">${esc(monthName(financeMonth))}</span>
+        <div class="fin-hero-label">${ic("wallet","sm")} Balance neto del mes</div>
+        <span class="tiny" style="color:#ffffffd9">${esc(monthName(financeMonth))}</span>
       </div>
       <div class="fin-hero-amount">${money(net)}</div>
-      <div class="fin-hero-delta">${esc(deltaText)}</div>
+      ${netTrend ? `<div class="fin-hero-delta">${esc(netTrend)}</div>` : ""}
       <div class="fin-hero-footer">
         <span>Trabajado <strong>${money(d.worked)}</strong></span>
         <span>Abonado <strong>${money(d.paidShare)}</strong></span>
@@ -1940,30 +2014,19 @@ function renderFinance(){
       Este mes has gastado más de lo que llevas cobrado de lo trabajado.
     </div>` : "";
 
-  const deltaWorked = prev.worked > 0
-    ? Math.round((d.worked - prev.worked) / prev.worked * 100)
-    : null;
-  const deltaSpent = prev.spent > 0
-    ? Math.round((d.spent - prev.spent) / prev.spent * 100)
-    : null;
-
-  const workedDeltaHtml = deltaWorked !== null
-    ? `<div class="muted tiny">${deltaWorked>=0?"▲":"▼"} ${Math.abs(deltaWorked)}% vs mes ant.</div>`
-    : "";
-  const spentDeltaHtml = deltaSpent !== null
-    ? `<div class="muted tiny">${deltaSpent>=0?"▲":"▼"} ${Math.abs(deltaSpent)}% vs mes ant.</div>`
-    : "";
+  const workedTrend = trendText(d.worked, prev.worked);
+  const spentTrend = trendText(d.spent, prev.spent);
 
   $("#financeStats").innerHTML = `
     <div class="stat">
       <div class="stat-label">${ic("coins","sm")} Trabajado</div>
       <strong class="green">${money(d.worked)}</strong>
-      ${workedDeltaHtml}
+      ${workedTrend ? `<div class="muted tiny">${esc(workedTrend)}</div>` : ""}
     </div>
     <div class="stat">
       <div class="stat-label">${ic("receipt","sm")} Gastos</div>
-      <strong class="red">${money(d.spent)}</strong>
-      ${spentDeltaHtml}
+      <strong class="${d.spent>0?"red":""}">${money(d.spent)}</strong>
+      ${spentTrend ? `<div class="muted tiny">${esc(spentTrend)}</div>` : ""}
     </div>
     <div class="stat">
       <div class="stat-label">${ic("calendar","sm")} Días trabajados</div>
@@ -1971,11 +2034,11 @@ function renderFinance(){
     </div>
     <div class="stat">
       <div class="stat-label">${ic("clock","sm")} Pendiente del mes</div>
-      <strong class="red">${money(d.pending)}</strong>
+      <strong class="${d.pending>0?"red":""}">${money(d.pending)}</strong>
     </div>
   `;
 
-  /* Gráfico últimos 6 meses (trabajado vs gastos por fecha de trabajo) */
+  /* Gráfico 6 meses interactivo */
   const months = [];
   for(let i=5;i>=0;i--){
     const m = moveMonth(financeMonth,-i);
@@ -1983,30 +2046,40 @@ function renderFinance(){
     months.push({m, income: md.worked, expense: md.spent});
   }
   const maxVal = Math.max(...months.flatMap(x=>[x.income,x.expense]), 1);
+  const activeMonth = chartSelectedMonth && months.some(x=>x.m===chartSelectedMonth)
+    ? chartSelectedMonth
+    : financeMonth;
+  const activeData = months.find(x=>x.m===activeMonth) || months[months.length-1];
 
   $("#monthsChart").innerHTML = `
     <div class="months-chart">
       ${months.map(x=>{
         const ih = Math.round(x.income / maxVal * 100);
         const eh = Math.round(x.expense / maxVal * 100);
-        const isCurrent = x.m === financeMonth;
+        const selected = x.m === activeMonth;
         return `
-          <div class="month-col ${isCurrent?"month-current":""}">
+          <button class="month-col ${selected?"selected":""}"
+            data-action="pick-chart-month" data-month="${esc(x.m)}"
+            aria-label="${esc(monthName(x.m))}">
             <div class="month-bars">
-              <div class="month-bar income ${x.income===0?"empty":""}" style="height:${Math.max(3,ih)}%" title="Trabajado ${money(x.income)}"></div>
-              <div class="month-bar expense ${x.expense===0?"empty":""}" style="height:${Math.max(3,eh)}%" title="Gastos ${money(x.expense)}"></div>
+              <div class="month-bar income ${x.income===0?"empty":""}" style="height:${Math.max(3,ih)}%"></div>
+              <div class="month-bar expense ${x.expense===0?"empty":""}" style="height:${Math.max(3,eh)}%"></div>
             </div>
             <span class="month-label">${monthShort(x.m)}</span>
-          </div>`;
+          </button>`;
       }).join("")}
     </div>
     <div class="chart-legend">
       <span><i class="income"></i>Trabajado</span>
       <span><i class="expense"></i>Gastos</span>
     </div>
+    <div class="chart-detail">
+      <span>${esc(monthName(activeData.m))}</span>
+      <span>Trabajado <strong>${money(activeData.income)}</strong> · Gastos <strong>${money(activeData.expense)}</strong></span>
+    </div>
   `;
 
-  /* Gastos por categoría */
+  /* Categorías */
   const catTotals = {};
   d.expenses.forEach(e=>{
     const c = e.category || "Otros";
@@ -2027,7 +2100,7 @@ function renderFinance(){
       </div>`;
   }).join("") : '<div class="empty-state">Sin gastos este mes</div>';
 
-  /* Resumen por lugar */
+  /* Lugares */
   const places = {};
   getDB("works").filter(w=>w.confirmed).forEach(w=>{
     const name = w.location || "Sin nombre";
@@ -2059,7 +2132,7 @@ function renderFinance(){
       </div>`;
   }).join("") : '<div class="empty-state">Sin trabajos registrados</div>';
 
-  /* Lista de gastos */
+  /* Lista gastos */
   $("#expensesList").innerHTML = d.expenses.length
     ? d.expenses.slice().sort((a,b)=>b.date.localeCompare(a.date))
       .map(e=>`
@@ -2075,7 +2148,7 @@ function renderFinance(){
           </div>
           <div class="actions" style="margin-top:13px">
             <button class="btn ghost" data-action="edit-expense" data-id="${esc(e.id)}">${ic("edit","sm")} Editar</button>
-            <button class="btn danger" data-action="remove-expense" data-id="${esc(e.id)}">${ic("trash","sm")} Eliminar</button>
+            <button class="btn danger" data-action="ask-remove-expense" data-id="${esc(e.id)}">${ic("trash","sm")} Eliminar</button>
           </div>
         </div>`).join("")
     : empty("Sin gastos este mes");
@@ -2235,6 +2308,7 @@ function saveWork(e){
     closeOverlay("work");
     selectedDates.clear();
     refresh();
+    haptic(12);
     toast("Trabajo guardado correctamente");
   }
 }
@@ -2285,6 +2359,7 @@ function saveExpense(e){
   if(setDB("expenses", list)){
     closeOverlay("expense");
     refresh();
+    haptic(12);
     toast("Gasto guardado");
   }
 }
@@ -2301,6 +2376,7 @@ function registerPayment(id,amount,note,date){
 
   if(setDB("works", works)){
     refresh();
+    haptic(14);
     toast("Pago registrado");
   }
 }
@@ -2387,7 +2463,27 @@ function closeOverlay(name){
     return;
   }
   $(`#${name}Overlay`).classList.remove("open");
-  if(!$(".overlay.open")) document.body.style.overflow = "";
+  if(!$(".overlay.open") && !$("#confirmSheet").classList.contains("open"))
+    document.body.style.overflow = "";
+}
+
+/* BOTTOM SHEET CONFIRMACIÓN */
+let confirmAction = null;
+
+function askConfirm({title, text, confirmLabel="Eliminar", onConfirm}){
+  $("#sheetTitle").textContent = title;
+  $("#sheetText").textContent = text;
+  $("#sheetConfirm").textContent = confirmLabel;
+  confirmAction = onConfirm;
+  $("#confirmSheet").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeConfirm(){
+  $("#confirmSheet").classList.remove("open");
+  confirmAction = null;
+  if(!$(".overlay.open") && !$("#confirmSheet").classList.contains("open"))
+    document.body.style.overflow = "";
 }
 
 function backup(){
@@ -2522,7 +2618,7 @@ async function shareMonth(){
     `Trabajado: ${money(d.worked)}\n` +
     `Abonado: ${money(d.paidShare)}\n` +
     `Gastos: ${money(d.spent)}\n` +
-    `En mano: ${money(net)}\n` +
+    `Balance neto: ${money(net)}\n` +
     `Pendiente del mes: ${money(d.pending)}\n` +
     `Días trabajados: ${d.days}`;
 
@@ -2562,18 +2658,23 @@ async function handleAction(button){
       const key = String(id);
       if(openWorks.has(key)) openWorks.delete(key);
       else openWorks.add(key);
+      haptic(6);
       renderWorks();
       break;
     }
-    case "fab":
-      $("#fabMenu").classList.toggle("show");
+    case "fab":{
+      const open = !$("#fabMenu").classList.contains("show");
+      $("#fabMenu").classList.toggle("show", open);
+      $("#fabBtn").classList.toggle("rotated", open);
+      haptic(6);
       break;
+    }
     case "new-work":
-      $("#fabMenu").classList.remove("show");
+      closeFabMenu();
       openWork();
       break;
     case "new-expense":
-      $("#fabMenu").classList.remove("show");
+      closeFabMenu();
       openExpense();
       break;
     case "close-work":closeOverlay("work");break;
@@ -2582,8 +2683,15 @@ async function handleAction(button){
     case "close-input":closeOverlay("input");break;
 
     case "pick-cat":{
-      const cat = button.dataset.cat;
-      renderExpenseCats(cat);
+      renderExpenseCats(button.dataset.cat);
+      haptic(5);
+      break;
+    }
+
+    case "pick-chart-month":{
+      chartSelectedMonth = button.dataset.month;
+      haptic(5);
+      renderFinance();
       break;
     }
 
@@ -2591,27 +2699,35 @@ async function handleAction(button){
       calendarMonth = moveMonth(calendarMonth,-1);
       selectedDates.clear();
       renderCalendar();
+      haptic(5);
       break;
     case "calendar-next":
       calendarMonth = moveMonth(calendarMonth,1);
       selectedDates.clear();
       renderCalendar();
+      haptic(5);
       break;
     case "summary-prev":
       summaryMonth = moveMonth(summaryMonth,-1);
       renderHome();
+      haptic(5);
       break;
     case "summary-next":
       summaryMonth = moveMonth(summaryMonth,1);
       renderHome();
+      haptic(5);
       break;
     case "finance-prev":
       financeMonth = moveMonth(financeMonth,-1);
+      chartSelectedMonth = null;
       renderFinance();
+      haptic(5);
       break;
     case "finance-next":
       financeMonth = moveMonth(financeMonth,1);
+      chartSelectedMonth = null;
       renderFinance();
+      haptic(5);
       break;
 
     case "create-selected":
@@ -2631,6 +2747,7 @@ async function handleAction(button){
         w.confirmed = true;
         if(setDB("works", works)){
           refresh();
+          haptic(12);
           toast("Trabajo confirmado");
         }
       }
@@ -2675,35 +2792,65 @@ async function handleAction(button){
       }
       break;
 
-    case "remove-work":
-      if(work && confirm("¿Eliminar este trabajo?")){
-        if(setDB("works", getDB("works").filter(
-          x=>String(x.id)!==String(id)))){
-          openWorks.delete(String(id));
-          refresh();
-          toast("Trabajo eliminado");
-        }
+    case "ask-remove-work":
+      if(work){
+        const days = uniqueDates(work).length;
+        const pays = (work.payments||[]).length;
+        askConfirm({
+          title: `¿Eliminar ${work.location}?`,
+          text: `Se borrarán ${days} ${days===1?"día":"días"} de trabajo y ${pays} ${pays===1?"abono":"abonos"} registrados. Esta acción no se puede deshacer.`,
+          confirmLabel:"Eliminar trabajo",
+          onConfirm(){
+            if(setDB("works", getDB("works").filter(x=>String(x.id)!==String(id)))){
+              openWorks.delete(String(id));
+              refresh();
+              haptic(16);
+              toast("Trabajo eliminado");
+            }
+          }
+        });
       }
       break;
 
-    case "remove-expense":
-      if(confirm("¿Eliminar este gasto?")){
-        if(setDB("expenses", getDB("expenses").filter(
-          x=>String(x.id)!==String(id)))){
-          refresh();
-          toast("Gasto eliminado");
-        }
+    case "ask-remove-expense":
+      if(id){
+        const e = getDB("expenses").find(x=>String(x.id)===String(id));
+        askConfirm({
+          title:"¿Eliminar gasto?",
+          text:`Se eliminará "${e?.description||"gasto"}" por ${money(e?.amount||0)}.`,
+          confirmLabel:"Eliminar gasto",
+          onConfirm(){
+            if(setDB("expenses", getDB("expenses").filter(x=>String(x.id)!==String(id)))){
+              refresh();
+              haptic(14);
+              toast("Gasto eliminado");
+            }
+          }
+        });
       }
       break;
+
+    case "sheet-cancel":
+      closeConfirm();
+      break;
+
+    case "sheet-confirm":{
+      const fn = confirmAction;
+      closeConfirm();
+      if(fn) fn();
+      break;
+    }
 
     case "add-activity":
       activities.push(newActivity());
       renderWorkForm();
+      haptic(6);
       break;
 
     case "drop-activity":
       activities = activities.filter(a=>String(a.id)!==String(id));
       renderWorkForm();
+      haptic(8);
       break;
 
     case "add-date":{
@@ -2716,6 +2863,7 @@ async function handleAction(button){
       a.dates.push(d);
       a.dates.sort();
       renderWorkForm();
+      haptic(6);
       break;
     }
 
@@ -2737,6 +2885,7 @@ async function handleAction(button){
       a.dates.sort();
       if(added === 0) toast("Esas fechas ya estaban");
       renderWorkForm();
+      haptic(6);
       break;
     }
 
@@ -2768,6 +2917,7 @@ async function handleAction(button){
       }
       a.dates.sort();
       renderWorkForm();
+      haptic(6);
       break;
     }
 
@@ -2775,6 +2925,7 @@ async function handleAction(button){
       const a = activities.find(x=>String(x.id)===String(id));
       if(a) a.dates = a.dates.filter(d=>d!==button.dataset.date);
       renderWorkForm();
+      haptic(6);
       break;
     }
 
@@ -2795,6 +2946,7 @@ async function handleAction(button){
         note: note || "Abono"
       });
       renderWorkForm();
+      haptic(10);
       break;
     }
 
@@ -2816,12 +2968,14 @@ async function handleAction(button){
       p.note = note || "Abono";
       p.date = date || p.date;
       renderWorkForm();
+      haptic(8);
       break;
     }
 
     case "drop-payment":
       payments = payments.filter(p=>String(p.id)!==String(id));
       renderWorkForm();
+      haptic(8);
       break;
 
     case "clear-filters":
@@ -2832,10 +2986,12 @@ async function handleAction(button){
 
     case "backup":
       backup();
+      haptic(12);
       break;
 
     case "export-csv":
       exportCSV();
+      haptic(10);
       break;
 
     case "share-month":
@@ -2852,17 +3008,20 @@ async function handleAction(button){
       break;
 
     case "wipe":
-      if(confirm("¿Borrar TODOS los datos? Esta acción no se puede deshacer.")){
-        const txt = prompt('Escribe "BORRAR" para confirmar');
-        if(txt === "BORRAR"){
+      askConfirm({
+        title:"¿Borrar todos los datos?",
+        text:"Se eliminarán todos los trabajos, gastos y respaldos locales de este navegador. Esta acción no se puede deshacer.",
+        confirmLabel:"Borrar todo",
+        onConfirm(){
           localStorage.removeItem("works");
           localStorage.removeItem("expenses");
           localStorage.removeItem("lastBackupAt");
           refresh();
           renderSettingsInfo();
+          haptic(20);
           toast("Datos eliminados");
         }
-      }
+      });
       break;
   }
 }
@@ -2872,7 +3031,7 @@ document.addEventListener("click",e=>{
   if(tab){showTab(tab.dataset.tab);return;}
 
   const f = e.target.closest("[data-filter]");
-  if(f){filter = f.dataset.filter;renderWorks();return;}
+  if(f){filter = f.dataset.filter;renderWorks();haptic(5);return;}
 
   const day = e.target.closest("[data-day]");
   if(day){
@@ -2882,6 +3041,7 @@ document.addEventListener("click",e=>{
     }else{
       selectedDates.has(d) ? selectedDates.delete(d) : selectedDates.add(d);
       renderCalendar();
+      haptic(5);
     }
     return;
   }
@@ -2889,8 +3049,8 @@ document.addEventListener("click",e=>{
   const b = e.target.closest("[data-action]");
   if(b) handleAction(b);
 
-  if(!e.target.closest(".fab-menu,.fab"))
-    $("#fabMenu").classList.remove("show");
+  if(!e.target.closest(".fab-menu,.fab,#fabBtn"))
+    closeFabMenu();
 });
 
 document.addEventListener("input",e=>{
@@ -2923,10 +3083,28 @@ $$(".overlay").forEach(el=>el.addEventListener("click", e=>{
   if(e.target===el) closeOverlay(el.id.replace("Overlay",""));
 }));
 
-document.addEventListener("keydown", e=>{
-  if(e.key==="Escape")
-    $$(".overlay.open").forEach(el=>closeOverlay(el.id.replace("Overlay","")));
+$("#confirmSheet").addEventListener("click", e=>{
+  if(e.target===e.currentTarget) closeConfirm();
 });
+
+document.addEventListener("keydown", e=>{
+  if(e.key==="Escape"){
+    if($("#confirmSheet").classList.contains("open")) closeConfirm();
+    else $$(".overlay.open").forEach(el=>closeOverlay(el.id.replace("Overlay","")));
+  }
+});
+
+/* Header compacto al hacer scroll */
+let lastScroll = 0;
+window.addEventListener("scroll", ()=>{
+  const y = window.scrollY;
+  const header = $("#topHeader");
+  if(y > 40 && !header.classList.contains("compact"))
+    header.classList.add("compact");
+  else if(y <= 20 && header.classList.contains("compact"))
+    header.classList.remove("compact");
+  lastScroll = y;
+}, {passive:true});
 
 function refresh(){
   renderCalendar();

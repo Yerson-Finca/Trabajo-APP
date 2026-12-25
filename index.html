@@ -130,20 +130,25 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 .smart-carousel{position:relative;margin-bottom:16px;background:transparent;touch-action:pan-y}
 .smart-viewport{overflow:hidden;border-radius:24px;background:transparent}
 .smart-track{
-  display:flex;align-items:stretch;
+  display:flex;align-items:flex-start;
   transition:transform .55s var(--ease-ios);
   will-change:transform;background:transparent;
 }
-.smart-slide{flex:0 0 100%;width:100%;padding:0 2px;display:flex}
+.smart-slide{
+  flex:0 0 100%;width:100%;padding:0 2px;
+  display:flex;align-items:flex-start;
+}
 .smart-card{
-  flex:1;border-radius:24px;padding:20px;
+  flex:0 0 auto;width:100%;height:auto;min-height:0;
+  border-radius:24px;padding:20px;
   display:flex;align-items:flex-start;gap:15px;
   border:1px solid rgba(255,255,255,.35);
-  cursor:pointer;user-select:none;min-height:126px;
+  cursor:pointer;user-select:none;
   color:#fff !important;
   transform:scale(.94);opacity:.82;
   transition:transform .55s var(--ease-ios), opacity .45s var(--ease-ios);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 14px 30px rgba(16,33,61,.18);
+  position:relative;
 }
 .smart-slide.active .smart-card{transform:scale(1);opacity:1}
 .smart-card *{color:#fff !important}
@@ -165,26 +170,35 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 .smart-kicker{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;opacity:.95;margin-bottom:3px}
 .smart-title{font-size:26px;font-weight:800;line-height:1.15;overflow-wrap:anywhere;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
 .smart-sub{font-size:13px;opacity:.95;margin-top:5px;font-weight:600;line-height:1.35}
-.smart-chev{opacity:.85;flex-shrink:0;display:grid;place-items:center;align-self:center}
+.smart-chev{opacity:.85;flex-shrink:0;display:grid;place-items:center}
+.smart-card:not(.tall) .smart-chev{align-self:center}
 .smart-chev .icon{stroke:#fff !important}
 
-.smart-card.tall{flex-direction:column;align-items:stretch}
+/* Pin SVG en tarjeta */
+.smart-card .smart-pin{
+  position:absolute;top:10px;right:12px;
+  width:30px;height:30px;border-radius:50%;
+  border:0;background:rgba(255,255,255,.15);
+  display:grid;place-items:center;
+  color:#fff;opacity:.65;
+  transition:opacity .15s var(--ease), background .15s var(--ease), transform .12s var(--ease);
+  cursor:pointer;
+}
+.smart-card .smart-pin svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.smart-card .smart-pin.filled svg{fill:#fff}
+.smart-card .smart-pin:active{transform:scale(.9)}
+.smart-card .smart-pin:hover{opacity:1;background:rgba(255,255,255,.25)}
+.smart-card .smart-pin.filled{opacity:1;background:rgba(255,255,255,.28)}
+
+.smart-card.tall{flex-direction:column;align-items:stretch;height:auto;min-height:0}
 .smart-head{display:flex;align-items:flex-start;gap:15px;width:100%}
 .smart-metrics{
   display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
-  margin-top:14px;padding-top:12px;
+  margin-top:12px;padding-top:10px;
   border-top:1px solid rgba(255,255,255,.25);width:100%;
 }
 .smart-metric span{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;opacity:.85;font-weight:800;margin-bottom:3px}
 .smart-metric strong{display:block;font-size:13px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;font-weight:800}
-.smart-actions{display:flex;gap:8px;margin-top:14px;width:100%}
-.smart-actions .btn{
-  flex:1;min-height:40px;font-size:12px;border-radius:12px;
-  background:rgba(255,255,255,.22);color:#fff !important;
-  border:1px solid rgba(255,255,255,.35);
-}
-.smart-actions .btn.primary-soft{background:#fff;color:#0d1a30 !important;border:0}
-.smart-actions .btn.primary-soft *{color:#0d1a30 !important}
 
 .smart-progress{display:flex;gap:6px;margin-top:11px;padding:0 2px}
 .smart-pbar{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.55);overflow:hidden;position:relative}
@@ -420,6 +434,18 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 .cat-chip.active{background:var(--blue);color:white;border-color:var(--blue)}
 .cat-chip.add-new{border-style:dashed;color:var(--blue);background:#f4f8ff}
 
+.cat-chip-manage{
+  display:inline-flex;align-items:center;gap:4px;
+  border:1px solid var(--blue);background:var(--blue);color:white;
+  border-radius:999px;padding:4px 6px 4px 10px;font-size:11px;font-weight:700;
+}
+.cat-chip-manage .emoji{font-size:13px;line-height:1}
+.cat-chip-manage .mini-btn{
+  border:0;background:rgba(255,255,255,.22);color:white;
+  border-radius:999px;min-width:24px;height:24px;padding:0 6px;
+  font-size:11px;font-weight:800;display:inline-grid;place-items:center;
+}
+
 .expense-filters{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 .expense-search{display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--card);border:1px solid var(--border);border-radius:12px}
 .expense-search input{width:100%;border:0;outline:0;padding:11px 0;background:transparent;color:var(--navy)}
@@ -491,6 +517,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></symbol>
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3zM19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14z"/></symbol>
 <symbol id="i-money" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.8V4h6v6.8l2.6 3.2H6.4L9 10.8z"/></symbol>
 </defs>
 </svg>
 
@@ -697,13 +724,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 
 <!-- MODAL CATEGORÍA -->
 <div class="overlay" id="catOverlay"><div class="dialog">
-  <div class="dialog-header"><h2>Nueva categoría</h2><button class="icon-btn" data-action="close-cat"><svg class="icon"><use href="#i-x"/></svg></button></div>
+  <div class="dialog-header"><h2 id="catModalTitle">Nueva categoría</h2><button class="icon-btn" data-action="close-cat"><svg class="icon"><use href="#i-x"/></svg></button></div>
   <form id="catForm">
+    <input type="hidden" id="catEditing" value="">
     <label class="form-field">Nombre<input id="catName" required maxlength="30" placeholder="Ej: Combustible"></label>
     <div class="form-field" style="margin-bottom:6px">Icono</div>
     <div class="cat-chips" id="catIconPicker"></div>
     <input type="hidden" id="catIcon" value="🏷️">
-    <button type="submit" class="btn primary block" style="margin-top:16px"><svg class="icon"><use href="#i-check"/></svg> Crear categoría</button>
+    <button type="submit" class="btn primary block" style="margin-top:16px"><svg class="icon"><use href="#i-check"/></svg> <span id="catSubmitLabel">Crear categoría</span></button>
   </form>
 </div></div>
 
@@ -839,7 +867,7 @@ const KEYWORD_SUGGESTIONS = [
 function getExpenseCats(){
   const stored = getObj("expenseCats_v2", null);
   if(Array.isArray(stored) && stored.length){
-    return stored.map(c => typeof c === "string" ? { name:c, icon:"🏷️" } : c);
+    return stored.map(c => typeof c === "string" ? { name:c, icon:"🏷️" } : { name:c.name, icon:c.icon || "🏷️" });
   }
   return clone(DEFAULT_CATS);
 }
@@ -847,11 +875,20 @@ function setExpenseCats(list){ setObj("expenseCats_v2", list); }
 function catByName(name){
   return getExpenseCats().find(c => c.name === name) || { name, icon:"🏷️" };
 }
+
 function migrateCategories(){
+  const stored = getObj("expenseCats_v2", null);
+  if(Array.isArray(stored)){
+    const normalized = stored.map(c =>
+      typeof c === "string" ? { name: c, icon: "🏷️" } : { name: c.name, icon: c.icon || "🏷️" }
+    );
+    setExpenseCats(normalized);
+  }
+
   const expenses = getDB("expenses");
   let changed = false;
-  const active = getExpenseCats().map(c=>c.name);
-  expenses.forEach(e=>{
+  const active = getExpenseCats().map(c => c.name);
+  expenses.forEach(e => {
     const old = e.category || "Otros";
     const mapped = CAT_MIGRATION[old] || old;
     const finalCat = active.includes(mapped) ? mapped : "Otros";
@@ -1015,6 +1052,39 @@ function availableToday(){
   return { totalPaid, totalSpent, available: totalPaid - totalSpent, pending: gp.total, count: gp.count };
 }
 
+/* ============ PINES DEL BANNER ============ */
+function getPins(scope){
+  const p = getObj("pinnedSlides", null);
+  if(p && typeof p === "object" && Array.isArray(p[scope])) return p[scope];
+  return [];
+}
+function setPins(scope, list){
+  const p = getObj("pinnedSlides", null);
+  const next = (p && typeof p === "object") ? p : {};
+  next[scope] = list;
+  setObj("pinnedSlides", next);
+}
+function togglePin(scope, slideId){
+  let pins = getPins(scope);
+  if(pins.includes(slideId)){
+    pins = pins.filter(x=>x !== slideId);
+  }else{
+    // La última fijada queda al inicio
+    pins = [slideId, ...pins.filter(x=>x !== slideId)];
+  }
+  setPins(scope, pins);
+  return pins;
+}
+function applyPinOrder(scope, cards){
+  const pins = getPins(scope);
+  if(!pins.length) return cards;
+  const map = new Map(cards.map(c => [c.id, c]));
+  const pinned = [];
+  pins.forEach(id => { if(map.has(id)) pinned.push(map.get(id)); });
+  const rest = cards.filter(c => !pins.includes(c.id));
+  return [...pinned, ...rest];
+}
+
 /* ============ CARRUSEL PRO ============ */
 const CAROUSELS = {};
 const AUTOPLAY_MS = 4500;
@@ -1043,16 +1113,28 @@ function scheduleNext(elId){
   if(!c) return;
   if(c.timer) clearTimeout(c.timer);
   if(document.hidden || c.cards.length <= 1) return;
+
+  // Si hay una tarjeta fijada, pausamos el autoplay
+  const scope = c.scope || elId;
+  if(getPins(scope).length) return;
+
   c.timer = setTimeout(()=>{
     if(c.paused) return;
+    if(getPins(scope).length) return;
     goToSlide(elId, c.current + 1, true);
     scheduleNext(elId);
   }, AUTOPLAY_MS);
 }
 
-function renderSmartCard(c, idx){
+function renderSmartCard(c, idx, scope){
+  const pinned = getPins(scope).includes(c.id);
+  const pinBtn = `
+    <button type="button" class="smart-pin ${pinned?"filled":""}" data-action="pin-slide" data-scope="${esc(scope)}" data-slide="${esc(c.id)}" aria-label="${pinned?"Desfijar":"Fijar"} tarjeta">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>
+    </button>`;
+
   if(c.tall){
-    return `<div class="smart-card tall ${c.color}" data-action="${c.action}" ${c.data||""} data-idx="${idx}">
+    return `<div class="smart-card tall ${c.color}" data-action="${c.action}" ${c.data||""} data-idx="${idx}" data-slide="${esc(c.id)}">
       <div class="smart-head">
         <div class="smart-ico">${ic(c.icon,"sm")}</div>
         <div class="smart-body">
@@ -1063,10 +1145,10 @@ function renderSmartCard(c, idx){
         <div class="smart-chev">${ic("right","sm")}</div>
       </div>
       ${c.metrics ? `<div class="smart-metrics">${c.metrics.map(m=>`<div class="smart-metric"><span>${esc(m.label)}</span><strong>${m.value}</strong></div>`).join("")}</div>` : ""}
-      ${c.actions ? `<div class="smart-actions">${c.actions.map(a=>`<button class="btn ${a.cls||""}" data-action="${a.action}" ${a.data||""}>${ic(a.icon,"sm")} ${esc(a.label)}</button>`).join("")}</div>` : ""}
+      ${pinBtn}
     </div>`;
   }
-  return `<div class="smart-card ${c.color}" data-action="${c.action}" ${c.data||""} data-idx="${idx}">
+  return `<div class="smart-card ${c.color}" data-action="${c.action}" ${c.data||""} data-idx="${idx}" data-slide="${esc(c.id)}">
     <div class="smart-ico">${ic(c.icon,"sm")}</div>
     <div class="smart-body">
       <div class="smart-kicker">${esc(c.kicker)}</div>
@@ -1074,24 +1156,27 @@ function renderSmartCard(c, idx){
       ${c.sub ? `<div class="smart-sub">${c.sub}</div>` : ""}
     </div>
     <div class="smart-chev">${ic("right","sm")}</div>
+    ${pinBtn}
   </div>`;
 }
 
-function buildCarousel(elId, cards){
+function buildCarousel(elId, cards, scope){
   const container = document.getElementById(elId);
   if(!container) return;
   if(CAROUSELS[elId]?.timer) clearTimeout(CAROUSELS[elId].timer);
   delete CAROUSELS[elId];
   if(!cards.length){ container.innerHTML = ""; return; }
 
+  const ordered = applyPinOrder(scope, cards);
+
   container.innerHTML = `
     <div class="smart-carousel" data-carousel="${elId}">
       <div class="smart-viewport">
         <div class="smart-track">
-          ${cards.map((c,idx)=>`<div class="smart-slide ${idx===0?"active":""}" data-idx="${idx}">${renderSmartCard(c, idx)}</div>`).join("")}
+          ${ordered.map((c,idx)=>`<div class="smart-slide ${idx===0?"active":""}" data-idx="${idx}" data-slide="${esc(c.id)}">${renderSmartCard(c, idx, scope)}</div>`).join("")}
         </div>
       </div>
-      ${cards.length > 1 ? `<div class="smart-progress">${cards.map((_,i)=>`<div class="smart-pbar ${i===0?"active":""}" data-pbar="${i}"><div class="smart-pbar-fill"></div></div>`).join("")}</div>` : ""}
+      ${ordered.length > 1 ? `<div class="smart-progress">${ordered.map((_,i)=>`<div class="smart-pbar ${i===0?"active":""}" data-pbar="${i}"><div class="smart-pbar-fill"></div></div>`).join("")}</div>` : ""}
     </div>`;
 
   const root = container.querySelector(".smart-carousel");
@@ -1099,9 +1184,9 @@ function buildCarousel(elId, cards){
   const slides = [...container.querySelectorAll(".smart-slide")];
   const pbars = [...container.querySelectorAll(".smart-pbar")];
 
-  CAROUSELS[elId] = { container, root, track, slides, pbars, cards, current: 0, timer: null, paused: false };
+  CAROUSELS[elId] = { container, root, track, slides, pbars, cards: ordered, current: 0, timer: null, paused: false, scope };
   goToSlide(elId, 0, false);
-  if(cards.length > 1) scheduleNext(elId);
+  if(ordered.length > 1) scheduleNext(elId);
 
   let startX = 0, startY = 0, dragging = false, deltaX = 0;
   root.addEventListener("touchstart", e=>{
@@ -1166,17 +1251,18 @@ function renderHomeCarousel(){
   const cards = [];
 
   cards.push({
+    id:"disponible",
     color: av.available >= 0 ? "teal" : "red",
     icon:"money", kicker:"Disponible hoy", title: money(av.available),
     sub:`Cobrado ${moneyShort(av.totalPaid)} · Gastado ${moneyShort(av.totalSpent)}`,
     action:"goto-tab", data:`data-tab="finances"`
   });
-  if(next) cards.push({ color:"blue", icon:"map", kicker:"Próximo trabajo", title:esc(next.w.location), sub:`${formatDate(next.d)} · ${money(workTotal(next.w))}`, action:"edit-work", data:`data-id="${esc(next.w.id)}"` });
-  if(week.length) cards.push({ color:"green", icon:"calendar", kicker:"Esta semana", title:`${week.length} ${week.length===1?"trabajo":"trabajos"} programados`, sub:`Hasta ${formatDate(end)}`, action:"goto-filter", data:`data-tab="works" data-filter="upcoming"` });
-  if(unconfirmed.length) cards.push({ color:"amber", icon:"alert", kicker:"Pendiente", title:`${unconfirmed.length} ${unconfirmed.length===1?"trabajo":"trabajos"} sin confirmar`, sub:"Toca para confirmarlos", action:"goto-filter", data:`data-tab="works" data-filter="unconfirmed"` });
-  if(gp.count > 0 && (gp.oldestDays > 30 || gp.total >= 300000)) cards.push({ color:"red", icon:"clock", kicker:"Cobro prioritario", title:`Te deben ${moneyShort(gp.total)}`, sub:`${gp.count} ${gp.count===1?"trabajo":"trabajos"} · más antiguo ${gp.oldestDays} días`, action:"goto-filter", data:`data-tab="works" data-filter="pending"` });
+  if(next) cards.push({ id:"next-work", color:"blue", icon:"map", kicker:"Próximo trabajo", title:esc(next.w.location), sub:`${formatDate(next.d)} · ${money(workTotal(next.w))}`, action:"edit-work", data:`data-id="${esc(next.w.id)}"` });
+  if(week.length) cards.push({ id:"week", color:"green", icon:"calendar", kicker:"Esta semana", title:`${week.length} ${week.length===1?"trabajo":"trabajos"} programados`, sub:`Hasta ${formatDate(end)}`, action:"goto-filter", data:`data-tab="works" data-filter="upcoming"` });
+  if(unconfirmed.length) cards.push({ id:"unconfirmed", color:"amber", icon:"alert", kicker:"Pendiente", title:`${unconfirmed.length} ${unconfirmed.length===1?"trabajo":"trabajos"} sin confirmar`, sub:"Toca para confirmarlos", action:"goto-filter", data:`data-tab="works" data-filter="unconfirmed"` });
+  if(gp.count > 0 && (gp.oldestDays > 30 || gp.total >= 300000)) cards.push({ id:"priority", color:"red", icon:"clock", kicker:"Cobro prioritario", title:`Te deben ${moneyShort(gp.total)}`, sub:`${gp.count} ${gp.count===1?"trabajo":"trabajos"} · más antiguo ${gp.oldestDays} días`, action:"goto-filter", data:`data-tab="works" data-filter="pending"` });
 
-  buildCarousel("smartHomeCarousel", cards.slice(0,5));
+  buildCarousel("smartHomeCarousel", cards.slice(0,5), "home");
 }
 
 function renderFinanceCarousel(){
@@ -1186,30 +1272,42 @@ function renderFinanceCarousel(){
   const cards = [];
 
   cards.push({
+    id:"disponible",
     color: av.available >= 0 ? "teal" : "red",
     icon:"money", kicker:"Disponible hoy", title: money(av.available),
     sub:`Cobrado ${moneyShort(av.totalPaid)} · Gastado ${moneyShort(av.totalSpent)}` + (gp.total>0 ? ` · Te deben ${moneyShort(gp.total)}` : ""),
     action:"goto-tab", data:`data-tab="finances"`
   });
+
   cards.push({
+    id:"balance",
     color: d.spent > d.paidShare ? "red" : "blue",
     icon:"spark", kicker:`Balance de ${monthName(financeMonth)}`,
     title:`${moneyShort(d.worked)} trabajado`,
     sub:`Cobrado ${moneyShort(d.paidShare)} · Gastos ${moneyShort(d.spent)} · Pendiente ${moneyShort(d.pending)}`,
     action:"goto-tab", data:`data-tab="finances"`
   });
+
   if(gp.count > 0){
     cards.push({
+      id:"pending",
       color: gp.priority === "alta" ? "red" : gp.priority === "media" ? "amber" : "blue",
-      icon:"clock", kicker:"Saldo pendiente por cobrar", title:money(gp.total),
-      sub:gp.topClient ? `Mayor deudor: ${esc(gp.topClient.name)}` : "",
-      tall:true,
-      metrics:[{label:"Trabajos",value:gp.count},{label:"Más antiguo",value:gp.oldestDays>0?gp.oldestDays+" días":"—"},{label:"Prioridad",value:gp.priorityLabel}],
-      actions:[{label:"Ver por cobrar",icon:"work",cls:"primary-soft",action:"goto-pending"},{label:"Mensaje de cobro",icon:"share",action:"share-pending"}],
-      action:"goto-pending", data:``
+      icon:"clock",
+      kicker:"Saldo pendiente por cobrar",
+      title: money(gp.total),
+      sub: gp.topClient ? `Mayor deudor: ${esc(gp.topClient.name)}` : "",
+      tall: true,
+      metrics: [
+        { label:"Trabajos", value: gp.count },
+        { label:"Más antiguo", value: gp.oldestDays > 0 ? gp.oldestDays + " días" : "—" },
+        { label:"Prioridad", value: gp.priorityLabel }
+      ],
+      action:"goto-pending",
+      data:``
     });
   }
-  buildCarousel("smartFinanceCarousel", cards.slice(0,3));
+
+  buildCarousel("smartFinanceCarousel", cards.slice(0,3), "finance");
 }
 
 /* ============ CALENDARIO ============ */
@@ -1541,8 +1639,16 @@ function renderCatSettings(){
   const available = EXTRA_CATALOG.filter(c=>!activeNames.has(c.name));
 
   $("#catSettings").innerHTML = `
-    <p class="muted tiny" style="margin-top:0">Activas (${cats.length}). Toca una para quitarla; los gastos con esa categoría pasan a "Otros".</p>
-    <div class="cat-chips">${cats.map(c=>`<button class="cat-chip active" data-action="remove-cat" data-cat="${esc(c.name)}"><span class="emoji">${c.icon}</span>${esc(c.name)} ×</button>`).join("")}</div>
+    <p class="muted tiny" style="margin-top:0">Activas (${cats.length}). Toca el lápiz para cambiar el emoji o el nombre; toca × para quitar (los gastos pasan a "Otros").</p>
+    <div class="cat-chips" style="gap:7px">
+      ${cats.map(c=>`
+        <div class="cat-chip-manage">
+          <span class="emoji">${c.icon}</span>${esc(c.name)}
+          <button type="button" class="mini-btn" data-action="edit-cat" data-cat="${esc(c.name)}" aria-label="Editar">✏️</button>
+          <button type="button" class="mini-btn" data-action="remove-cat" data-cat="${esc(c.name)}" aria-label="Quitar">×</button>
+        </div>
+      `).join("")}
+    </div>
     <div class="divider"></div>
     <div class="row" style="margin-bottom:8px"><strong style="font-size:12px">Agregar del catálogo extra</strong><button class="btn ghost" data-action="new-cat">${ic("plus","sm")} Nueva</button></div>
     ${available.length ? `<div class="cat-chips">${available.map(c=>`<button class="cat-chip add-new" data-action="add-cat" data-cat="${esc(c.name)}"><span class="emoji">${c.icon}</span>+ ${esc(c.name)}</button>`).join("")}</div>` : '<div class="muted tiny">Ya tienes todas las categorías extra activas.</div>'}
@@ -1550,14 +1656,25 @@ function renderCatSettings(){
     <button class="btn outline block" data-action="restore-cats">${ic("settings","sm")} Restaurar categorías por defecto</button>`;
 }
 
-function openCatModal(){
-  $("#catName").value = "";
-  $("#catIcon").value = "🏷️";
-  $("#catIconPicker").innerHTML = ICON_CHOICES.map(icn=>`<button type="button" class="cat-chip ${icn==="🏷️"?"active":""}" data-action="pick-cat-icon" data-icon="${icn}"><span class="emoji">${icn}</span></button>`).join("");
+function openCatModal(editingName=null){
+  const cats = getExpenseCats();
+  const editing = editingName ? cats.find(c=>c.name===editingName) : null;
+  $("#catEditing").value = editing ? editing.name : "";
+  $("#catName").value = editing ? editing.name : "";
+  $("#catIcon").value = editing ? editing.icon : "🏷️";
+  $("#catModalTitle").textContent = editing ? "Editar categoría" : "Nueva categoría";
+  $("#catSubmitLabel").textContent = editing ? "Guardar cambios" : "Crear categoría";
+
+  const currentIcon = $("#catIcon").value;
+  $("#catIconPicker").innerHTML = ICON_CHOICES.map(icn=>`
+    <button type="button" class="cat-chip ${icn===currentIcon?"active":""}" data-action="pick-cat-icon" data-icon="${icn}">
+      <span class="emoji">${icn}</span>
+    </button>`).join("");
+
   openOverlay("cat");
+  setTimeout(()=>$("#catName").focus(), 80);
 }
 
-/* ✅ Corregido: sin reasignar `active` global */
 function renderExpenseCats(activeCat){
   const cats = getExpenseCats();
   let selected = activeCat || "Otros";
@@ -1568,7 +1685,9 @@ function renderExpenseCats(activeCat){
     <button type="button" class="cat-chip ${c.name===selected?"active":""}" data-action="pick-cat" data-cat="${esc(c.name)}">
       <span class="emoji">${c.icon}</span>${esc(c.name)}
     </button>`).join("") + `
-    <button type="button" class="cat-chip add-new" data-action="new-cat-inline"><span class="emoji">+</span>Nueva</button>`;
+    <button type="button" class="cat-chip add-new" data-action="new-cat-inline">
+      <span class="emoji">+</span>Nueva
+    </button>`;
 }
 
 /* ============ MODALES ============ */
@@ -1743,12 +1862,40 @@ $("#inputForm").addEventListener("submit", e=>{
 
 $("#catForm").addEventListener("submit", e=>{
   e.preventDefault();
+  const editing = $("#catEditing").value.trim();
   const name = $("#catName").value.trim();
   const icon = $("#catIcon").value || "🏷️";
   if(!name){ toast("Nombre requerido"); return; }
+
   const cats = getExpenseCats();
-  if(cats.some(c=>c.name.toLowerCase()===name.toLowerCase())){ toast("Esa categoría ya existe"); return; }
-  cats.push({name, icon});
+
+  if(editing){
+    const idx = cats.findIndex(c => c.name === editing);
+    if(idx < 0){ toast("Categoría no encontrada"); return; }
+    if(name.toLowerCase() !== editing.toLowerCase() &&
+       cats.some(c => c.name.toLowerCase() === name.toLowerCase())){
+      toast("Esa categoría ya existe"); return;
+    }
+    const oldName = cats[idx].name;
+    cats[idx] = { name, icon };
+    setExpenseCats(cats);
+    if(oldName !== name){
+      setDB("expenses", getDB("expenses").map(exp =>
+        (exp.category || "Otros") === oldName ? {...exp, category: name} : exp));
+    }
+    closeOverlay("cat");
+    haptic(12);
+    renderCatSettings();
+    renderExpenseCats(name);
+    refresh();
+    toast("Categoría actualizada");
+    return;
+  }
+
+  if(cats.some(c => c.name.toLowerCase() === name.toLowerCase())){
+    toast("Esa categoría ya existe"); return;
+  }
+  cats.push({ name, icon });
   setExpenseCats(cats);
   closeOverlay("cat");
   haptic(12);
@@ -1804,9 +1951,10 @@ function closeConfirm(){
 /* ============ BACKUP ============ */
 function backup(){
   const data = {
-    version: 12, exportedAt: new Date().toISOString(), user: "YERSON PÉREZ",
+    version: 14, exportedAt: new Date().toISOString(), user: "YERSON PÉREZ",
     works: getDB("works"), expenses: getDB("expenses"),
-    expenseCats: getExpenseCats(), expenseBudget: getBudget()
+    expenseCats: getExpenseCats(), expenseBudget: getBudget(),
+    pinnedSlides: getObj("pinnedSlides", {})
   };
   const blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
   const url = URL.createObjectURL(blob);
@@ -1845,6 +1993,7 @@ async function restore(file){
     }
     if(Array.isArray(data.expenseCats)) setExpenseCats(data.expenseCats);
     if(data.expenseBudget && typeof data.expenseBudget === "object") setBudget(data.expenseBudget);
+    if(data.pinnedSlides && typeof data.pinnedSlides === "object") setObj("pinnedSlides", data.pinnedSlides);
     migrateOld();
     migrateCategories();
     refresh();
@@ -1990,14 +2139,33 @@ async function handleAction(button){
     case "close-day":closeOverlay("day");break;
     case "close-input":closeOverlay("input");break;
     case "close-cat":closeOverlay("cat");break;
-    case "pick-cat": renderExpenseCats(button.dataset.cat); haptic(5); break;
+
+    case "pin-slide":{
+      const scope = button.dataset.scope;
+      const slide = button.dataset.slide;
+      const pins = togglePin(scope, slide);
+      haptic(8);
+      if(pins.includes(slide)) toast("Tarjeta fijada");
+      else toast("Tarjeta desfijada");
+      // Reconstruir el carrusel correspondiente
+      if(scope === "home") renderHomeCarousel();
+      else renderFinanceCarousel();
+      break;
+    }
+
+    case "pick-cat":{
+      renderExpenseCats(button.dataset.cat);
+      haptic(5); break;
+    }
     case "pick-cat-icon":{
       const icon = button.dataset.icon;
       $("#catIcon").value = icon;
-      $$("#catIconPicker .cat-chip").forEach(x=>x.classList.toggle("active", x.dataset.icon===icon));
+      $$("#catIconPicker .cat-chip").forEach(x => x.classList.toggle("active", x.dataset.icon === icon));
       haptic(5); break;
     }
-    case "new-cat": case "new-cat-inline": openCatModal(); break;
+    case "new-cat": case "new-cat-inline": openCatModal(null); break;
+    case "edit-cat": openCatModal(button.dataset.cat); break;
+
     case "add-cat":{
       const name = button.dataset.cat;
       const fromCatalog = EXTRA_CATALOG.find(c=>c.name===name);
@@ -2247,7 +2415,7 @@ async function handleAction(button){
         text:"Se eliminarán todos los trabajos, gastos, categorías y configuración local.",
         confirmLabel:"Borrar todo",
         onConfirm(){
-          ["works","expenses","lastBackupAt","expenseCats_v2","expenseBudget_v2"].forEach(k=>localStorage.removeItem(k));
+          ["works","expenses","lastBackupAt","expenseCats_v2","expenseBudget_v2","pinnedSlides"].forEach(k=>localStorage.removeItem(k));
           refresh(); renderSettingsInfo(); haptic(20); toast("Datos eliminados");
         }
       });
@@ -2257,6 +2425,14 @@ async function handleAction(button){
 
 /* ============ EVENTOS ============ */
 document.addEventListener("click", e=>{
+  // Si toca pin, no dispares la acción de la tarjeta
+  if(e.target.closest(".smart-pin")){
+    const pin = e.target.closest(".smart-pin");
+    e.stopPropagation();
+    handleAction(pin);
+    return;
+  }
+
   const tab = e.target.closest("[data-tab]");
   if(tab && !tab.dataset.action){ showTab(tab.dataset.tab); return; }
 
@@ -2279,7 +2455,7 @@ document.addEventListener("click", e=>{
   if(b) handleAction(b);
 
   if(!e.target.closest(".fab-menu,.fab,#fabBtn,.fab-backdrop")) closeFabMenu();
-});
+}, true);
 
 document.addEventListener("input", e=>{
   if(e.target.id === "workSearch"){ renderWorks(); return; }

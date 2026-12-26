@@ -1,4 +1,4 @@
-const CACHE = "yerson-v20";
+const CACHE = "yerson-v30";
 const ASSETS = [
   "./",
   "./index.html",

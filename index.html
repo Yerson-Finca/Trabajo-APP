@@ -238,18 +238,19 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 .work-card.pending::before{background:var(--red)}
 .work-summary{padding:14px 16px 14px 20px;cursor:pointer;user-select:none}
 .work-summary-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.work-summary-left{min-width:0;flex:1}
 .work-summary h3{margin:0;font-size:16px;font-weight:800;overflow-wrap:anywhere;letter-spacing:-.2px}
 .work-price-col{text-align:right;flex-shrink:0}
 .work-price-col strong{display:block;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
-.work-status-line{display:flex;justify-content:flex-end;align-items:center;gap:5px;margin-top:4px;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.work-status-line{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:6px;margin-top:5px;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
 .badge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:10px;font-weight:800}
 .badge.paid{background:#e2f8ea;color:#16803f}
 .badge.partial{background:#fff3da;color:#9a6200}
 .badge.pending{background:#ffe6e6;color:#b3261e}
 .badge.unconfirmed{background:#eceef2;color:#5f6675}
-.work-summary-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;color:var(--muted-dark);font-size:12px}
-.work-toggle{display:inline-flex;align-items:center;gap:4px;color:var(--blue);font-size:11px;font-weight:800;flex-shrink:0;min-height:32px;padding-left:6px}
-.work-toggle .chev-box{width:24px;height:24px;border-radius:7px;background:var(--blue-soft);display:grid;place-items:center}
+.work-summary-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;color:var(--muted-dark);font-size:12px}
+.work-toggle{display:inline-flex;align-items:center;gap:4px;color:var(--blue);font-size:11px;font-weight:800;flex-shrink:0;min-height:28px;padding-left:6px}
+.work-toggle .chev-box{width:24px;height:24px;border-radius:7px;background:var(--blue-soft);display:grid;place-items:center;transition:transform .2s var(--ease)}
 .work-card.open .work-toggle .chev-box{transform:rotate(180deg)}
 .work-drawer-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s var(--ease)}
 .work-card.open .work-drawer-wrap{grid-template-rows:1fr}
@@ -265,9 +266,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 .actions{display:flex;flex-wrap:wrap;gap:7px}
 .actions .btn{flex:1;min-width:74px}
 .actions .btn.delete-zone{flex:0 0 auto;min-width:42px;background:#fff5f6;color:#c23a49}
-.work-quick-bar{display:flex;gap:6px;padding:8px 16px 12px 20px;background:#f8f9fc;border-top:1px solid var(--border)}
-.work-quick-bar .btn{flex:1 1 0;min-width:0;min-height:34px;padding:6px 8px;font-size:11.5px}
-.more-menu{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
+.work-quick-bar{display:flex;gap:8px;padding:8px 16px 12px 20px;background:#f8f9fc;border-top:1px solid var(--border)}
+.work-quick-bar .btn{flex:1 1 0;min-width:0;min-height:34px;padding:6px 10px;font-size:11.5px;border-radius:10px}
 
 /* BUSCADOR Y FILTROS */
 .search{display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--card);border:1px solid var(--border);border-radius:13px;margin-bottom:12px;box-shadow:var(--shadow)}
@@ -291,17 +291,17 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 .empty-state strong{display:block;font-size:15px;color:var(--navy);margin-bottom:4px}
 .empty-cta{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
 
-/* NAV INFERIOR NATIVA (sin FAB sobresaliendo) */
+/* NAV INFERIOR NATIVA CON BOTÓN AGREGAR MÁS GRANDE */
 .bottom-nav{
   position:fixed;z-index:30;left:50%;transform:translateX(-50%);
   bottom:max(12px,env(safe-area-inset-bottom));
   width:min(calc(100% - 24px),500px);
-  height:60px;
-  background:rgba(255,255,255,.82);
+  height:64px;
+  background:rgba(255,255,255,.86);
   backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
-  border:1px solid rgba(255,255,255,.7);
-  border-radius:22px;
-  padding:6px 8px;
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:24px;
+  padding:6px 10px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.85), 0 12px 30px rgba(28,43,74,.16);
   display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
 }
@@ -311,21 +311,29 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 .nav-link{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:#8e8e93;font-size:9.5px;font-weight:700;min-width:50px}
 .nav-link.active{color:var(--blue)}
 .fab{
-  width:46px;height:46px;border-radius:50%;border:0;
+  width:56px;height:56px;border-radius:50%;border:0;
   background:linear-gradient(135deg,#1674ff,#0044b3);
   color:white;display:grid;place-items:center;
-  box-shadow:0 6px 16px rgba(8,102,237,.4);
+  box-shadow:0 8px 20px rgba(8,102,237,.42);
+  margin-top:-12px;
+  transition:transform .18s var(--ease);
 }
+.fab:active{transform:scale(.93)}
+.fab .icon{width:28px;height:28px;stroke-width:2.2}
 .fab.rotated{transform:rotate(45deg)}
 
 /* BOTTOM SHEET DE CREACIÓN */
-.sheet-create{
+.sheet-create,
+.sheet-overlay{
   display:none;position:fixed;inset:0;z-index:90;background:#0a193588;
   align-items:flex-end;justify-content:center;
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
 }
-.sheet-create.open{display:flex}
-.sheet-create .sheet{
+.sheet-overlay{z-index:95}
+.sheet-create.open,
+.sheet-overlay.open{display:flex}
+.sheet-create .sheet,
+.sheet-overlay .sheet{
   width:min(100%,520px);
   background:rgba(255,255,255,.96);
   backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
@@ -335,7 +343,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   box-shadow:0 -20px 60px #0003;
 }
 .sheet-handle{width:40px;height:4px;border-radius:4px;background:#dbe4f0;margin:0 auto 14px}
-.sheet-create h3{margin:0 0 12px;font-size:16px;text-align:center;color:var(--navy)}
+.sheet-create h3,
+.sheet-overlay h3{margin:0 0 10px;font-size:16px;text-align:center;color:var(--navy)}
+.sheet-overlay p{margin:0 0 16px;font-size:13px;color:var(--muted-dark);text-align:center;line-height:1.4}
+.sheet-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .create-options{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .create-option{
   border:1px solid var(--border);background:var(--card);border-radius:16px;
@@ -385,12 +396,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 .fin-box.warn{border-color:#ffd58a;background:#fffbf2}
 .fin-box.over{border-color:#ffc7c7;background:#fff6f6}
 .fin-box .fb-track{height:8px;border-radius:8px;background:#edf0f5;margin-top:8px;overflow:hidden}
-.fin-box .fb-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,#34c759,#1e9e46)}
+.fin-box .fb-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,#34c759,#1e9e46);max-width:100%}
 .fin-box.warn .fb-fill{background:linear-gradient(90deg,#ffb23f,#ff9500)}
 .fin-box.over .fb-fill{background:linear-gradient(90deg,#ff5c66,#c9241c)}
 
-.fin-alert{background:#ffe6e6;color:#b3261e;border:1px solid #ffc7c7;border-radius:12px;padding:10px 12px;font-size:12px;font-weight:700;display:flex;gap:8px;align-items:center;margin-bottom:12px}
-.fin-predict{background:#f0f7ff;border:1px solid #cfe0ff;border-radius:13px;padding:11px 13px;margin-bottom:12px;font-size:12px;font-weight:600;color:#173a72;display:flex;gap:9px;align-items:flex-start;line-height:1.4}
+.fin-alert{background:#ffe6e6;color:#b3261e;border:1px solid #ffc7c7;border-radius:12px;padding:10px 12px;font-size:12px;font-weight:700;display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.fin-predict{background:#f0f7ff;border:1px solid #cfe0ff;border-radius:13px;padding:10px 12px;margin-bottom:12px;font-size:12px;font-weight:600;color:#173a72;display:flex;gap:9px;align-items:flex-start;line-height:1.4}
 .fin-predict.warn{background:#fff7e6;border-color:#ffd88a;color:#7a4e00}
 .fin-predict.over{background:#ffe6e6;border-color:#ffc7c7;color:#8f1d2c}
 
@@ -452,8 +463,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 .expense-row .e-name{font-weight:800;font-size:13px;overflow-wrap:anywhere;display:block}
 .expense-row .e-meta{color:var(--muted-dark);font-size:11px}
 .expense-row .e-amount{font-weight:800;font-variant-numeric:tabular-nums;font-size:13px;color:var(--red-dark);flex-shrink:0}
-.expense-actions{display:flex;gap:6px;padding:8px 2px 4px}
-.expense-actions .btn{flex:1;min-height:32px;padding:5px 8px;font-size:11px}
+.expense-actions{display:flex;gap:8px;padding:8px 2px 10px}
+.expense-actions .btn{flex:1;min-height:34px;padding:6px 10px;font-size:11.5px;border-radius:10px}
 
 .place-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--hairline);cursor:pointer}
 .place-row:last-child{border-bottom:0}
@@ -467,9 +478,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 
 .export-row{
   display:flex;justify-content:space-between;align-items:center;gap:10px;
-  padding:12px 16px;border-top:1px solid var(--hairline);
+  padding:14px 16px;
   font-size:13px;font-weight:700;color:var(--blue);cursor:pointer;background:var(--card);
-  width:100%;border-left:0;border-right:0;border-bottom:0;
+  width:100%;border:0;
 }
 .export-row .icon{stroke:var(--blue)}
 
@@ -480,10 +491,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   .panel{padding:12px}
   .work-summary{padding:12px 12px 12px 18px}
   .stat{padding:11px}
-  .bottom-nav{padding:5px 6px;height:56px}
+  .bottom-nav{padding:5px 8px;height:60px}
   .nav-side{gap:2px}
   .nav-link{min-width:44px;font-size:9px}
-  .fab{width:42px;height:42px}
+  .fab{width:52px;height:52px;margin-top:-10px}
+  .fab .icon{width:26px;height:26px}
   .cat-row{grid-template-columns:24px 1fr 80px}
   .month-bar{width:9px}
   .month-title{min-width:90px;font-size:12px}
@@ -632,8 +644,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 
   <div class="group" style="margin-top:12px">
     <button class="export-row" data-action="export-csv">
-      <span style="display:flex;align-items:center;gap:8px">${ic}</span>
-      Exportar CSV filtrado
+      <span style="display:flex;align-items:center;gap:8px">
+        <svg class="icon sm"><use href="#i-download"/></svg>
+        Exportar CSV filtrado
+      </span>
       <svg class="icon sm"><use href="#i-right"/></svg>
     </button>
   </div>
@@ -877,6 +891,12 @@ const uniqueDates = w => [...new Set(allDates(w))].sort();
 const workTotal = w => (w.activities||[]).reduce((s,a) => s + Math.max(0,num(a.rate)) * (a.dates?.length||0), 0);
 const workPaid = w => (w.payments||[]).reduce((s,p) => s + Math.max(0,num(p.amount)), 0);
 const workPending = w => Math.max(0, workTotal(w) - workPaid(w));
+
+function workDailyAmount(w, date){
+  return (w.activities||[]).reduce((s,a) => {
+    return s + (Array.isArray(a.dates) && a.dates.includes(date) ? Math.max(0, num(a.rate)) : 0);
+  }, 0);
+}
 
 const DEFAULT_CATS = [
   { name:"Ganadería", icon:"🐄" },{ name:"Cultivos", icon:"🌱" },{ name:"Insumos", icon:"🌾" },
@@ -1276,15 +1296,14 @@ function renderHomeCarousel(){
 
 function renderFinanceCarousel(){
   const d = monthData(financeMonth);
-  const gp = globalPending();
   const av = availableToday();
   const cards = [];
 
   cards.push({
     color: av.available >= 0 ? "teal" : "red",
     icon:"money", kicker:"Disponible hoy", title: money(av.available),
-    sub:`Trabajos + ingresos ${moneyShort(av.totalPaid + av.totalIncome)} · Gastos ${moneyShort(av.totalSpent)}` + (gp.total>0 ? ` · Te deben ${moneyShort(gp.total)}` : ""),
-    action:"goto-tab", data:`data-tab="finances"`, priority: 30
+    sub:`Trabajos + ingresos ${moneyShort(av.totalPaid + av.totalIncome)} · Gastos ${moneyShort(av.totalSpent)}`,
+    action:"goto-tab", data:`data-tab="finances"`, priority: 50
   });
   cards.push({
     color: d.spent > d.paidShare + d.incomeTotal ? "red" : "blue",
@@ -1293,15 +1312,7 @@ function renderFinanceCarousel(){
     sub:`Trabajos ${moneyShort(d.worked)} · Extras ${moneyShort(d.incomeTotal)} · Gastos ${moneyShort(d.spent)}`,
     action:"goto-tab", data:`data-tab="finances"`, priority: 40
   });
-  if(gp.count > 0){
-    cards.push({
-      color: gp.priority === "alta" ? "red" : gp.priority === "media" ? "amber" : "blue",
-      icon:"clock", kicker:"Saldo pendiente por cobrar", title: money(gp.total),
-      sub: gp.topClient ? `Mayor deudor: ${esc(gp.topClient.name)} · ${gp.oldestDays} días` : `${gp.count} ${gp.count===1?"trabajo":"trabajos"}`,
-      action:"goto-pending", data:``, priority: 90
-    });
-  }
-  buildCarousel("smartFinanceCarousel", smartOrderCards(cards).slice(0,3));
+  buildCarousel("smartFinanceCarousel", smartOrderCards(cards).slice(0,2));
 }
 
 function renderCalendar(){
@@ -1340,7 +1351,7 @@ function renderHome(){
   $("#weekJobs").innerHTML = week.length ? week.map(x=>`
     <div class="panel row">
       <div><strong>${esc(x.w.location)}</strong><div class="muted tiny">${formatDate(x.d)}</div></div>
-      <strong style="font-variant-numeric:tabular-nums">${money(workTotal(x.w))}</strong>
+      <strong style="font-variant-numeric:tabular-nums">${money(workDailyAmount(x.w, x.d))}</strong>
     </div>`).join("") : empty("Sin actividades esta semana");
 
   const vencidos = getDB("works").filter(w => w.confirmed && workPending(w) > 0 && uniqueDates(w).some(d => d < today));
@@ -1439,13 +1450,15 @@ function workCard(w){
   return `<article class="panel work-card ${status} ${isOpen?"open":""}">
     <div class="work-summary" data-action="toggle-work" data-id="${esc(w.id)}" role="button" aria-expanded="${isOpen}">
       <div class="work-summary-top">
-        <h3>${esc(w.location)}</h3>
-        <div class="work-price-col">
-          <strong>${money(total)}</strong>
+        <div class="work-summary-left">
+          <h3>${esc(w.location)}</h3>
           <div class="work-status-line">
             <span class="badge ${status}">${esc(badgeText)}</span>
             ${extra ? `<span class="${extraColor}">${esc(extra)}</span>` : ""}
           </div>
+        </div>
+        <div class="work-price-col">
+          <strong>${money(total)}</strong>
         </div>
       </div>
       <div class="work-summary-meta">
@@ -1538,7 +1551,7 @@ function renderFinance(){
   const budgetAmount = budgetLimitFor(d.worked);
   let budgetPct = 0, budgetRemaining = 0, budgetCls = "";
   if(budgetAmount > 0){
-    budgetPct = Math.min(120, Math.round(d.spent / budgetAmount * 100));
+    budgetPct = Math.round(d.spent / budgetAmount * 100);
     budgetRemaining = budgetAmount - d.spent;
     budgetCls = d.spent > budgetAmount ? "over" : budgetPct >= 80 ? "warn" : "";
   }
